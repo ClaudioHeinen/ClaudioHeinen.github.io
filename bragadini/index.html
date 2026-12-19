@@ -11,10 +11,6 @@
 :root{--enamel:#141414;--enamel-deep:#000;--tile:#f2efe9;--paper:#fff;--ink:#141414;--ink-2:#4d4943;--line:#dcd5c9;--signal:#c9a25a;--pole:#b3261e;--on-enamel:#fff;--on-enamel-2:#d3ccc0}
 body{background:var(--tile)}
 button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
-.demo{background:var(--enamel-deep);color:var(--on-enamel-2);font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px}
-.demo a{color:var(--on-enamel);font-weight:700;text-decoration:none}
-.demo button{min-height:38px;background:transparent;color:var(--on-enamel);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px}
-.demo button[aria-pressed=true]{background:var(--signal);color:var(--ink);border-color:var(--signal)}
 header{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:hidden}
 .pole{position:absolute;right:20px;top:18px;bottom:18px;width:22px;border-radius:11px;background:repeating-linear-gradient(135deg,var(--pole) 0 10px,#fff 10px 20px,#1f4fd1 20px 30px,#fff 30px 40px);box-shadow:0 0 0 4px #2a2a2a}
 header{background:#000}.brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}.brand img{width:clamp(150px,42vw,220px);height:auto;display:block}
@@ -81,11 +77,6 @@ input:focus{border-color:var(--enamel)}
 
 </head>
 <body>
-<div class="demo">Prévia do site:
-<button id="vC" type="button" aria-pressed="true">Ver como cliente</button>
-<button id="vB" type="button" aria-pressed="false">Ver como barbeiro</button>
-<button id="reset" type="button">Recomeçar demo</button>
-</div>
 <header><div class="pole" aria-hidden="true"></div><div class="hin">
 <div class="brand"><img src="logo.jpg" width="500" height="500" alt=""><div><h1 class="sr">Bragadini Barbearia</h1><small>Barbearia · Birigui-SP</small></div></div>
 <p id="sub">Agende seu horário em 1 minuto e pague por Pix.</p>
@@ -176,14 +167,13 @@ app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-
 <p>${esc(b.nome||'')}, te esperamos ${dLabel(b.dia)} às <b>${b.hora}</b> com ${bb(b.barb).n}.</p>
 <p>${x.n} · ${money(x.p)} · ${b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Pagar na barbearia</span>'}</p>
 <p class="note">Você vai receber um lembrete no WhatsApp no dia anterior e 1 hora antes.</p>
-<button class="ghost" type="button" id="again">Fazer outro agendamento</button>
-<button class="cta" type="button" id="toB" style="max-width:360px">Agora veja o painel do barbeiro</button></div>`;
+<button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
 }
 }
 function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),pag:S.pag,pago,st:'ok'});save(bks);S.last=id;S.step='ok';render()}
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
-if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada. Na demonstração a senha é <b>1234</b>.</p>
+if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada.</p>
 <form id="lf"><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><p id="err" class="err" role="alert"></p><button class="cta" type="submit">Entrar</button></form></div>`;return}
 const list=bks.filter(b=>b.dia===S.pdia).sort((a,b)=>a.hora.localeCompare(b.hora));
 const act=list.filter(b=>b.st!=='cancel');
@@ -191,7 +181,7 @@ const rec=act.filter(b=>b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
 const pend=act.filter(b=>!b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
 const PL={pix:'Pix',cartao:'Cartão',local:'Na barbearia'};
 app.innerHTML=`
-<h2 style="margin-top:4px">Agenda</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><h2 style="margin:0">Agenda</h2><button type="button" class="ghost" id="sair">Sair</button></div>
 <div class="row">${days.map(d=>{const k=ymd(d);const n=bks.filter(b=>b.dia===k&&b.st!=='cancel').length;return`<button type="button" class="opt ${S.pdia===k?'sel':''}" aria-pressed="${S.pdia===k?'true':'false'}" data-pdia="${k}"><span>${WD[d.getDay()]} ${pad(d.getDate())}</span><b>${n}</b></button>`}).join('')}</div>
 <div class="stats" style="margin-top:14px">
 <div class="stat"><b>${act.length}</b><span>agendamentos</span></div>
@@ -210,13 +200,13 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 </div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
-function render(){const b=location.hash==='#painel';document.getElementById('vC').setAttribute('aria-pressed',!b);document.getElementById('vB').setAttribute('aria-pressed',b);document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto e pague por Pix.';b?barber():client();snap()}
+function render(){const b=location.hash==='#painel';document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto e pague por Pix.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
 else if(t.id==='next'){S.step='dados'}else if(t.id==='back'){S.step='escolha'}
 else if(t.id==='paid'){finish(true);return}else if(t.id==='again'){S={...S,step:'escolha',serv:null,barb:'z',hora:null,nome:'',fone:''}}
-else if(t.id==='toB'){S.pdia=bks.find(z=>z.id===S.last)?.dia||S.pdia;location.hash='painel';return}
+else if(t.id==='sair'){S.auth=false;S.step='escolha';history.replaceState(null,'',location.pathname);}
 else if(d.pdia){S.pdia=d.pdia}
 else if(d.pay){bks.find(b=>b.id==d.pay).pago=true;save(bks)}
 else if(d.fin){bks.find(b=>b.id==d.fin).st='fin';save(bks)}
@@ -226,10 +216,7 @@ render()});
 app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='fone')S.fone=e.target.value;snap()});
 app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f'){if(!S.nome.trim()||S.fone.replace(/\D/g,'').length<10){const f=document.getElementById(S.nome.trim()?'fone':'nome');f.focus();f.setCustomValidity('Preencha este campo');f.reportValidity();setTimeout(()=>f.setCustomValidity(''),1500);return}
 if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
-else if(e.target.id==='lf'){if(document.getElementById('pin').value===SHOP.pin){S.auth=true;render()}else document.getElementById('err').textContent='Senha errada. Use 1234.'}});
-document.getElementById('vC').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);render()};
-document.getElementById('vB').onclick=()=>{location.hash='painel'};
-document.getElementById('reset').onclick=()=>{bks=seed();save(bks);S={step:'escolha',serv:null,barb:'z',dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};render()};
+else if(e.target.id==='lf'){if(document.getElementById('pin').value===SHOP.pin){S.auth=true;render()}else document.getElementById('err').textContent='Senha errada.'}});
 addEventListener('hashchange',render);
 const start=d=>{if(d&&d.step)S={...S,...d,auth:false};render()};
 hot?.ready?hot.ready(start):start(hot?.data);
