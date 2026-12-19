@@ -1,1 +1,3 @@
-.impeccable/
+.impeccable/review/
+.impeccable/config.local.json
+.claude/settings.local.json
