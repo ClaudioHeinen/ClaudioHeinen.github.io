@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bragadini Barbearia · Birigui-SP · Agende online</title>
-<meta name="claude:search" content="Site de agendamento da Bragadini Barbearia, em Birigui-SP: barba, cabelo e bigode, com café por conta da casa. O cliente escolhe o serviço, o dia e o horário e paga por Pix; o barbeiro vê tudo num painel privado. Visual preto, branco e latão, com o escudo e a navalha da marca.">
+<meta name="claude:search" content="Site de agendamento da Bragadini Barbearia, em Birigui-SP: barba, cabelo e bigode, com café por conta da casa. O cliente escolhe o serviço, o dia e o horário e pode pagar online ou na barbearia; o barbeiro vê tudo num painel privado. Visual preto, branco e latão, com o escudo e a navalha da marca.">
 <meta name="theme-color" content="#111111">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
@@ -79,7 +79,7 @@ input:focus{border-color:var(--enamel)}
 <body>
 <header><div class="pole" aria-hidden="true"></div><div class="hin">
 <div class="brand"><img src="logo.jpg" width="500" height="500" alt=""><div><h1 class="sr">Bragadini Barbearia</h1><small>Barbearia · Birigui-SP</small></div></div>
-<p id="sub">Agende seu horário em 1 minuto e pague por Pix.</p>
+<p id="sub">Agende seu horário em 1 minuto.</p>
 <div class="info"><span>Barba · Cabelo · Bigode</span><span>Café por nossa conta</span><span>R. Saudades, 1540, Centro, Birigui-SP</span><span>Ter a qui 8h–18h30 · Sex 8h–19h30 · Sáb 8h–17h30</span></div>
 <div class="links"><a class="btn wa" href="https://wa.me/5518997589194" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-signal" href="https://search.google.com/local/writereview?placeid=ChIJz4ng5VZrlpQR_ZZa0ANX9zI" target="_blank" rel="noopener">★ Avalie no Google</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/bragadini_barbearia/" target="_blank" rel="noopener">@bragadini_barbearia</a><a class="btn btn-line" style="color:#fff" href="https://www.google.com/maps/place/?q=place_id:ChIJz4ng5VZrlpQR_ZZa0ANX9zI" target="_blank" rel="noopener">Como chegar</a></div>
 </div></header>
@@ -200,7 +200,7 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 </div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
-function render(){const b=location.hash==='#painel';document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto e pague por Pix.';b?barber():client();snap()}
+function render(){const b=location.hash==='#painel';document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
