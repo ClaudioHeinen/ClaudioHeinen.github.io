@@ -17,7 +17,8 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px
 .demo button[aria-pressed=true]{background:var(--signal);color:var(--ink);border-color:var(--signal)}
 header{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:hidden}
 .pole{position:absolute;right:20px;top:18px;bottom:18px;width:22px;border-radius:11px;background:repeating-linear-gradient(135deg,var(--pole) 0 10px,#fff 10px 20px,#1f4fd1 20px 30px,#fff 30px 40px);box-shadow:0 0 0 4px #2a2a2a}
-.brand{display:flex;gap:16px;align-items:center;margin-bottom:12px}.brand svg{width:64px;height:72px;flex:none}
+header{background:#000}.brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}.brand img{width:clamp(150px,42vw,220px);height:auto;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .brand small{display:block;font:600 13px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--signal);white-space:nowrap;margin-top:6px}
 .brand h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:.03em;font-size:clamp(30px,8.5vw,60px)}
 .info{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:var(--on-enamel-2)}
@@ -86,8 +87,7 @@ input:focus{border-color:var(--enamel)}
 <button id="reset" type="button">Recomeçar demo</button>
 </div>
 <header><div class="pole" aria-hidden="true"></div><div class="hin">
-<div class="brand"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 L59 12 V36 C59 53 47 64 32 69 C17 64 5 53 5 36 V12 Z" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 18 L30 18 L44 52 L38 55 Z" fill="#fff"/><path d="M30 18 L40 18 L47 40 L44 52 Z" fill="#fff" opacity=".55"/></svg>
-<div><h1 style="margin:0">Bragadini</h1><small>Barbearia · Birigui-SP</small></div></div>
+<div class="brand"><img src="logo.jpg" width="500" height="500" alt=""><div><h1 class="sr">Bragadini Barbearia</h1><small>Barbearia · Birigui-SP</small></div></div>
 <p id="sub">Agende seu horário em 1 minuto e pague por Pix.</p>
 <div class="info"><span>Barba · Cabelo · Bigode</span><span>Café por nossa conta</span></div>
 <div class="links"><a class="btn wa" href="https://wa.me/5518997589194" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/bragadini_barbearia/" target="_blank" rel="noopener">@bragadini_barbearia</a></div>
