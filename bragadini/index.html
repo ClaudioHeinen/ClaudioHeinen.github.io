@@ -89,8 +89,8 @@ input:focus{border-color:var(--enamel)}
 <header><div class="pole" aria-hidden="true"></div><div class="hin">
 <div class="brand"><img src="logo.jpg" width="500" height="500" alt=""><div><h1 class="sr">Bragadini Barbearia</h1><small>Barbearia · Birigui-SP</small></div></div>
 <p id="sub">Agende seu horário em 1 minuto e pague por Pix.</p>
-<div class="info"><span>Barba · Cabelo · Bigode</span><span>Café por nossa conta</span></div>
-<div class="links"><a class="btn wa" href="https://wa.me/5518997589194" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/bragadini_barbearia/" target="_blank" rel="noopener">@bragadini_barbearia</a></div>
+<div class="info"><span>Barba · Cabelo · Bigode</span><span>Café por nossa conta</span><span>R. Saudades, 1540, Centro, Birigui-SP</span><span>Ter a qui 8h–18h30 · Sex 8h–19h30 · Sáb 8h–17h30</span></div>
+<div class="links"><a class="btn wa" href="https://wa.me/5518997589194" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-signal" href="https://search.google.com/local/writereview?placeid=ChIJz4ng5VZrlpQR_ZZa0ANX9zI" target="_blank" rel="noopener">★ Avalie no Google</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/bragadini_barbearia/" target="_blank" rel="noopener">@bragadini_barbearia</a><a class="btn btn-line" style="color:#fff" href="https://www.google.com/maps/place/?q=place_id:ChIJz4ng5VZrlpQR_ZZa0ANX9zI" target="_blank" rel="noopener">Como chegar</a></div>
 </div></header>
 <main id="app" aria-live="polite"></main>
 <script>
@@ -98,13 +98,14 @@ input:focus{border-color:var(--enamel)}
 const SHOP={nome:'Bragadini Barbearia',pin:'1234',whats:'5518997589194'};
 const SERV=[{id:'c',n:'Corte de cabelo',p:45,d:30},{id:'b',n:'Barba',p:45,d:30,t:'Feita com toalha quente para melhor experiência'},{id:'cb',n:'Corte de cabelo e barba',p:90,d:60},{id:'pf',n:'Combo pai e filho',p:80,d:60},{id:'h',n:'Hidratação',p:35,d:5,t:'Hidratação capilar para força e revitalização'},{id:'n',n:'Higienização de nariz com cera',p:35,d:5,t:'Cera quente, limpeza e respiração melhor'},{id:'pb',n:'Pacote Bronze',p:85,d:30,t:'2 cortes, uso mensal'},{id:'pp',n:'Pacote Prata',p:170,d:60,t:'2 cortes e 2 barbas, uso mensal'},{id:'po',n:'Pacote Ouro',p:245,d:60,t:'2 cortes e 4 barbas, uso mensal'}];
 const BARB=[{id:'z',n:'Zé Bragadini'}];
-const HRS=[];for(let h=9;h<19;h++){HRS.push(String(h).padStart(2,'0')+':00');HRS.push(String(h).padStart(2,'0')+':30')}
+const FECHA={2:18,3:18,4:18,5:19,6:17};// última vaga por dia da semana (ter–sáb, abre 8h)
+const hrsDe=dia=>{const[y,m,d]=dia.split('-').map(Number);const f=FECHA[new Date(y,m-1,d).getDay()]||0;const r=[];for(let h=8;h<=f;h++){r.push(String(h).padStart(2,'0')+':00');if(h<f)r.push(String(h).padStart(2,'0')+':30')}return r};
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const days=[];{const d=new Date();for(let i=0;days.length<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==0&&!(i===0&&d.getHours()>=18))days.push(x)}}
+const days=[];{const d=new Date();for(let i=0;days.length<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(FECHA[x.getDay()]&&!(i===0&&d.getHours()>=FECHA[x.getDay()]))days.push(x)}}
 const KEY='bragadini-demo-v1';
 let mem=null;
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
@@ -138,7 +139,7 @@ app.innerHTML=`
 <h2>2. Dia</h2>
 <div class="row">${days.map(d=>{const k=ymd(d);return`<button type="button" class="opt ${s.dia===k?'sel':''}" aria-pressed="${s.dia===k?'true':'false'}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
 <h2>3. Horário</h2>
-${s.barb?`<div class="slots">${HRS.map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
+${s.barb?`<div class="slots">${hrsDe(s.dia).map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
 <button type="button" class="cta" id="next" ${ok?'':'disabled'}>Continuar</button>`;
 }else if(s.step==='dados'){
 const x=sv(s.serv);
