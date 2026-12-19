@@ -1,5 +1,229 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Heinen — sistemas para comércios</title>
-<style>body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#123c33;color:#fff;min-height:100vh;display:grid;place-items:center}main{max-width:560px;padding:24px}h1{font-size:40px;line-height:1.05;margin:0 0 12px}a{display:block;background:#d6332a;color:#fff;text-decoration:none;font-weight:700;padding:16px;border-radius:12px;margin-top:20px;text-align:center}</style>
-</head><body><main><h1>Agendamento online para o seu negócio</h1><p>Seu cliente agenda e paga pelo site, e você acompanha tudo num painel privado, com lembretes no WhatsApp.</p><a href="barbearia/">Ver demonstração: barbearia</a></main></body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heinen · agenda online para barbearias e comércios</title>
+<meta name="description" content="Seu cliente agenda e paga pelo site, e você vê tudo num painel privado com lembretes no WhatsApp. Feito em Santo Cristo, RS.">
+<meta name="theme-color" content="#0b5d4f">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.top{background:var(--enamel);color:var(--on-enamel)}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.mark{font:800 28px/1 var(--display);letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:12px;height:30px;border-radius:6px;background:repeating-linear-gradient(135deg,var(--pole) 0 6px,#fff 6px 12px,#1f4fd1 12px 18px,#fff 18px 24px)}
+.bar .btn{min-height:44px;font-size:15px;padding:0 16px;color:var(--on-enamel)}
+.hero{background:var(--enamel);color:var(--on-enamel);overflow:hidden}
+.hero-in{max-width:1180px;margin:auto;padding:28px 20px 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(52px,9vw,104px);line-height:.92;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--on-enamel-2);max-width:34ch;margin:20px 0 28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:48px}
+.acts .btn-line{color:var(--on-enamel)}
+.where{color:var(--on-enamel-2);font-size:15px;margin:0;padding-bottom:40px}
+/* telefone */
+.phone{justify-self:center;width:min(360px,100%);background:var(--enamel-deep);border-radius:38px 38px 0 0;padding:12px 12px 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.screen{background:var(--tile);color:var(--ink);border-radius:28px 28px 0 0;padding:18px 16px 26px;min-height:470px}
+.scr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.scr-h b{font:800 26px/1 var(--display);text-transform:uppercase}
+.scr-h span{font-size:14px;color:var(--ink-2)}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tot div{background:#fff;border-radius:12px;padding:10px 12px}
+.tot b{display:block;font:800 26px/1 var(--display)}
+.sample{margin:-4px 0 10px;font-size:13px;color:var(--ink-2)}
+.tot small{font-size:13px;color:var(--ink-2)}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.slot time{font:800 22px/1 var(--display)}
+.slot p{margin:0;font-size:14px;line-height:1.3}
+.slot p b{display:block;font-size:15px}
+.pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill.paid{background:#d6f0e1;color:#0d5b33}
+.pill.due{background:#fdebc8;color:#7a4700}
+.slot.new{border-color:var(--enamel);box-shadow:0 0 0 2px var(--signal)}
+.wa{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;margin-top:12px;box-shadow:0 10px 24px -12px rgba(7,63,54,.5);font-size:14px;line-height:1.35}
+.wa svg{width:28px;height:28px;flex:none}
+.wa b{display:block;font-size:13px;color:var(--ink-2)}
+/* seções */
+section{padding:72px 20px}
+.wrap{max-width:1180px;margin:auto}
+h2{font-size:clamp(38px,6vw,64px);text-transform:uppercase;margin-bottom:28px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.flow li{padding:22px 24px 8px 0;position:relative}
+.flow li+li{padding-left:24px;border-left:1.5px solid var(--line)}
+.flow svg{width:40px;height:40px;color:var(--enamel);margin-bottom:10px}
+.flow h3{font-size:30px;text-transform:uppercase;margin-bottom:6px}
+.flow p{margin:0;color:var(--ink-2);max-width:34ch}
+.tiles{background:var(--tile)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.box{background:#fff;border-radius:var(--r);padding:24px;border:1.5px solid var(--line)}
+.box.now{border-color:var(--enamel);border-width:2px}
+.box h3{font-size:30px;text-transform:uppercase;margin-bottom:12px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.box li:first-child{border-top:0}
+.box li svg{width:22px;height:22px;flex:none;margin-top:2px}
+.now li svg{color:var(--ok)}.soon li svg{color:var(--ink-2)}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.who li{border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font-weight:700}
+.who li.first{background:var(--ink);color:#fff}
+.who li small{font-weight:600;opacity:.75}
+.close{background:var(--enamel);color:var(--on-enamel);text-align:center}
+.close h2{margin-bottom:14px}
+.close p{color:var(--on-enamel-2);margin:0 auto 28px;max-width:46ch}
+footer{background:var(--enamel-deep);color:var(--on-enamel-2);font-size:15px;padding:22px 20px;text-align:center}
+@media (max-width:860px){
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:20px}
+  .acts{padding-bottom:28px}.where{padding-bottom:28px}
+  .phone{width:min(340px,92%)}
+  .screen{min-height:0}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .flow li,.flow li+li{padding:20px 0 16px;border-left:0;border-top:1.5px solid var(--line)}
+  .flow li:first-child{border-top:0}
+  .split{grid-template-columns:minmax(0,1fr)}
+  section{padding:56px 20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="bar">
+    <a class="mark" href="./" aria-label="Heinen, página inicial"><i aria-hidden="true"></i>Heinen</a>
+    <a class="btn btn-line" href="barbearia/">Ver demonstração</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Sua agenda enche sozinha. <em>E já chega paga.</em></h1>
+      <p class="lead">O cliente escolhe o horário e paga no Pix pelo site. Você vê tudo num painel só seu, e o lembrete vai pelo WhatsApp.</p>
+      <div class="acts">
+        <a class="btn btn-signal" id="cta" href="barbearia/">Testar a demo da barbearia <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#como">Como funciona</a>
+      </div>
+      <p class="where">Feito em Santo Cristo, RS, e instalado pessoalmente no seu comércio.</p>
+    </div>
+
+    <figure class="phone" id="phone" aria-label="Exemplo do painel do barbeiro mostrando os horários do dia" style="margin:0">
+      <div class="screen">
+        <div class="scr-h"><b>Hoje</b><span>Navalha Barbearia (exemplo)</span></div>
+        <div class="tot">
+          <div><b id="n">4</b><small>horários (exemplo)</small></div>
+          <div><b id="v">R$ 150</b><small>no Pix (exemplo)</small></div>
+        </div>
+        <div class="slot"><time>09:30</time><p><b>Carlos W.</b>Corte + barba</p><span class="pill paid">Pago</span></div>
+        <div class="slot"><time>10:30</time><p><b>Lucas S.</b>Corte</p><span class="pill due">Paga na hora</span></div>
+        <div class="slot"><time>14:00</time><p><b>Rafael K.</b>Barba</p><span class="pill paid">Pago</span></div>
+        <div class="slot new" id="newslot"><time>16:00</time><p><b>Pedro H.</b>Corte + barba</p><span class="pill paid">Pago</span></div>
+        <div class="wa" id="wa">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25d366"/><path d="M10 22.5l1-3.4a7 7 0 1 1 2.6 2.5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+          <p style="margin:0"><b>Lembrete enviado</b>Pedro, seu horário é hoje às 16:00 com o Maicon. Até já!</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</div>
+
+<section id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <ol class="flow">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>O cliente agenda</h3>
+        <p>Escolhe serviço, profissional, dia e horário pelo celular, a qualquer hora. Só aparecem os horários livres.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <h3>Paga no Pix</h3>
+        <p>Paga na hora pelo site, ou escolhe pagar no balcão. O dinheiro vai direto para a sua conta.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5l1.2-3.6A7.5 7.5 0 1 1 8 17.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <h3>Você só atende</h3>
+        <p>No painel privado você vê quem vem, quando e se já pagou. O lembrete vai pelo WhatsApp e o cliente não esquece.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="tiles">
+  <div class="wrap">
+    <h2>Sem promessa: o que já roda</h2>
+    <div class="split">
+      <div class="box now">
+        <h3>Na demonstração, hoje</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Agendamento com serviço, barbeiro, dia e horário</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tela de Pix com QR code (pagamento simulado)</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Painel privado com senha: pagos, a receber e forma de pagamento</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Botão de lembrete no WhatsApp para cada cliente</li>
+        </ul>
+      </div>
+      <div class="box soon">
+        <h3>Na versão completa</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Pix e cartão de verdade, caindo na sua conta</li>
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Lembretes automáticos no dia anterior e 1 hora antes</li>
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Agenda no seu celular e no do cliente ao mesmo tempo</li>
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Endereço próprio, com o nome do seu negócio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Para quem</h2>
+    <ul class="who">
+      <li class="first">Barbearias</li>
+      <li>Salões de beleza</li>
+      <li>Estética e sobrancelha</li>
+      <li>Clínicas e consultórios</li>
+      <li>Restaurantes <small>em breve</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Veja funcionando agora</h2>
+    <p>Faça um agendamento como cliente e depois abra o painel do barbeiro. Leva um minuto.</p>
+    <a class="btn btn-signal" href="barbearia/">Abrir a demo da barbearia <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>Heinen · Santo Cristo, RS · Os nomes e valores mostrados são exemplos.</footer>
+
+<script src="assets/js/gsap-3.12.5.min.js"></script>
+<script>
+{
+  // Um único momento animado: o horário novo chega, já pago, e o lembrete sai.
+  if (window.gsap) {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const n = document.getElementById("n"), v = document.getElementById("v");
+      const nums = { n: 3, v: 100 };
+      n.textContent = "3"; v.textContent = "R$ 100";
+      const tl = gsap.timeline({ delay: .6, defaults: { ease: "expo.out" } });
+      tl.from(".phone", { y: 60, duration: 1.1 })
+        .from("#newslot", { y: -24, autoAlpha: 0, scale: .96, duration: .7 }, "+=.3")
+        .to(nums, { n: 4, v: 150, duration: .8, onUpdate() { n.textContent = Math.round(nums.n); v.textContent = "R$ " + Math.round(nums.v); } }, "<.1")
+        .from("#wa", { y: 16, autoAlpha: 0, filter: "blur(6px)", duration: .8 }, "+=.4");
+      return () => { n.textContent = "4"; v.textContent = "R$ 150"; };
+    });
+  }
+}
+</script>
+</body>
+</html>

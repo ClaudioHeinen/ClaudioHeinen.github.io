@@ -1,0 +1,42 @@
+/* Fontes auto-hospedadas (variáveis) */
+@font-face{font-family:"Big Shoulders Display";font-weight:100 900;font-display:swap;src:url("fonts/big-shoulders-display-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Big Shoulders Display";font-weight:100 900;font-display:swap;src:url("fonts/big-shoulders-display-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url("fonts/figtree-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url("fonts/figtree-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C4,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --enamel:#0b5d4f;      /* verde azulejo de barbearia: campo dominante */
+  --enamel-deep:#073f36;
+  --tile:#e7f1ed;        /* azulejo claro */
+  --paper:#ffffff;
+  --ink:#10211d;
+  --ink-2:#3e524c;
+  --line:#c9dbd4;
+  --signal:#ffcf33;      /* amarelo de placa: acento */
+  --pole:#c8322b;        /* vermelho do poste */
+  --ok:#17804a;
+  --due:#a35f00;
+  --on-enamel:#ffffff;
+  --on-enamel-2:#cfe5dd;
+  --r:14px;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --text:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--signal);color:var(--ink)}
+input,textarea{caret-color:var(--enamel)}
+a{color:inherit;text-underline-offset:.18em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.on-light :focus-visible,main :focus-visible{outline-color:var(--pole)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-signal{background:var(--signal);color:var(--ink)}
+.btn-signal:hover{background:#ffd95c}
+.btn-line{border-color:currentColor;background:transparent}
+.btn svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

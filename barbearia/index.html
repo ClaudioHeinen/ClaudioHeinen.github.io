@@ -5,78 +5,84 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agenda de barbearia</title>
 <meta name="claude:search" content="Demonstração de um sistema de agendamento online para barbearia. O cliente escolhe serviço, barbeiro, dia e horário e paga por Pix; o barbeiro vê num painel privado os agendamentos, quem pagou e envia lembretes pelo WhatsApp. Visual verde escuro com vermelho de poste de barbeiro, parecido com apps como Booksy ou Trinks.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b5d4f">
+<link rel="stylesheet" href="../assets/site.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1513);--card:light-dark(#fff,#16211e);--ink:light-dark(#13201c,#eef2ef);--mut:light-dark(#5d6b66,#9fb0aa);--line:light-dark(#dfe5e2,#26332f);--g:#123c33;--g2:#1d5446;--red:#d6332a;--ok:#1f8a4c;--warn:#b7791f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.demo{background:#0a1f1a;color:#cfe0da;font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px}
-.demo button{min-height:36px;background:transparent;color:#cfe0da;border:1px solid #3a5a51;font-size:14px}
-.demo button.on{background:#cfe0da;color:#0a1f1a}
-header{background:var(--g);color:#fff;position:relative;overflow:hidden}
-.pole{position:absolute;right:0;top:0;bottom:0;width:34px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,#2a5bd7 28px 42px,#fff 42px 56px);opacity:.9}
-.hin{max-width:1000px;margin:auto;padding:28px 60px 28px 20px}
-h1{font:400 clamp(32px,7vw,48px)/1.05 "Archivo Black",sans-serif;margin:0 0 8px}
-.hin p{margin:0;color:#cfe0da}
-main{max-width:1000px;margin:auto;padding:20px 16px 60px}
-h2{font-size:20px;margin:28px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.opt{background:var(--card);border:2px solid var(--line);color:var(--ink);text-align:left;padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:2px;height:auto}
-.opt b{font-size:17px}.opt span{color:var(--mut);font-size:14px}
-.opt.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-.opt:disabled{opacity:.4;cursor:not-allowed}
-.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.row .opt{flex:none;width:84px;align-items:center;text-align:center;scroll-snap-align:start}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+body{background:var(--tile)}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+.demo{background:var(--enamel-deep);color:var(--on-enamel-2);font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px}
+.demo a{color:var(--on-enamel);font-weight:700;margin-right:auto;text-decoration:none}
+.demo button{min-height:38px;background:transparent;color:var(--on-enamel);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px}
+.demo button[aria-pressed=true]{background:var(--signal);color:var(--ink);border-color:var(--signal)}
+header{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:hidden}
+.pole{position:absolute;right:20px;top:18px;bottom:18px;width:22px;border-radius:11px;background:repeating-linear-gradient(135deg,var(--pole) 0 10px,#fff 10px 20px,#1f4fd1 20px 30px,#fff 30px 40px);box-shadow:0 0 0 4px var(--enamel-deep)}
+.hin{max-width:960px;margin:auto;padding:26px 64px 26px 20px}
+h1{font-size:clamp(44px,9vw,72px);text-transform:uppercase;margin:0 0 8px;line-height:.92}
+.hin p{margin:0;color:var(--on-enamel-2)}
+main{max-width:960px;margin:auto;padding:12px 16px 64px}
+h2{font-size:30px;text-transform:uppercase;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{background:var(--paper);border:2px solid var(--line);color:var(--ink);text-align:left;padding:14px 16px;border-radius:var(--r);display:flex;flex-direction:column;gap:2px;height:auto;transition:border-color .15s,background-color .15s}
+.opt:hover:not(:disabled){border-color:var(--enamel)}
+.opt b{font-size:17px}.opt span{color:var(--ink-2);font-size:14px;font-weight:500}
+.opt.sel{border-color:var(--enamel);background:var(--enamel);color:var(--on-enamel)}
+.opt.sel span{color:var(--on-enamel-2)}
+.opt:disabled{background:transparent;border-style:dashed;color:#6d807a;cursor:not-allowed;text-decoration:line-through}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.row .opt{flex:none;width:86px;align-items:center;text-align:center;scroll-snap-align:start}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
 .slots .opt{align-items:center;padding:10px}
-label{display:block;font-weight:600;margin:12px 0 4px}
-input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.cta{background:var(--red);color:#fff;width:100%;font-size:18px;margin-top:20px;min-height:54px}
-.cta:disabled{opacity:.45;cursor:not-allowed}
-.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}
+.slots .opt b{font:800 22px/1 var(--display)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+input:focus{border-color:var(--enamel)}
+.cta{background:var(--signal);color:var(--ink);width:100%;font-size:18px;margin-top:22px;min-height:56px;border-radius:999px}
+.cta:disabled{background:#dfe6e3;color:#5f716b;cursor:not-allowed}
+.sum{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:20px}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
-.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:800;font-size:18px}
-.pix{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center}
+.sum .tot{border-top:1.5px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:19px}
+.pix{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;align-items:center}
 @media(max-width:560px){.pix{grid-template-columns:minmax(0,1fr)}.pix svg{max-width:200px;margin:auto}}
-.pix svg{width:100%;background:#fff;border-radius:10px;padding:8px}
-.code{font-size:13px;word-break:break-all;background:var(--bg);border:1px dashed var(--line);padding:8px;border-radius:8px}
-.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.pix svg{width:100%;background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--line)}
+.code{font-size:13px;word-break:break-all;background:var(--tile);border:1.5px dashed var(--line);padding:8px 10px;border-radius:8px}
+.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px}
 .ok{background:var(--ok);color:#fff}
-.done{text-align:center;padding:30px 10px}
-.done .big{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:40px;margin:0 auto 12px}
-.note{font-size:13px;color:var(--mut);margin-top:24px}
+.done{text-align:center;padding:34px 10px}
+.done .big{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+.done .big svg{width:40px;height:40px}
+.done h2{font-size:40px}
+.note{font-size:14px;color:var(--ink-2);margin-top:24px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.stat b{display:block;font-size:clamp(17px,4.6vw,30px);font-weight:800;white-space:nowrap}
-.stat span{color:var(--mut);font-size:14px}
-.bk{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--warn);border-radius:12px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 14px}
-.bk.paid{border-left-color:var(--ok)}.bk.cancel{opacity:.5;border-left-color:var(--mut)}.bk.fin{border-left-color:var(--g2)}
-.bk .t{font:400 24px/1 "Archivo Black",sans-serif}
-.bk .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.bk .acts button,.bk .acts a{min-height:40px;font-size:14px;padding:0 12px}
-.wa{background:#25d366;color:#06301a;border-radius:10px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:4px}
-.tag.p{background:var(--ok);color:#fff;border-color:var(--ok)}.tag.w{background:var(--warn);color:#fff;border-color:var(--warn)}
-.lock{max-width:360px;margin:40px auto;text-align:center}
-.empty{color:var(--mut);padding:20px;text-align:center;background:var(--card);border-radius:12px;border:1px dashed var(--line)}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font:800 clamp(24px,6vw,38px)/1 var(--display);white-space:nowrap}
+.stat span{color:var(--ink-2);font-size:14px}
+.stat.money{background:var(--enamel);border-color:var(--enamel);color:var(--on-enamel)}
+.stat.money span{color:var(--on-enamel-2)}
+.bk{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px}
+.bk.cancel{opacity:.55;border-style:dashed}
+.bk .t{font:800 30px/1 var(--display)}
+.bk .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bk .acts button,.bk .acts a{min-height:42px;font-size:14px;padding:0 14px;border-radius:999px}
+.wa{background:#25d366;color:#06301a;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tile);margin:6px 4px 0 0}
+.tag.p{background:#d6f0e1;color:#0d5b33}.tag.w{background:#fdebc8;color:#7a4700}
+.lock{max-width:380px;margin:40px auto;text-align:center}
+.empty{color:var(--ink-2);padding:20px;text-align:center;background:var(--paper);border-radius:var(--r);border:1.5px dashed var(--line)}
+.err{color:var(--pole);min-height:1.5em;font-weight:600}
 </style>
+
 </head>
 <body>
-<div class="demo">Demonstração:
-<button id="vC" type="button">Ver como cliente</button>
-<button id="vB" type="button">Ver como barbeiro</button>
+<div class="demo"><a href="../">← Heinen</a>Demonstração:
+<button id="vC" type="button" aria-pressed="true">Ver como cliente</button>
+<button id="vB" type="button" aria-pressed="false">Ver como barbeiro</button>
 <button id="reset" type="button">Recomeçar demo</button>
 </div>
-<header><div class="pole"></div><div class="hin">
+<header><div class="pole" aria-hidden="true"></div><div class="hin">
 <h1>Navalha Barbearia</h1>
 <p id="sub">Agende seu horário em 1 minuto e pague por Pix.</p>
 </div></header>
-<main id="app"></main>
+<main id="app" aria-live="polite"></main>
 <script>
 {
 const SHOP={nome:'Navalha Barbearia',pin:'1234',whats:'5555999999999'};
@@ -118,13 +124,13 @@ const tk=s.barb?taken(s.dia,s.barb):[];
 const ok=s.serv&&s.barb&&s.hora;
 app.innerHTML=`
 <h2>1. Escolha o serviço</h2>
-<div class="grid">${SERV.map(x=>`<button type="button" class="opt ${s.serv===x.id?'sel':''}" data-serv="${x.id}"><b>${x.n}</b><span>${money(x.p)} · ${x.d} min</span></button>`).join('')}</div>
+<div class="grid">${SERV.map(x=>`<button type="button" class="opt ${s.serv===x.id?'sel':''}" aria-pressed="${s.serv===x.id?'true':'false'}" data-serv="${x.id}"><b>${x.n}</b><span>${money(x.p)} · ${x.d} min</span></button>`).join('')}</div>
 <h2>2. Com quem?</h2>
-<div class="grid">${BARB.map(x=>`<button type="button" class="opt ${s.barb===x.id?'sel':''}" data-barb="${x.id}"><b>${x.n}</b><span>Barbeiro</span></button>`).join('')}</div>
+<div class="grid">${BARB.map(x=>`<button type="button" class="opt ${s.barb===x.id?'sel':''}" aria-pressed="${s.barb===x.id?'true':'false'}" data-barb="${x.id}"><b>${x.n}</b><span>Barbeiro</span></button>`).join('')}</div>
 <h2>3. Dia</h2>
-<div class="row">${days.map(d=>{const k=ymd(d);return`<button type="button" class="opt ${s.dia===k?'sel':''}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
+<div class="row">${days.map(d=>{const k=ymd(d);return`<button type="button" class="opt ${s.dia===k?'sel':''}" aria-pressed="${s.dia===k?'true':'false'}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
 <h2>4. Horário</h2>
-${s.barb?`<div class="slots">${HRS.map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
+${s.barb?`<div class="slots">${HRS.map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
 <button type="button" class="cta" id="next" ${ok?'':'disabled'}>Continuar</button>`;
 }else if(s.step==='dados'){
 const x=sv(s.serv);
@@ -135,7 +141,7 @@ app.innerHTML=`
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="55 99999-9999" value="${esc(s.fone)}">
 <h2>Como quer pagar?</h2>
 <div class="grid">
-${[['pix','Pix agora','Confirmação na hora'],['cartao','Cartão agora','Crédito ou débito'],['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
+${[['pix','Pix agora','Confirmação na hora'],['cartao','Cartão agora','Crédito ou débito'],['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" aria-pressed="${s.pag===k?'true':'false'}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
 </div>
 <div class="sum"><div><span>${x.n} com ${bb(s.barb).n}</span><span>${money(x.p)}</span></div><div><span>${dLabel(s.dia)} às ${s.hora}</span><span></span></div><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
 <button class="cta" type="submit">${s.pag==='local'?'Confirmar agendamento':'Ir para pagamento'}</button>
@@ -156,7 +162,7 @@ app.innerHTML=s.pag==='pix'?`
 <button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>`;
 }else if(s.step==='ok'){
 const b=bks.find(z=>z.id===s.last)||{};const x=sv(b.serv)||SERV[0];
-app.innerHTML=`<div class="done"><div class="big">✓</div>
+app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <h2 style="margin:0 0 6px">Horário confirmado!</h2>
 <p>${esc(b.nome||'')}, te esperamos ${dLabel(b.dia)} às <b>${b.hora}</b> com ${bb(b.barb).n}.</p>
 <p>${x.n} · ${money(x.p)} · ${b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Pagar na barbearia</span>'}</p>
@@ -169,7 +175,7 @@ function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,ser
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
 if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada. Na demonstração a senha é <b>1234</b>.</p>
-<form id="lf"><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><p id="err" style="color:var(--red);min-height:1.5em"></p><button class="cta" type="submit">Entrar</button></form></div>`;return}
+<form id="lf"><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><p id="err" class="err" role="alert"></p><button class="cta" type="submit">Entrar</button></form></div>`;return}
 const list=bks.filter(b=>b.dia===S.pdia).sort((a,b)=>a.hora.localeCompare(b.hora));
 const act=list.filter(b=>b.st!=='cancel');
 const rec=act.filter(b=>b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
@@ -177,10 +183,10 @@ const pend=act.filter(b=>!b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
 const PL={pix:'Pix',cartao:'Cartão',local:'Na barbearia'};
 app.innerHTML=`
 <h2 style="margin-top:4px">Agenda</h2>
-<div class="row">${days.map(d=>{const k=ymd(d);const n=bks.filter(b=>b.dia===k&&b.st!=='cancel').length;return`<button type="button" class="opt ${S.pdia===k?'sel':''}" data-pdia="${k}"><span>${WD[d.getDay()]} ${pad(d.getDate())}</span><b>${n}</b></button>`}).join('')}</div>
+<div class="row">${days.map(d=>{const k=ymd(d);const n=bks.filter(b=>b.dia===k&&b.st!=='cancel').length;return`<button type="button" class="opt ${S.pdia===k?'sel':''}" aria-pressed="${S.pdia===k?'true':'false'}" data-pdia="${k}"><span>${WD[d.getDay()]} ${pad(d.getDate())}</span><b>${n}</b></button>`}).join('')}</div>
 <div class="stats" style="margin-top:14px">
 <div class="stat"><b>${act.length}</b><span>agendamentos</span></div>
-<div class="stat"><b>${money(rec)}</b><span>já recebido</span></div>
+<div class="stat money"><b>${money(rec)}</b><span>já recebido</span></div>
 <div class="stat"><b>${money(pend)}</b><span>a receber</span></div></div>
 <h2>${dLabel(S.pdia)}</h2>
 ${list.length?list.map(b=>{const x=sv(b.serv);const cls=b.st==='cancel'?'cancel':b.st==='fin'?'fin':b.pago?'paid':'';return`<div class="bk ${cls}">
@@ -195,7 +201,7 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 </div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
-function render(){const b=location.hash==='#painel';document.getElementById('vC').classList.toggle('on',!b);document.getElementById('vB').classList.toggle('on',b);document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto e pague por Pix.';b?barber():client();snap()}
+function render(){const b=location.hash==='#painel';document.getElementById('vC').setAttribute('aria-pressed',!b);document.getElementById('vB').setAttribute('aria-pressed',b);document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto e pague por Pix.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
