@@ -93,7 +93,7 @@ input:focus{border-color:var(--enamel)}
 <script src="cortes.js"></script>
 <script>
 {
-const SHOP={nome:'Leison Barber Shop',pin:'1234',whats:'5555996026501'};
+const SHOP={nome:'Leison Barber Shop',whats:'5555996026501'};
 const SERV=AG.SERV;
 const BARB=[{id:'z',n:'Leison'}];
 
@@ -183,8 +183,7 @@ app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-
 function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
-if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada.</p>
-<form id="lf"><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><p id="err" class="err" role="alert"></p><button class="cta" type="submit">Entrar</button></form></div>`;return}
+if(!S.auth){location.replace('agenda/');return}
 const list=bks.filter(b=>b.dia===S.pdia).sort((a,b)=>a.hora.localeCompare(b.hora));
 const act=list.filter(b=>b.st!=='cancel');
 const rec=act.filter(b=>b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
@@ -233,7 +232,7 @@ app.addEventListener('change',e=>{if(e.target.id==='outra'&&e.target.value){cons
 app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='fone'){e.target.value=AG.foneMask(e.target.value);S.fone=e.target.value;e.target.setCustomValidity('');const r=document.getElementById('ferr');if(r)r.textContent=''}snap()});
 app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f'){if(!S.nome.trim()||!AG.foneOk(S.fone)){const f=document.getElementById(S.nome.trim()?'fone':'nome');f.focus();f.setCustomValidity(S.nome.trim()?AG.FONE_MSG:'Preencha seu nome');if(S.nome.trim())document.getElementById('ferr').textContent=AG.FONE_MSG;f.reportValidity();setTimeout(()=>f.setCustomValidity(''),1500);return}
 if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
-else if(e.target.id==='lf'){if(document.getElementById('pin').value===SHOP.pin){S.auth=true;render()}else document.getElementById('err').textContent='Senha errada.'}});
+});
 addEventListener('hashchange',render);
 const start=d=>{if(d&&d.step)S={...S,...d,auth:false};render()};
 hot?.ready?hot.ready(start):start(hot?.data);
