@@ -103,13 +103,21 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 <script src="dados.js"></script>
 <script src="voz.js"></script>
 <script>
-const PIN='1234';
+const PIN_H='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',LK='leison-login',MAXT=4,BLOQ=15*60000;
+const lk=()=>{try{return JSON.parse(localStorage.getItem(LK))||{n:0,ate:0}}catch(e){return{n:0,ate:0}}},lkSv=o=>localStorage.setItem(LK,JSON.stringify(o));
+const bloqMin=()=>{const o=lk();return o.ate>Date.now()?Math.ceil((o.ate-Date.now())/60000):0};
+async function hashPin(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const {foneOk,foneMask,FONE_MSG,SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
 let S={auth:false,tab:'dia',dia:today,form:null,msg:''};
 const wa=waLembrete;
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
+async function tentar(v){if(bloqMin()){render();return}
+if(await hashPin(v)===PIN_H){lkSv({n:0,ate:0});S.lmsg='';S.auth=true;S.tab='novo';S.form=null;render();return}
+const o=lk();o.n=(o.n||0)+1;const r=MAXT-o.n;
+if(r<=0){o.n=0;o.ate=Date.now()+BLOQ;S.lmsg=''}else S.lmsg=`Senha errada. ${r===1?'Resta 1 tentativa.':'Restam '+r+' tentativas.'}`;
+lkSv(o);render();if(!r||r<0)setTimeout(render,BLOQ+500)}
 function render(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
-if(!S.auth){app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><p class="err" id="err"></p><button class="cta" type="submit">Entrar</button></form>`;return}
+if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button></form>`;return}
 if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
@@ -214,7 +222,7 @@ app.addEventListener('change',e=>{if(e.target.id==='irdia'&&e.target.value){S.di
 app.addEventListener('change',e=>{if(e.target.id!=='vcf'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{const novos=lerVcf(String(fr.result));const L=db.contatos||(db.contatos=[]);const tem=new Set(L.map(c=>c.f));let add=0;for(const c of novos)if(!tem.has(c.f)){L.push(c);tem.add(c.f);add++}L.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));save();S.msg=novos.length?`${add} contato${add===1?'':'s'} novo${add===1?'':'s'} importado${add===1?'':'s'}${novos.length>add?` (${novos.length-add} já estavam aqui)`:''}. Só entram contatos com celular brasileiro válido.`:'Não achei contatos com celular nesse arquivo. Confira se é um arquivo .vcf.';vContatos()};fr.readAsText(e.target.files[0])});
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
 app.addEventListener('submit',e=>{e.preventDefault();
-if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;S.tab='novo';S.form=null;render()}else document.getElementById('err').textContent='Senha errada.';return}
+if(e.target.id==='lf'){tentar(document.getElementById('pin').value);return}
 if(e.target.id==='ff'){const dia=document.getElementById('fd').value,de=document.getElementById('fde').value,ate=document.getElementById('fat').value;if(!dia)return;db.config.folgas.push({id:Date.now(),dia,de,ate:de?ate:''});save();S.msg=de?'Horário bloqueado.':'Dia de folga marcado.';vHoras();return}
 if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;if(f.fone.trim()&&!foneOk(f.fone)){const el=document.getElementById('fone');document.getElementById('ferr').textContent=FONE_MSG;el.focus();return}f.fone=f.fone.trim()?foneOk(f.fone):'';const id=Date.now();
 const M=f.mode||'novo';
