@@ -33,7 +33,7 @@ return r.sort((a,b)=>hm(a.hora)-hm(b.hora))}
 function proximos(f,n){const r=[];let d=f.inicio;while(d<=f.ate&&r.length<n){if(d>=today&&!f.excl.includes(d))r.push(d);d=addD(d,f.cada*7)}return r}
 // Celular brasileiro: DDD válido + 9 + 8 dígitos. Devolve "55DDD9XXXXXXXX" ou null.
 const DDDS='11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
-function foneOk(s){let n=String(s||'').replace(/\D/g,'');if(n.length===13&&n.startsWith('55'))n=n.slice(2);if(n.length!==11)return null;if(!DDDS.includes(n.slice(0,2))||n[2]!=='9')return null;if(/^(\d)\1{7}$/.test(n.slice(3)))return null;return'55'+n}
+function foneOk(s){let n=String(s||'').replace(/\D/g,'').replace(/^0+/,'');if(n.length===13&&n.startsWith('55'))n=n.slice(2);else if(n.length>=13&&n.length<=14)n=n.slice(-11);if(n.length!==11)return null;if(!DDDS.includes(n.slice(0,2))||n[2]!=='9')return null;if(/^(\d)\1{7}$/.test(n.slice(3)))return null;return'55'+n}
 function foneMask(s){let n=String(s||'').replace(/\D/g,'');if(n.length>11&&n.startsWith('55'))n=n.slice(2);n=n.slice(0,11);if(n.length<=2)return n?'('+n:'';if(n.length<=7)return'('+n.slice(0,2)+') '+n.slice(2);return'('+n.slice(0,2)+') '+n.slice(2,7)+'-'+n.slice(7)}
 const FONE_MSG='Digite um celular com DDD, por exemplo (55) 99602-6501.';
 // expediente do dia: {a,f} ou null se fechado / folga o dia todo

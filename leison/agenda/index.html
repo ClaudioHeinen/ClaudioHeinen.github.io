@@ -96,7 +96,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 <body>
 <header><div class="hin" style="padding:18px 20px">
 <div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes fixos, preços e horários</span></div></div>
-<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
+<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
 </div></header>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
@@ -109,7 +109,7 @@ const wa=waLembrete;
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
 function render(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
 if(!S.auth){app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><p class="err" id="err"></p><button class="cta" type="submit">Entrar</button></form>`;return}
-if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='horas')return vHoras()}
+if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
 app.innerHTML=`<div class="nav"><button type="button" data-sem="-7" aria-label="Semana anterior">‹</button><strong>${br(dias[0])} a ${br(dias[6])}</strong><button type="button" data-sem="7" aria-label="Próxima semana">›</button></div>
@@ -124,7 +124,7 @@ ${liv.length?`<h2 style="font-size:22px">Horários livres</h2>${liv.map(h=>`<div
 function vNovo(){const f=S.form||(S.form={mode:'novo',id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:'09:00',cada:0,meses:12});const M=f.mode||'novo';
 const c=f.dia&&f.hora?conflito(f.dia,f.hora,f.serv,f.id):null;
 app.innerHTML=`<h2>${{novo:'Marcar horário',avulso:'Editar horário',dia:'Editar só este dia',fixo:'Editar cliente fixo'}[M]}</h2>${M==='dia'?`<p class="note" style="margin-top:0">Muda só ${br(f.orig)}. O fixo continua igual nas outras datas.</p>`:''}${M==='fixo'?`<p class="note" style="margin-top:0">Muda este cliente fixo a partir da data escolhida.</p>`:''}${M==='novo'?`<div class="voz"><div class="vrow"><button type="button" id="mic" class="mic" aria-label="Falar o agendamento">${S.ouvindo?'■':'🎤'}</button><input id="vtxt" placeholder="Ex.: João quarta dia 12 às 9h30, corte" value="${esc(S.vtxt||'')}"><button type="button" id="vok" class="ghost">Preencher</button></div><p class="vmsg">${S.ouvindo?'Ouvindo… fale o nome, o dia e a hora.':S.vmsg||'Toque no microfone e fale, ou digite a frase.'}</p></div>`:''}<form id="nf">
-<label for="nome">Cliente</label><input id="nome" required autocomplete="off" value="${esc(f.nome)}">
+<label for="nome">Cliente</label><input id="nome" required autocomplete="off" list="ctl" value="${esc(f.nome)}"><datalist id="ctl">${(db.contatos||[]).map(c=>`<option value="${esc(c.n)}">${foneMask(c.f)}</option>`).join('')}</datalist>
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" placeholder="(55) 99999-9999" maxlength="15" value="${esc(foneMask(f.fone))}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
 <label for="serv">Serviço</label><select id="serv">${SERV.map(s=>`<option value="${s.id}" ${s.id===f.serv?'selected':''}>${s.n} · R$ ${s.p}</option>`).join('')}</select>
 <div class="two"><div><label for="dia">${M==='fixo'?'A partir de':'Dia'}</label><input id="dia" type="date" required value="${f.dia}"></div><div><label for="hora">Hora</label><input id="hora" type="time" step="300" required value="${f.hora}"></div></div>
@@ -155,7 +155,9 @@ ${ord.map(w=>{const e=D[w];return`<div class="hrow"><label><input type="checkbox
 <button class="cta" type="submit">Bloquear</button></form>
 ${db.config.folgas.filter(f=>f.dia>=today).sort((a,b)=>a.dia<b.dia?-1:1).map(f=>`<div class="free"><span><b>${br(f.dia)}</b> · ${f.de?f.de+' às '+(f.ate||'fim do dia'):'dia todo'}</span><button type="button" data-frm="${f.id}">Liberar</button></div>`).join('')}
 ${S.msg?`<p class="warn" style="background:#d6f0e1;color:#0d5b33">${esc(S.msg)}</p>`:''}`;S.msg=''}
-app.addEventListener('input',e=>{if(e.target.id==='fone'){e.target.value=foneMask(e.target.value);const r=document.getElementById('ferr');if(r)r.textContent='';if(S.form)S.form.fone=e.target.value;return}const d=e.target.dataset,L=db.config.serv;
+app.addEventListener('input',e=>{if(e.target.id==='cq'){S.cq=e.target.value;const pos=e.target.selectionStart;vContatos();const el=document.getElementById('cq');el.focus();el.setSelectionRange(pos,pos);return}
+if(e.target.id==='nome'&&S.form){S.form.nome=e.target.value;const c=(db.contatos||[]).find(x=>x.n===e.target.value);if(c){S.form.fone=c.f;const fe=document.getElementById('fone');if(fe)fe.value=foneMask(c.f)}return}
+if(e.target.id==='fone'){e.target.value=foneMask(e.target.value);const r=document.getElementById('ferr');if(r)r.textContent='';if(S.form)S.form.fone=e.target.value;return}const d=e.target.dataset,L=db.config.serv;
 if(d.pn!==undefined){L[+d.pn].n=e.target.value;save()}
 else if(d.pp!==undefined){const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)){L[+d.pp].p=v;save()}}});
 app.addEventListener('change',e=>{const d=e.target.dataset,D=db.config.dias;
@@ -182,6 +184,31 @@ REC.onresult=e=>{const t=e.results[0][0].transcript;S.ouvindo=false;REC=null;apl
 REC.onerror=e=>{S.ouvindo=false;REC=null;S.vmsg=e.error==='not-allowed'?'O microfone foi bloqueado. Libere o microfone para este site nas configurações do navegador.':'Não ouvi nada. Toque no microfone e tente de novo.';vNovo()};
 REC.onend=()=>{if(S.ouvindo){S.ouvindo=false;REC=null;vNovo()}};
 try{REC.start()}catch(err){S.ouvindo=false;REC=null}}
+
+// ---- Contatos: importar arquivo .vcf (vCard) exportado do iPhone ou Android
+function lerVcf(txt){const out=[];const raw=txt.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'');
+for(const card of raw.split(/BEGIN:VCARD/i).slice(1)){let n='',tels=[];
+for(const l of card.split('\n')){const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i).toUpperCase(),v=l.slice(i+1).trim();
+if(/^(ITEM\d+\.)?FN([;:]|$)/.test(k))n=dq(k,v);else if(!n&&/^(ITEM\d+\.)?N([;:]|$)/.test(k)){const p=dq(k,v).split(';');n=[p[1],p[0]].filter(Boolean).join(' ')}
+else if(/^(ITEM\d+\.)?TEL/.test(k))tels.push(v)}
+const f=tels.map(foneOk).find(Boolean);if(n&&f)out.push({n:n.replace(/\\,/g,',').trim(),f})}
+return out}
+function dq(k,v){if(!/QUOTED-PRINTABLE/.test(k))return v;try{return decodeURIComponent(v.replace(/=\n/g,'').replace(/=([0-9A-F]{2})/gi,'%$1'))}catch(e){return v}}
+function vContatos(){const L=db.contatos||[];const q=tiraA(S.cq||'');const vis=(q?L.filter(c=>tiraA(c.n).includes(q)||c.f.includes(q.replace(/\D/g,'')||'#')):L).slice(0,50);
+app.innerHTML=`<h2>Contatos</h2>
+<p class="note" style="margin-top:0">Traga os contatos do celular uma vez só. Depois, em “+ Marcar”, é só começar a digitar o nome que o WhatsApp vem junto.</p>
+<label class="cta" for="vcf" style="display:flex;align-items:center;justify-content:center;cursor:pointer">Importar contatos (arquivo .vcf)</label><input id="vcf" type="file" accept=".vcf,text/vcard,text/x-vcard" style="position:absolute;opacity:0;width:1px;height:1px">
+<details style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Como tirar os contatos do iPhone</summary><ol style="line-height:1.6;padding-left:20px">
+<li>No computador, entre em <b>icloud.com</b> com o Apple ID e abra <b>Contatos</b>.</li><li>Selecione todos (Ctrl+A ou Cmd+A).</li><li>Toque na engrenagem ou nos três pontinhos e escolha <b>Exportar vCard</b>.</li><li>Abra esta tela no mesmo computador e toque em <b>Importar contatos</b>, escolhendo o arquivo baixado.</li></ol>
+<p class="note">Sem computador: no iPhone, abra o app Contatos, toque em <b>Listas</b>, segure em <b>Todos os Contatos</b>, toque em <b>Exportar</b> e salve em Arquivos. Depois toque em Importar aqui e escolha esse arquivo.</p></details>
+${S.msg?`<p class="warn" style="background:#d6f0e1;color:#0d5b33">${esc(S.msg)}</p>`:''}
+<h2 style="font-size:22px">${L.length} contato${L.length===1?'':'s'} salvos</h2>
+${L.length?`<input id="cq" placeholder="Buscar nome ou número" value="${esc(S.cq||'')}" style="margin-bottom:10px">
+${vis.map(c=>`<div class="free"><span><b>${esc(c.n)}</b><br><span style="white-space:nowrap">${foneMask(c.f)}</span></span><button type="button" data-cmarcar="${esc(c.f)}">Marcar</button></div>`).join('')}
+${L.length>vis.length&&!q?`<p class="note">Mostrando 50. Use a busca para achar os outros.</p>`:''}
+<button type="button" class="danger" id="czera" style="width:100%;margin-top:12px">Apagar todos os contatos importados</button>`:''}`;S.msg=''}
+const tiraA=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+app.addEventListener('change',e=>{if(e.target.id!=='vcf'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{const novos=lerVcf(String(fr.result));const L=db.contatos||(db.contatos=[]);const tem=new Set(L.map(c=>c.f));let add=0;for(const c of novos)if(!tem.has(c.f)){L.push(c);tem.add(c.f);add++}L.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));save();S.msg=novos.length?`${add} contato${add===1?'':'s'} novo${add===1?'':'s'} importado${add===1?'':'s'}${novos.length>add?` (${novos.length-add} já estavam aqui)`:''}. Só entram contatos com celular brasileiro válido.`:'Não achei contatos com celular nesse arquivo. Confira se é um arquivo .vcf.';vContatos()};fr.readAsText(e.target.files[0])});
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
 app.addEventListener('submit',e=>{e.preventDefault();
 if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;S.tab='novo';S.form=null;render()}else document.getElementById('err').textContent='Senha errada.';return}
@@ -209,9 +236,11 @@ else if(d.prm){const L=db.config.serv;if(L.length<2)return;if(t.dataset.ok!=='1'
 else if(d.frm){db.config.folgas=db.config.folgas.filter(f=>f.id!==+d.frm);save();S.msg='Liberado.';vHoras()}
 else if(t.id==='mic'){ouvir()}
 else if(t.id==='vok'){const v=document.getElementById('vtxt').value.trim();if(v)aplicaVoz(v)}
+else if(d.cmarcar){const c=(db.contatos||[]).find(x=>x.f===d.cmarcar);S.form={mode:'novo',id:null,nome:c.n,fone:c.f,serv:'c',dia:S.dia,hora:'09:00',cada:0,meses:12};S.tab='novo';render()}
+else if(t.id==='czera'){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque de novo para apagar todos';return}db.contatos=[];save();S.msg='Contatos apagados.';vContatos()}
 else if(t.id==='cancel'){S.form=null;S.tab='dia';render()}
 else if(t.id==='ok'){}});
-tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.vtxt='';S.vmsg='';if(t.dataset.tab==='sair'){S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
+tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.vtxt='';S.vmsg='';S.cq='';if(t.dataset.tab==='sair'){S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
 render();
 </script>
 </body>
