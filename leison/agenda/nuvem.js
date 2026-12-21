@@ -25,7 +25,7 @@ if(!data.ok)return data;const r=await sb.auth.signInWithPassword({email,password
 // Esqueci a senha: o Supabase manda um link para o e-mail; ao voltar por ele, a página pede a senha nova.
 async function esqueci(email){email=String(email||'').trim().toLowerCase();if(!email)return'email';const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});return error?(/rate|limit/i.test(error.message)?'limite':'erro'):''}
 let rec=/type=recovery/.test(location.hash);
-if(!window.AG_PUB)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){rec=true;window.AG_recuperar&&window.AG_recuperar()}});
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){rec=true;window.AG_recuperar&&window.AG_recuperar()}});
 async function sair(){logado=false;await sb.auth.signOut()}
 async function sessao(){const{data}=await sb.auth.getSession();logado=!!(data&&data.session);return logado}
 async function trocarSenha(nova){const{error}=await sb.rpc('trocar_senha',{p_nova:nova});return error?'tente de novo':''}
@@ -72,9 +72,12 @@ async function reservar(item){try{const{error}=await sb.rpc('reservar',{p_id:ID,
 // ---- conta do cliente (celular + senha). A senha é conferida no servidor, com o mesmo limite de 4 tentativas.
 const emailCli=f=>'c'+String(f).replace(/\D/g,'')+'@'+ID+'.clientes.invalid';
 async function abrir(email,segredo){const r=await sb.auth.signInWithPassword({email,password:segredo});return!r.error}
-async function cliEntrar(fone,senha){const{data,error}=await sb.rpc('entrar',{p_email:emailCli(fone),p_senha:senha});if(error||!data)return{ok:false,erro:true};if(!data.ok)return data;return await abrir(emailCli(fone),data.segredo)?{ok:true}:{ok:false,erro:true}}
-async function cliCriar(nome,fone,senha){const{data,error}=await sb.rpc('criar_conta',{p_agenda:ID,p_nome:nome,p_fone:fone,p_senha:senha});if(error||!data)return{ok:false,erro:'rede'};if(!data.ok)return data;return await abrir(data.email,data.segredo)?{ok:true}:{ok:false,erro:'rede'}}
-async function cliSessao(){const{data}=await sb.auth.getSession();const u=data&&data.session&&data.session.user;return!!(u&&/\.clientes\.invalid$/.test(u.email||''))}
+async function cliEntrar(fone,senha){const{data,error}=await sb.rpc('entrar_cliente',{p_agenda:ID,p_fone:fone,p_senha:senha});if(error||!data)return{ok:false,erro:true};if(!data.ok)return data;return await abrir(data.email,data.segredo)?{ok:true}:{ok:false,erro:true}}
+async function cliCriar(nome,fone,senha,email){const{data,error}=await sb.rpc('criar_conta',{p_agenda:ID,p_nome:nome,p_fone:fone,p_senha:senha,p_email:email||null});if(error||!data)return{ok:false,erro:'rede'};if(!data.ok)return data;return await abrir(data.email,data.segredo)?{ok:true}:{ok:false,erro:'rede'}}
+async function cliSessao(){const{data}=await sb.auth.getSession();return!!(data&&data.session&&data.session.user)}
+// e-mail do cliente (para recuperar a senha)
+async function meuEmail(){const{data:s}=await sb.auth.getSession();const u=s&&s.session&&s.session.user;if(!u)return'';return/\.invalid$/.test(u.email||'')?'':u.email}
+async function definirEmail(e){const{data,error}=await sb.rpc('definir_email',{p_email:e});return error||!data?{ok:false,erro:'rede'}:data}
 async function minhas(){const{data,error}=await sb.rpc('minhas_reservas',{p_id:ID});return error?null:data}
 async function desmarcar(id){const{error}=await sb.rpc('desmarcar',{p_id:ID,p_item:id});return error?(/tarde/.test(error.message)?'tarde':/pago/.test(error.message)?'pago':'erro'):true}
 async function cliSair(){await sb.auth.signOut()}
@@ -100,5 +103,5 @@ async function fazerPedido(itens){try{const{data,error}=await sb.rpc('fazer_pedi
 async function meusPedidos(){const{data:s}=await sb.auth.getSession();const u=s&&s.session&&s.session.user;if(!u)return[];const{data,error}=await sb.from('pedidos').select('*').eq('cliente',u.id).order('criado',{ascending:false}).limit(20);return error?[]:data}
 async function cancelarPedido(id){const{data,error}=await sb.rpc('cancelar_pedido',{p_id:id});return!error&&data===true}
 
-return{fotoUrl,produtos,salvarProduto,apagarProduto,enviarFoto,apagarFoto,pedidosLoja,mudarPedido,fazerPedido,meusPedidos,cancelarPedido,pagar,cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,esqueci,emRecuperacao:()=>rec,fimRecuperacao:()=>{rec=false},sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
+return{fotoUrl,produtos,salvarProduto,apagarProduto,enviarFoto,apagarFoto,pedidosLoja,mudarPedido,fazerPedido,meusPedidos,cancelarPedido,pagar,cliEntrar,cliCriar,cliSessao,meuEmail,definirEmail,minhas,desmarcar,cliSair,entrar,esqueci,emRecuperacao:()=>rec,fimRecuperacao:()=>{rec=false},sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
 })();

@@ -282,6 +282,10 @@ main{max-width:1240px;padding:12px 48px 64px}
 .pz-li2 .pz-q{max-width:170px}
 @media (min-width:700px){.pz-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media (min-width:1024px){.pz-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pz-bar{max-width:460px;margin-left:auto}}
+.opc{font-weight:500;color:var(--ink-2);font-size:14px}
+.linkbtn{background:none;border:0;min-height:44px;padding:0;color:#e9e4da;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+#cem input,#ctr input{margin:0}
+.err.okm{color:#7ee2a8}
 </style>
 
 </head>
@@ -453,21 +457,24 @@ const ent=s.modo==='entrar';
 return`<div class="seg2" role="group" aria-label="Sua conta"><button type="button" class="opt ${ent?'':'sel'}" aria-pressed="${!ent}" data-modo="novo"><b>Primeira vez</b><span>Crie sua conta em 1 passo</span></button><button type="button" class="opt ${ent?'sel':''}" aria-pressed="${ent}" data-modo="entrar"><b>Já tenho conta</b><span>Celular e senha</span></button></div>
 ${ent?'':`<label for="nome">Nome</label><input id="nome" autocomplete="name" required value="${esc(s.nome)}">`}
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="(55) 99999-9999" maxlength="15" value="${esc(s.fone)}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
+${ent?'':`<label for="cemail">E-mail <span class="opc">(opcional, para recuperar a senha)</span></label><input id="cemail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(s.email||'')}">`}
 <label for="senha">${ent?'Senha':'Crie uma senha (mínimo 6)'}</label><input id="senha" type="password" minlength="6" required autocomplete="${ent?'current-password':'new-password'}">
-<p class="err" id="cerr" role="alert">${esc(s.cerr||'')}</p>`}
+<p class="err" id="cerr" role="alert">${esc(s.cerr||'')}</p>${ent?'<button type="button" class="linkbtn" id="cesq">Esqueci a senha</button>':''}`}
 async function carregaCli(){try{if(await NUVEM.cliSessao()){const m=await NUVEM.minhas();CLI=m&&m.nome?m:null}else CLI=null}catch(e){CLI=null}
-if(CLI){S.nome=CLI.nome;S.fone=AG.foneMask(CLI.fone.slice(2))}render();carregaPeds()}
+if(CLI){S.nome=CLI.nome;S.fone=AG.foneMask(CLI.fone.slice(2));CLI.email=await NUVEM.meuEmail()}render();carregaPeds()}
 function msgConta(R){if(R.bloq_min)return`Muitas tentativas. Tente de novo em ${R.bloq_min} min.`;if(R.restam)return`Celular ou senha errados. ${R.restam===1?'Resta 1 tentativa.':'Restam '+R.restam+' tentativas.'}`;
-return{existe:'Esse celular já tem conta. Toque em "Já tenho conta".',fone:AG.FONE_MSG,nome:'Preencha seu nome.',senha:'A senha precisa ter de 6 a 72 caracteres.',limite:'Muitas contas novas agora. Tente mais tarde.',rede:'Não deu para conectar. Tente de novo.'}[R.erro]||(R.erro===true?'Não deu para conectar. Tente de novo.':'Celular ou senha errados.')}
+return{existe:'Esse celular já tem conta. Toque em "Já tenho conta".',fone:AG.FONE_MSG,nome:'Preencha seu nome.',senha:'A senha precisa ter de 6 a 72 caracteres.',limite:'Muitas contas novas agora. Tente mais tarde.',email:'Confira o e-mail. Ou deixe em branco.',email_existe:'Esse e-mail já está em outra conta. Use outro ou deixe em branco.',rede:'Não deu para conectar. Tente de novo.'}[R.erro]||(R.erro===true?'Não deu para conectar. Tente de novo.':'Celular ou senha errados.')}
 // valida e entra/cria conta; devolve true se ficou logado
 async function fazConta(){const ent=S.modo==='entrar';const sen=(document.getElementById('senha')||{}).value||'';
 if(!ent&&!S.nome.trim()){S.cerr='Preencha seu nome.';render();return false}
 if(!AG.foneOk(S.fone)){S.cerr=AG.FONE_MSG;render();return false}
 if(sen.length<6){S.cerr='A senha precisa ter pelo menos 6 letras ou números.';render();return false}
 S.cerr=ent?'Entrando…':'Criando sua conta…';render();
-const f=AG.foneOk(S.fone);const R=ent?await NUVEM.cliEntrar(f,sen):await NUVEM.cliCriar(S.nome.trim(),f,sen);
+const f=AG.foneOk(S.fone);const R=ent?await NUVEM.cliEntrar(f,sen):await NUVEM.cliCriar(S.nome.trim(),f,sen,(S.email||'').trim());
 if(!R.ok){S.cerr=msgConta(R);render();return false}S.cerr='';const v=VIEW;VIEW='x';await carregaCli();VIEW=v;return true}
 function conta(){document.getElementById('sub').textContent='Sua conta';
+if(S.rec){app.innerHTML=`<h2>Senha nova</h2><form id="csn"><label for="cn1">Nova senha (mínimo 6)</label><input id="cn1" type="password" minlength="6" maxlength="72" required autocomplete="new-password"><label for="cn2">Repita a senha</label><input id="cn2" type="password" minlength="6" maxlength="72" required autocomplete="new-password"><p class="err" role="alert">${esc(S.cerr||'')}</p><button class="cta" type="submit">Salvar senha nova</button></form>`;return}
+if(!CLI&&S.cesq){app.innerHTML=`<h2>Esqueci a senha</h2><p class="note" style="margin-top:0">Digite o e-mail da sua conta. Mandamos um link para criar uma senha nova.</p><form id="cre"><label for="remail">E-mail</label><input id="remail" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(S.email||'')}"><p class="err" role="alert">${esc(S.cerr||'')}</p><button class="cta" type="submit">Mandar link</button><button class="ghost" type="button" id="cvolta" style="width:100%;margin-top:10px">Voltar</button></form><p class="note">Não cadastrou e-mail? Chame no <a href="https://wa.me/${SHOP.whats}">WhatsApp</a> que a barbearia ajuda.</p>`;return}
 if(!CLI){app.innerHTML=`<h2>Minha conta</h2><p class="note" style="margin-top:0">Entre para ver e desmarcar seus horários.</p><form id="cf">${camposConta(S)}<button class="cta" type="submit">${S.modo==='entrar'?'Entrar':'Criar conta'}</button></form>`;return}
 const L=CLI.itens||[];
 app.innerHTML=`<h2>Olá, ${esc(CLI.nome.split(' ')[0])}!</h2><p class="note" style="margin-top:0">${esc(AG.foneMask(CLI.fone.slice(2)))}</p>
@@ -475,9 +482,15 @@ ${blocoPedidos()}<h2>Seus horários</h2>${L.length?L.map(i=>{const x=sv(i.serv)|
 ${i.pago?'':`<button type="button" class="ghost" data-desm="${Number(i.id)}" style="margin-top:8px">${S.conf===Number(i.id)?'Toque de novo para desmarcar':'Desmarcar'}</button>`}</div>`}).join(''):'<div class="empty">Nenhum horário marcado.</div>'}
 ${S.cmsg?`<p class="err" role="alert">${esc(S.cmsg)}</p>`:''}
 <p class="note">Para desmarcar com menos de 2 horas, chame no <a href="https://wa.me/${SHOP.whats}">WhatsApp</a>.</p>
-<button type="button" class="cta" id="goag">Marcar horário</button> <button type="button" class="ghost" id="clisair" style="margin-top:10px;width:100%">Sair da conta</button>`}
+<button type="button" class="cta" id="goag">Marcar horário</button>
+<h2>Sua conta</h2>
+<form id="cem" class="sum"><label for="mmail" style="margin-top:0">E-mail para recuperar a senha</label><input id="mmail" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="seuemail@exemplo.com" value="${esc(CLI.email||'')}"><button class="ghost" type="submit" style="width:100%;margin-top:10px">${CLI.email?'Trocar e-mail':'Salvar e-mail'}</button>${S.emsg?`<p class="err ${/^E-mail salvo/.test(S.emsg)?'okm':''}" role="alert" style="margin:8px 0 0">${esc(S.emsg)}</p>`:''}</form>
+<form id="ctr" class="sum"><label for="tn1" style="margin-top:0">Trocar senha</label><input id="tn1" type="password" minlength="6" maxlength="72" required autocomplete="new-password" placeholder="Senha nova"><input id="tn2" type="password" minlength="6" maxlength="72" required autocomplete="new-password" placeholder="Repita a senha nova" style="margin-top:8px"><button class="ghost" type="submit" style="width:100%;margin-top:10px">Salvar senha</button>${S.tmsg?`<p class="err ${/^Senha trocada/.test(S.tmsg)?'okm':''}" role="alert" style="margin:8px 0 0">${esc(S.tmsg)}</p>`:''}</form>
+<button type="button" class="ghost" id="clisair" style="margin-top:14px;width:100%">Sair da conta</button>`}
 app.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.modo){e.stopImmediatePropagation();S.modo=d.modo;S.cerr='';const n=document.getElementById('nome'),f=document.getElementById('fone');if(n)S.nome=n.value;if(f)S.fone=f.value;render();return}
+if(t.id==='cesq'){e.stopImmediatePropagation();const f=document.getElementById('fone');if(f)S.fone=f.value;S.cesq=true;S.cerr='';VIEW='conta';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='conta'));render();return}
+if(t.id==='cvolta'){e.stopImmediatePropagation();S.cesq=false;S.cerr='';render();return}
 if(t.id==='clisair'){e.stopImmediatePropagation();await NUVEM.cliSair();CLI=null;S.nome='';S.fone='';S.cmsg='';render();return}
 if(t.id==='goag'){e.stopImmediatePropagation();VIEW='agendar';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='agendar'));S.step='escolha';render();return}
 if(d.pagar||t.id==='pagarok'){e.stopImmediatePropagation();let id=Number(d.pagar);if(!d.pagar){const b=(CLI&&CLI.itens||[]).find(i=>i.dia===S.dia&&i.hora===S.hora&&!i.pago);if(!b){S.pmsg='Abra "Minha conta" para pagar.';render();return}id=Number(b.id)}
@@ -544,16 +557,21 @@ else if(d.cancel){bks.find(b=>b.id==d.cancel).st='cancel';save(bks)}
 else return;
 render();const k=['serv','dia','hora','pag'].find(x=>d[x]);if(k){const el=app.querySelector(`[data-${k}="${CSS.escape(d[k])}"]`);if(el)el.classList.add('just')}});
 app.addEventListener('change',e=>{if(e.target.id==='outra'&&e.target.value){const v=e.target.value,t=ymd(new Date());S.dia=v<t?t:v;S.hora=null;render()}});
-app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='fone'){e.target.value=AG.foneMask(e.target.value);S.fone=e.target.value;e.target.setCustomValidity('');const r=document.getElementById('ferr');if(r)r.textContent=''}snap()});
+app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='cemail'||e.target.id==='remail')S.email=e.target.value;if(e.target.id==='fone'){e.target.value=AG.foneMask(e.target.value);S.fone=e.target.value;e.target.setCustomValidity('');const r=document.getElementById('ferr');if(r)r.textContent=''}snap()});
 app.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='cf'){await fazConta();render();return}
+if(e.target.id==='cre'){S.email=document.getElementById('remail').value;S.cerr='Mandando…';render();const r=await NUVEM.esqueci(S.email);S.cerr=r==='limite'?'Muitos pedidos agora. Tente de novo em 1 hora.':r?'Não deu para mandar. Tente de novo.':'Pronto. Se esse e-mail estiver numa conta, o link chega em alguns minutos. Olhe também o lixo eletrônico.';render();return}
+if(e.target.id==='csn'){const a=document.getElementById('cn1').value,b=document.getElementById('cn2').value;if(a.length<6){S.cerr='A senha precisa ter pelo menos 6 letras ou números.';render();return}if(a!==b){S.cerr='As duas senhas não são iguais.';render();return}S.cerr='Salvando…';render();const er=await NUVEM.trocarSenha(a);if(er){S.cerr='Não deu para salvar. Abra o link do e-mail de novo.';render();return}NUVEM.fimRecuperacao();history.replaceState(null,'',location.pathname);S.rec=false;S.cerr='';S.cmsg='Senha nova salva.';await carregaCli();return}
+if(e.target.id==='cem'){const v=document.getElementById('mmail').value;S.emsg='Salvando…';render();const R=await NUVEM.definirEmail(v);if(R.ok){CLI.email=R.email;S.emsg='E-mail salvo.'}else S.emsg=R.erro==='email_existe'?'Esse e-mail já está em outra conta.':R.erro==='email'?'Confira o e-mail.':'Não deu para salvar. Tente de novo.';render();return}
+if(e.target.id==='ctr'){const a=document.getElementById('tn1').value,b=document.getElementById('tn2').value;if(a.length<6){S.tmsg='A senha precisa ter pelo menos 6 letras ou números.';render();return}if(a!==b){S.tmsg='As duas senhas não são iguais.';render();return}S.tmsg='Salvando…';render();const er=await NUVEM.trocarSenha(a);S.tmsg=er?'Não deu para salvar. Tente de novo.':'Senha trocada.';render();return}
 if(e.target.id==='f'&&!CLI){if(await fazConta())finish(false);return}
 if(e.target.id==='f'){if(!S.nome.trim()||!AG.foneOk(S.fone)){const f=document.getElementById(S.nome.trim()?'fone':'nome');f.focus();f.setCustomValidity(S.nome.trim()?AG.FONE_MSG:'Preencha seu nome');if(S.nome.trim())document.getElementById('ferr').textContent=AG.FONE_MSG;f.reportValidity();setTimeout(()=>f.setCustomValidity(''),1500);return}
 if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
 });
 addEventListener('hashchange',render);
+window.AG_recuperar=()=>{S.rec=true;S.cerr='';VIEW='conta';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='conta'));render()};
 const start=d=>{if(d&&d.step)S={...S,...d,auth:false};
 {const q=new URLSearchParams(location.search).get('pago');if(q){VIEW='conta';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='conta'));
-S.cmsg=q==='ok'?'Pagamento recebido! Pode levar alguns minutos para aparecer como Pago.':q==='pendente'?'Pagamento em análise. Assim que aprovar, aparece como Pago.':'O pagamento não foi concluído. Tente de novo ou pague na barbearia.';history.replaceState(null,'',location.pathname)}}S.pag='local';render();NUVEM.publico();carregaCli()};
+S.cmsg=q==='ok'?'Pagamento recebido! Pode levar alguns minutos para aparecer como Pago.':q==='pendente'?'Pagamento em análise. Assim que aprovar, aparece como Pago.':'O pagamento não foi concluído. Tente de novo ou pague na barbearia.';history.replaceState(null,'',location.pathname)}}S.pag='local';render();NUVEM.publico();carregaCli();if(NUVEM.emRecuperacao())window.AG_recuperar()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
