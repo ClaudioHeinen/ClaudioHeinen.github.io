@@ -97,7 +97,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 <body>
 <header><div class="hin" style="padding:18px 20px">
 <div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes fixos, preços e horários</span></div></div>
-<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
+<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><button type="button" data-tab="copia" aria-pressed="false">Cópia</button><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
 </div></header>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
@@ -118,7 +118,7 @@ if(r<=0){o.n=0;o.ate=Date.now()+BLOQ;S.lmsg=''}else S.lmsg=`Senha errada. ${r===
 lkSv(o);render();if(!r||r<0)setTimeout(render,BLOQ+500)}
 function render(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
 if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button></form>`;return}
-if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras()}
+if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
 app.innerHTML=`<div class="nav"><button type="button" data-sem="-7" aria-label="Semana anterior">‹</button><strong>${br(dias[0])} a ${br(dias[6])}</strong><button type="button" data-sem="7" aria-label="Próxima semana">›</button></div>
@@ -195,6 +195,25 @@ REC.onerror=e=>{S.ouvindo=false;REC=null;S.vmsg=e.error==='not-allowed'?'O micro
 REC.onend=()=>{if(S.ouvindo){S.ouvindo=false;REC=null;vNovo()}};
 try{REC.start()}catch(err){S.ouvindo=false;REC=null}}
 
+
+// ---- Cópia de segurança (backup manual enquanto não há nuvem)
+const BK='leison-backup-data';
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function vCopia(){const ult=localStorage.getItem(BK);const n=(db.fixos||[]).length,a=(db.avulsos||[]).length;
+app.innerHTML=`<div class="card"><h2>Cópia de segurança</h2>
+<p>Sua agenda fica salva só neste aparelho. Baixe uma cópia toda semana e guarde no iCloud, WhatsApp ou e-mail.</p>
+<p><b>${n}</b> clientes fixos, <b>${a}</b> horários avulsos.<br>Última cópia: <b>${ult?new Date(+ult).toLocaleString('pt-BR'):'nunca'}</b></p>
+<button class="cta" type="button" id="bkbaixa">Baixar cópia</button>
+<label class="ghost" for="bkarq" style="display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:10px">Restaurar cópia</label><input id="bkarq" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px">
+<p class="err" role="alert">${esc(S.bkmsg||'')}</p></div>`}
+app.addEventListener('click',e=>{if(!e.target.closest('#bkbaixa'))return;
+const blob=new Blob([JSON.stringify({app:'leison-agenda',v:1,em:new Date().toISOString(),db})],{type:'application/json'});
+const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='agenda-leison-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+localStorage.setItem(BK,String(Date.now()));S.bkmsg='Cópia baixada. Guarde o arquivo num lugar seguro.';vCopia()});
+app.addEventListener('change',e=>{if(e.target.id!=='bkarq'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{let o;try{o=JSON.parse(String(fr.result))}catch(x){}
+if(!o||o.app!=='leison-agenda'||!o.db||!Array.isArray(o.db.fixos)){S.bkmsg='Arquivo inválido. Escolha uma cópia baixada aqui.';vCopia();return}
+if(!confirm('Trocar a agenda deste aparelho pela cópia de '+new Date(o.em).toLocaleString('pt-BR')+'?'))return;
+localStorage.setItem(AG.KEY,JSON.stringify(o.db));location.reload()};fr.readAsText(e.target.files[0])});
 // ---- Contatos: importar arquivo .vcf (vCard) exportado do iPhone ou Android
 function lerVcf(txt){const out=[];const raw=txt.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'');
 for(const card of raw.split(/BEGIN:VCARD/i).slice(1)){let n='',tels=[];
