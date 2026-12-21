@@ -73,6 +73,8 @@ input:focus{border-color:var(--enamel)}
 .lock{max-width:380px;margin:40px auto;text-align:center}
 .empty{color:var(--ink-2);padding:20px;text-align:center;background:var(--paper);border-radius:var(--r);border:1.5px dashed var(--line)}
 .err{color:var(--pole);min-height:1.5em;font-weight:600}
+.vtabs{max-width:960px;margin:auto;display:flex;gap:8px;padding:16px 16px 0}.vtabs button{flex:1;background:var(--paper);border:2px solid var(--line);color:var(--ink);border-radius:999px}.vtabs button[aria-pressed=true]{background:var(--enamel);border-color:var(--enamel);color:#fff}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}.feed .instagram-media{min-width:0!important;width:100%!important;margin:0!important}
 </style>
 
 </head>
@@ -83,8 +85,10 @@ input:focus{border-color:var(--enamel)}
 <div class="info"><span>Do tradicional ao mais ousado</span><span>Desde 2018</span><span>Av. Dom Pedro II, 2816, Santo Cristo-RS</span><span>Seg a sáb 8h–20h</span></div>
 <div class="links"><a class="btn wa" href="https://wa.me/5555996026501" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-signal" href="https://search.google.com/local/writereview?placeid=ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">★ Avalie no Google</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">@leison_barber</a><a class="btn btn-line" style="color:#fff" href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">Como chegar</a></div>
 </div></header>
+<nav class="vtabs" aria-label="Seções"><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="cortes" aria-pressed="false">Cortes recentes</button></nav>
 <main id="app" aria-live="polite"></main>
 <script src="agenda/dados.js"></script>
+<script src="cortes.js"></script>
 <script>
 {
 const SHOP={nome:'Leison Barber Shop',pin:'1234',whats:'5555996026501'};
@@ -201,7 +205,12 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 </div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
-function render(){if(location.hash==='#painel'){location.replace('agenda/');return}const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
+let VIEW='agendar';
+function cortes(){app.innerHTML=`<h2>Cortes recentes</h2><div class="feed">${CORTES.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`).join('')}</div>
+<p style="margin-top:18px"><a class="btn btn-line" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">Ver mais no @leison_barber</a></p>`;
+if(window.instgrm)instgrm.Embeds.process();else if(!document.getElementById('igjs')){const sc=document.createElement('script');sc.id='igjs';sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc)}}
+document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});
+function render(){if(location.hash==='#painel'){location.replace('agenda/');return}if(VIEW==='cortes'){cortes();return}const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
