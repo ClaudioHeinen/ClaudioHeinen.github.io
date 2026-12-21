@@ -387,6 +387,54 @@ header.vit .vidro{background:linear-gradient(90deg,#050505 0%,#050505 30%,rgba(5
 @media (max-width:1023px){header.vit{min-height:0}.hin{padding:170px 20px 30px!important}
 .selo{right:8px;top:62px;width:118px;height:118px}}
 @media (min-width:1024px){.selo{left:560px;top:150px;bottom:auto;width:170px;height:170px}}
+/* ===== v3: selo centralizado no mosaico + botões "cool" ===== */
+@media (min-width:1024px){
+.selo{left:auto!important;right:calc((100vw - 700px)/2 - 130px)!important;top:50%!important;bottom:auto!important;width:260px!important;height:260px!important;transform:translateY(-50%)}
+.selo text{font-size:14px}
+}
+.selo{background:none}
+.selo circle.fundo{fill:rgba(5,5,5,.55)}
+/* cartões de serviço: vidro com borda em degradê */
+.grid .opt,.row .opt,.slots .opt,.seg2,.sum,.tk-card{border:1px solid transparent!important;background:linear-gradient(160deg,#141415,#0c0c0d) padding-box,linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 40%,rgba(241,211,138,.18)) border-box!important}
+.grid .opt{border-radius:22px!important;padding:18px 48px 18px 18px!important;transition:transform .35s var(--ease),box-shadow .35s var(--ease)!important}
+.grid .opt b{font:800 22px/1.05 var(--display)!important;text-transform:uppercase;letter-spacing:.02em}
+.grid .opt span{font-weight:700!important;color:var(--led)!important;margin-top:6px}
+.grid .opt:hover:not(:disabled),.row .opt:hover:not(:disabled),.slots .opt:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(241,211,138,.35)}
+.grid .opt::after{border-color:rgba(255,255,255,.25)!important;top:50%!important;transform:translateY(-50%)}
+/* selecionado: dourado vivo com brilho */
+.opt.sel,.row .opt.sel,.slots .opt.sel,.grid .opt.sel{background:linear-gradient(135deg,#f6dc98,#d4ac55 45%,#a9852f) padding-box,linear-gradient(135deg,#fff3c9,#c9a24b) border-box!important;color:#140e02!important;box-shadow:0 0 0 0 transparent,0 16px 36px -12px rgba(241,211,138,.6)!important;transform:translateY(-2px)}
+.opt.sel b{color:#140e02!important}.opt.sel span,.opt.sel i,.grid .opt.sel span{color:#4a3810!important}
+.grid .opt.sel::after{background-color:#140e02!important;border-color:#140e02!important}
+.just{animation:pop .5s var(--ease)!important}
+@keyframes pop{0%{transform:scale(.92) rotate(-1deg)}55%{transform:scale(1.04) rotate(.6deg)}100%{transform:translateY(-2px)}}
+/* dias e horários em cápsulas */
+.row .opt{border-radius:999px!important;width:78px!important;min-height:86px;padding:12px 6px!important}
+.row .opt span{text-transform:uppercase;font-size:11px!important;letter-spacing:.14em;font-weight:700!important}
+.row .opt b{font:800 20px/1 var(--display)!important}
+.slots{gap:10px!important}
+.slots .opt{border-radius:999px!important;min-height:52px}
+.slots .opt b{font-size:21px!important}
+.slots .opt:disabled{background:none!important;border:1px dashed #232325!important;box-shadow:none;transform:none}
+/* botão principal: ouro com brilho correndo */
+.cta,.go{position:relative;overflow:hidden;border-radius:999px!important;font:800 20px/1 var(--display)!important;text-transform:uppercase;letter-spacing:.05em}
+.cta::after,.go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:brilho 3.2s 1.2s ease-in-out infinite}
+.cta:disabled::after{display:none}
+@keyframes brilho{0%{left:-60%}45%,100%{left:130%}}
+.cta:hover:not(:disabled),.go:hover{transform:translateY(-2px);box-shadow:0 22px 44px -14px rgba(241,211,138,.7)!important}
+/* botões secundários: vidro */
+.ghost,a.ghost{border-radius:999px!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(255,255,255,.04)!important;backdrop-filter:blur(8px);color:#f2efe8!important}
+.ghost:hover{border-color:var(--led)!important;color:var(--led)!important}
+.links a,.foot nav a{border-radius:999px!important;transition:transform .25s var(--ease),border-color .25s,color .25s}
+.links a:hover,.foot nav a:hover{transform:translateY(-2px);border-color:var(--led)!important}
+/* abas: vidro flutuante */
+.vtabs .seg{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(10px)}
+.vtabs button{font-weight:700}
+/* títulos com número vazado */
+h2 em{color:transparent!important;-webkit-text-stroke:1.2px var(--ouro);font-size:40px!important}
+input{border-radius:16px!important}
+input:focus{border-color:var(--led)!important;box-shadow:0 0 0 4px rgba(241,211,138,.12)!important}
+@media (prefers-reduced-motion:reduce){.cta::after,.go::after{animation:none;display:none}}
+@media (min-width:1024px){.tk #next,.tk.off #next{position:relative!important}}
 </style>
 
 </head>
@@ -404,7 +452,7 @@ header.vit .vidro{background:linear-gradient(90deg,#050505 0%,#050505 30%,rgba(5
 <p id="sub">Agende seu horário em 1 minuto.</p>
 <p class="info">R. Padre Augusto, 1 · Centro · Santo Cristo-RS<br><span id="horas">Seg a sáb 9h–19h</span> · Castilhos e Daniel</p>
 </div></div>
-<svg class="selo" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><g class="gira"><text><textPath href="#sc">SEJA NOBRE ✦ SANTO CRISTO ✦ SEJA NOBRE ✦ SANTO CRISTO ✦ </textPath></text></g><image href="../logo-t.png" x="55" y="55" width="90" height="90"/></svg>
+<svg class="selo" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle class="fundo" cx="100" cy="100" r="98"/><g class="gira"><text><textPath href="#sc">SEJA NOBRE ✦ SANTO CRISTO ✦ SEJA NOBRE ✦ SANTO CRISTO ✦ </textPath></text></g><image href="../logo-t.png" x="50" y="50" width="100" height="100"/></svg>
 </header><span id="agendar"></span>
 <div class="marq" aria-hidden="true"><div></div></div>
 <nav class="vtabs" aria-label="Seções"><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="loja" aria-pressed="false">Produtos</button><button type="button" data-view="cortes" aria-pressed="false">Cortes</button><button type="button" data-view="conta" aria-pressed="false">Minha conta</button></div></nav>
