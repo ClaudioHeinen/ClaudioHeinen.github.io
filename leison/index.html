@@ -88,7 +88,7 @@ input:focus{border-color:var(--enamel)}
 {
 const SHOP={nome:'Leison Barber Shop',pin:'1234',whats:'5555996026501'};
 const SERV=[{id:'c',n:'Corte de cabelo',p:40,d:30},{id:'b',n:'Barba',p:30,d:30},{id:'cb',n:'Corte e barba',p:65,d:60},{id:'s',n:'Sobrancelha',p:15,d:10},{id:'pf',n:'Combo pai e filho',p:70,d:60}];
-const BARB=[{id:'l',n:'Leison'}];
+const BARB=[{id:'z',n:'Leison'}];
 const FECHA={1:19,2:19,3:19,4:19,5:19,6:19};// última vaga por dia da semana (seg–sáb, abre 8h, fecha 20h)
 const hrsDe=dia=>{const[y,m,d]=dia.split('-').map(Number);const f=FECHA[new Date(y,m-1,d).getDay()]||0;const r=[];for(let h=8;h<=f;h++){r.push(String(h).padStart(2,'0')+':00');if(h<f)r.push(String(h).padStart(2,'0')+':30')}return r};
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
@@ -102,10 +102,10 @@ let mem=null;
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
 const save=b=>{mem=b;try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}};
 const seed=()=>{const t=ymd(days[0]);return[
-{id:1,dia:t,hora:'09:30',serv:'cb',barb:'z',nome:'Carlos Souza',fone:'18991112233',pag:'pix',pago:true,st:'ok'},
-{id:2,dia:t,hora:'10:30',serv:'c',barb:'z',nome:'Lucas Oliveira',fone:'18992223344',pag:'local',pago:false,st:'ok'},
-{id:3,dia:t,hora:'14:00',serv:'b',barb:'z',nome:'Rafael Lima',fone:'18993334455',pag:'pix',pago:true,st:'ok'},
-{id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'z',nome:'Pedro Santos',fone:'18994445566',pag:'cartao',pago:true,st:'ok'}]};
+{id:1,dia:t,hora:'09:30',serv:'cb',barb:'z',nome:'Carlos Souza',fone:'55991112233',pag:'pix',pago:true,st:'ok'},
+{id:2,dia:t,hora:'10:30',serv:'c',barb:'z',nome:'Lucas Oliveira',fone:'55992223344',pag:'local',pago:false,st:'ok'},
+{id:3,dia:t,hora:'14:00',serv:'b',barb:'z',nome:'Rafael Lima',fone:'55993334455',pag:'pix',pago:true,st:'ok'},
+{id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'z',nome:'Pedro Santos',fone:'55994445566',pag:'cartao',pago:true,st:'ok'}]};
 let bks=load()||seed();save(bks);
 let S={step:'escolha',serv:null,barb:'z',dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};
 const hot=window.claude?.hot;
