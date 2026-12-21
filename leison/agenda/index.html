@@ -183,7 +183,7 @@ function ind(go){if(tabs.hidden)return;const b=tabs.querySelector('button[aria-p
 const x=b.offsetLeft-(sg.clientWidth-b.offsetWidth)/2;if(go===1&&Math.abs(sg.scrollLeft-x)>2)sg.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 addEventListener('resize',()=>ind());
 function render0(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
-if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button></form>`;return}
+if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button></form>`;return}
 if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
