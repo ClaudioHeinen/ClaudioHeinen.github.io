@@ -3,7 +3,7 @@
 // Site público: lê só os horários ocupados (sem nome nem telefone) e manda reservas.
 window.NUVEM=(()=>{
 const URL='https://toikmybvgeovxrmzhbgf.supabase.co',CHAVE='sb_publishable_pXb41W4AlE0A-tSskAWNeg_PfsyG3lh';
-const ID='leison',EMAIL='leison@agendabarbearia.com';
+const ID='leison',EMAIL='leison@agenda-leison.invalid';
 const sb=supabase.createClient(URL,CHAVE);
 const K=AG.KEY,SUJO=K+'-sujo',REV=K+'-rev',RAW=K+'-raw';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
