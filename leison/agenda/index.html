@@ -90,6 +90,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 .prow{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 40px;gap:8px;align-items:center;margin-bottom:8px}.prow input,.prow select{padding:10px;font-size:16px}.prow .x{min-height:44px;padding:0;background:transparent;border:2px solid var(--pole);color:var(--pole)}
 .hrow{display:grid;grid-template-columns:104px 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}.hrow label{margin:0;display:flex;gap:8px;align-items:center}.hrow input[type=time]{padding:8px;font-size:16px}.hrow input:disabled{opacity:.4}
 .voz{background:var(--paper);border:2px solid var(--enamel);border-radius:var(--r);padding:12px;margin-bottom:6px}.vrow{display:flex;gap:8px}.vrow input{flex:1;min-width:0}.mic{background:#000;color:#fff;border-radius:999px;min-width:52px;font-size:20px}.vrow .ghost{min-height:44px;padding:0 14px}.vmsg{margin:8px 2px 0;font-size:14px;color:var(--ink-2)}.vmsg b{color:var(--ink)}.vmsg .w{color:#7a4700;font-weight:700}
+.pular{display:flex;gap:8px;align-items:center;margin:0 0 10px}.pular label{margin:0;white-space:nowrap;font-size:14px}.pular input{flex:1;min-width:0;padding:8px 10px}.pular .ghost{min-height:40px;padding:0 12px;white-space:nowrap}
 .danger{background:transparent;border:2px solid var(--pole)!important;color:var(--pole)}
 </style>
 </head>
@@ -113,6 +114,7 @@ if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixo
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
 app.innerHTML=`<div class="nav"><button type="button" data-sem="-7" aria-label="Semana anterior">‹</button><strong>${br(dias[0])} a ${br(dias[6])}</strong><button type="button" data-sem="7" aria-label="Próxima semana">›</button></div>
+<div class="pular"><label for="irdia">Ir para o dia</label><input id="irdia" type="date" value="${S.dia}"><button type="button" class="ghost" data-sem="28">+1 mês</button></div>
 <div class="row">${dias.map(d=>{const n=doDia(d).length;return`<button type="button" class="opt ${d===S.dia?'sel':''}" aria-pressed="${d===S.dia}" data-dia="${d}"><span>${WDs[parse(d).getDay()]}</span><b>${pad(parse(d).getDate())}/${pad(parse(d).getMonth()+1)}</b><small>${n?n+' marc.':'—'}</small></button>`}).join('')}</div>
 ${S.dia!==today?`<button type="button" class="ghost" data-dia="${today}" style="margin-top:4px">Voltar para hoje</button>`:''}
 <h2>${WD[parse(S.dia).getDay()]}, ${pad(parse(S.dia).getDate())}/${pad(parse(S.dia).getMonth()+1)}</h2>
@@ -208,6 +210,7 @@ ${vis.map(c=>`<div class="free"><span><b>${esc(c.n)}</b><br><span style="white-s
 ${L.length>vis.length&&!q?`<p class="note">Mostrando 50. Use a busca para achar os outros.</p>`:''}
 <button type="button" class="danger" id="czera" style="width:100%;margin-top:12px">Apagar todos os contatos importados</button>`:''}`;S.msg=''}
 const tiraA=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+app.addEventListener('change',e=>{if(e.target.id==='irdia'&&e.target.value){S.dia=e.target.value;render()}});
 app.addEventListener('change',e=>{if(e.target.id!=='vcf'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{const novos=lerVcf(String(fr.result));const L=db.contatos||(db.contatos=[]);const tem=new Set(L.map(c=>c.f));let add=0;for(const c of novos)if(!tem.has(c.f)){L.push(c);tem.add(c.f);add++}L.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));save();S.msg=novos.length?`${add} contato${add===1?'':'s'} novo${add===1?'':'s'} importado${add===1?'':'s'}${novos.length>add?` (${novos.length-add} já estavam aqui)`:''}. Só entram contatos com celular brasileiro válido.`:'Não achei contatos com celular nesse arquivo. Confira se é um arquivo .vcf.';vContatos()};fr.readAsText(e.target.files[0])});
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
 app.addEventListener('submit',e=>{e.preventDefault();
