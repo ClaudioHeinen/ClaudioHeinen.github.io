@@ -251,6 +251,37 @@ main{max-width:1240px;padding:12px 48px 64px}
 .row{overflow:visible}.row .opt{flex:1 1 0;width:auto}
 .foot nav{grid-template-columns:repeat(4,auto)}
 }
+/* loja */
+.vtabs button{font-size:14px;padding:0 4px}
+.pz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pz{background:linear-gradient(180deg,#1a1a1a,#141414);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pz.sk{aspect-ratio:3/5;background:linear-gradient(100deg,#151515 30%,#1f1f1f 50%,#151515 70%) 0 0/300% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-150% 0}}
+.pz-img{aspect-ratio:4/5;background:#101010;display:grid;place-items:center;overflow:hidden}
+.pz-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.pz:hover .pz-img img{transform:scale(1.04)}
+.pz-img svg{width:44%;fill:none;stroke:#3a3a3a;stroke-width:2.5;stroke-linejoin:round}
+.pz-b{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pz h3{font:700 16px/1.25 var(--text);margin:0;text-transform:none;letter-spacing:0}
+.pz p{margin:0;font-size:13px;line-height:1.4;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pz-f{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;padding-top:4px}
+.pz-p{font:800 24px/1 var(--display)}
+.pz-ult{font-size:12px;font-weight:700;color:#f3c878}
+.pz.off{opacity:.55}
+.pz-add{width:100%;min-height:44px;border-radius:999px;background:#f2efe9;color:#111;font-size:15px;transition:transform .25s var(--ease)}
+.pz-add:active{transform:scale(.96)}
+.pz-esg{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px dashed #2e2e2e;border-radius:999px;color:#8d877e;font-size:14px;font-weight:700}
+.pz-q{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border:1.5px solid #3a3a3a;border-radius:999px;min-height:44px}
+.pz-q button{min-height:42px;padding:0;background:none;color:#f2efe9;font-size:22px;border-radius:999px}
+.pz-q button:disabled{color:#4a4a4a;cursor:not-allowed}
+.pz-q b{text-align:center;font:800 22px/1 var(--display)}
+.pz-bar{position:sticky;bottom:14px;z-index:3;margin-top:18px}
+.pz-bar .cta{margin:0}
+.pz-li{display:flex;justify-content:space-between;gap:12px;padding:10px 0 6px!important}
+.pz-li2{display:block!important;padding:0 0 10px!important;border-bottom:1px solid #232323}
+.pz-li2 .pz-q{max-width:170px}
+@media (min-width:700px){.pz-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media (min-width:1024px){.pz-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pz-bar{max-width:460px;margin-left:auto}}
 </style>
 
 </head>
@@ -267,7 +298,7 @@ main{max-width:1240px;padding:12px 48px 64px}
 <img class="logo-xl" src="logo.jpg" width="500" height="500" alt="Leison Barber Shop">
 </div></header>
 <div class="marq" aria-hidden="true"><div></div></div>
-<nav class="vtabs" aria-label="Seções"><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="cortes" aria-pressed="false">Cortes</button><button type="button" data-view="conta" aria-pressed="false">Minha conta</button></div></nav>
+<nav class="vtabs" aria-label="Seções"><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="loja" aria-pressed="false">Produtos</button><button type="button" data-view="cortes" aria-pressed="false">Cortes</button><button type="button" data-view="conta" aria-pressed="false">Minha conta</button></div></nav>
 <main id="app" aria-live="polite"></main>
 <footer class="foot"><div class="in">
 <div class="who"><img src="logo.jpg" width="500" height="500" alt=""><div><b>Leison Barber Shop</b>Av. Dom Pedro II, 2816 · Santo Cristo-RS</div></div>
@@ -406,7 +437,7 @@ let VIEW='agendar';
 function cortes(){app.innerHTML=`<h2>Cortes recentes</h2><div class="feed">${CORTES.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`).join('')}</div>
 <p style="margin-top:18px"><a class="btn btn-line" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">Ver mais no @leison_barber</a></p>`;
 if(window.instgrm)instgrm.Embeds.process();else if(!document.getElementById('igjs')){const sc=document.createElement('script');sc.id='igjs';sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc)}}
-document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});
+document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;if(VIEW==='loja'&&LST==='ok')LST='lista';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});
 document.getElementById('horas').textContent=AG.resumoHoras();
 const fh=t=>{const[h,m]=t.split(':');return +h+'h'+(m==='00'?'':m)};
 function chip(){const el=document.getElementById('aberto');if(!el)return;const d=new Date(),k=ymd(d),m=d.getHours()*60+d.getMinutes(),e=AG.expediente(k);
@@ -425,7 +456,7 @@ ${ent?'':`<label for="nome">Nome</label><input id="nome" autocomplete="name" req
 <label for="senha">${ent?'Senha':'Crie uma senha (mínimo 6)'}</label><input id="senha" type="password" minlength="6" required autocomplete="${ent?'current-password':'new-password'}">
 <p class="err" id="cerr" role="alert">${esc(s.cerr||'')}</p>`}
 async function carregaCli(){try{if(await NUVEM.cliSessao()){const m=await NUVEM.minhas();CLI=m&&m.nome?m:null}else CLI=null}catch(e){CLI=null}
-if(CLI){S.nome=CLI.nome;S.fone=AG.foneMask(CLI.fone.slice(2))}render()}
+if(CLI){S.nome=CLI.nome;S.fone=AG.foneMask(CLI.fone.slice(2))}render();carregaPeds()}
 function msgConta(R){if(R.bloq_min)return`Muitas tentativas. Tente de novo em ${R.bloq_min} min.`;if(R.restam)return`Celular ou senha errados. ${R.restam===1?'Resta 1 tentativa.':'Restam '+R.restam+' tentativas.'}`;
 return{existe:'Esse celular já tem conta. Toque em "Já tenho conta".',fone:AG.FONE_MSG,nome:'Preencha seu nome.',senha:'A senha precisa ter de 6 a 72 caracteres.',limite:'Muitas contas novas agora. Tente mais tarde.',rede:'Não deu para conectar. Tente de novo.'}[R.erro]||(R.erro===true?'Não deu para conectar. Tente de novo.':'Celular ou senha errados.')}
 // valida e entra/cria conta; devolve true se ficou logado
@@ -440,7 +471,7 @@ function conta(){document.getElementById('sub').textContent='Sua conta';
 if(!CLI){app.innerHTML=`<h2>Minha conta</h2><p class="note" style="margin-top:0">Entre para ver e desmarcar seus horários.</p><form id="cf">${camposConta(S)}<button class="cta" type="submit">${S.modo==='entrar'?'Entrar':'Criar conta'}</button></form>`;return}
 const L=CLI.itens||[];
 app.innerHTML=`<h2>Olá, ${esc(CLI.nome.split(' ')[0])}!</h2><p class="note" style="margin-top:0">${esc(AG.foneMask(CLI.fone.slice(2)))}</p>
-<h2>Seus horários</h2>${L.length?L.map(i=>{const x=sv(i.serv)||{n:'Serviço'};return`<div class="sum"><div><span><b>${dLabel(i.dia)} às ${esc(i.hora)}</b></span><span>${esc(x.n)}</span></div>${i.pago?'<span class="tag p">Pago</span>':AG.db.pagOnline?`<button type="button" class="cta" data-pagar="${Number(i.id)}" style="margin-top:8px">Pagar agora (Pix ou cartão)</button>`:'<span class="tag w">Pagar na barbearia</span>'}
+${blocoPedidos()}<h2>Seus horários</h2>${L.length?L.map(i=>{const x=sv(i.serv)||{n:'Serviço'};return`<div class="sum"><div><span><b>${dLabel(i.dia)} às ${esc(i.hora)}</b></span><span>${esc(x.n)}</span></div>${i.pago?'<span class="tag p">Pago</span>':AG.db.pagOnline?`<button type="button" class="cta" data-pagar="${Number(i.id)}" style="margin-top:8px">Pagar agora (Pix ou cartão)</button>`:'<span class="tag w">Pagar na barbearia</span>'}
 ${i.pago?'':`<button type="button" class="ghost" data-desm="${Number(i.id)}" style="margin-top:8px">${S.conf===Number(i.id)?'Toque de novo para desmarcar':'Desmarcar'}</button>`}</div>`}).join(''):'<div class="empty">Nenhum horário marcado.</div>'}
 ${S.cmsg?`<p class="err" role="alert">${esc(S.cmsg)}</p>`:''}
 <p class="note">Para desmarcar com menos de 2 horas, chame no <a href="https://wa.me/${SHOP.whats}">WhatsApp</a>.</p>
@@ -454,9 +485,52 @@ S.pmsg=S.cmsg='Abrindo o pagamento…';render();const r=await NUVEM.pagar(id);if
 S.pmsg=S.cmsg={pago:'Esse horário já está pago.',sem_pagamento:'Pagamento online ainda não está ativo. Pague na barbearia.',login:'Entre na sua conta de novo.'}[r.erro]||'Não deu para abrir o pagamento. Tente de novo ou pague na barbearia.';render();return}
 if(d.desm){e.stopImmediatePropagation();const id=Number(d.desm);if(S.conf!==id){S.conf=id;S.cmsg='';render();return}S.conf=null;S.cmsg='Desmarcando…';render();const r=await NUVEM.desmarcar(id);
 S.cmsg=r===true?'Horário desmarcado.':r==='pago'?'Horário já pago: para desmarcar, chame no WhatsApp.':r==='tarde'?'Falta menos de 2 horas. Chame no WhatsApp.':'Não deu certo. Tente de novo.';const v=VIEW;VIEW='x';await carregaCli();VIEW=v;await NUVEM.publico();render();return}},true);
-function render(){render0();const k=VIEW+'|'+S.step;if(k!==LK&&VIEW!=='x'){const t=app.offsetTop-70;if(LK&&scrollY>t)scrollTo({top:t,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});LK=k;app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter')}ind()}
+function render(){render0();const k=VIEW+'|'+(VIEW==='loja'?LST:S.step);if(k!==LK&&VIEW!=='x'){const t=app.offsetTop-70;if(LK&&scrollY>t)scrollTo({top:t,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});LK=k;app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter')}ind()}
 function ind(){const b=document.querySelector('.vtabs button[aria-pressed=true]'),i=document.querySelector('.vtabs .ind');if(b&&i){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft-4}px)`}}addEventListener('resize',ind);
-function render0(){if(location.hash==='#painel'){location.replace('agenda/');return}if(VIEW==='cortes'){cortes();return}if(VIEW==='conta'){conta();return}if(VIEW==='x')return;const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
+// ---- loja: o cliente reserva produtos e paga na barbearia ao retirar
+const SACK='leison-sacola';let PROD=null,PERR=false,LST='lista',LMSG='',LOK=null,PEDS=null,PCONF=null;
+let SAC=(()=>{try{return JSON.parse(localStorage.getItem(SACK))||{}}catch(e){return{}}})();
+const salvaSac=()=>{try{localStorage.setItem(SACK,JSON.stringify(SAC))}catch(e){}};
+const JARRO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="14" width="32" height="10" rx="3"/><path d="M14 26h36v22a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z"/><path d="M22 36h20"/></svg>';
+async function carregaProd(){PERR=false;const d=await NUVEM.produtos();if(!d){PERR=true;PROD=PROD||null}else{PROD=d.filter(p=>p.ativo);for(const id of Object.keys(SAC)){const p=PROD.find(x=>String(x.id)===id);if(!p||p.estoque<1)delete SAC[id];else if(SAC[id]>Math.min(10,p.estoque))SAC[id]=Math.min(10,p.estoque)}salvaSac()}if(VIEW==='loja')render()}
+const sacItens=()=>Object.entries(SAC).map(([id,q])=>({p:(PROD||[]).find(x=>String(x.id)===id),q})).filter(x=>x.p&&x.q>0);
+const sacTot=()=>sacItens().reduce((t,x)=>t+Number(x.p.preco)*x.q,0),sacQtd=()=>sacItens().reduce((t,x)=>t+x.q,0);
+const lim=p=>Math.min(10,p.estoque);
+function stepper(p){const q=SAC[p.id]||0;if(p.estoque<1)return`<span class="pz-esg">Esgotado</span>`;
+if(!q)return`<button type="button" class="pz-add" data-padd="${p.id}">Adicionar</button>`;
+return`<div class="pz-q" role="group" aria-label="Quantidade de ${esc(p.nome)}"><button type="button" data-pmenos="${p.id}" aria-label="Tirar um">−</button><b aria-live="polite">${q}</b><button type="button" data-pmais="${p.id}" aria-label="Pôr mais um" ${q>=lim(p)?'disabled':''}>+</button></div>`}
+function loja(){document.getElementById('sub').textContent='Produtos da barbearia';
+if(LST==='ok'){app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 style="margin:0 0 6px">Pedido reservado!</h2><p>Pedido nº <b>${LOK.id}</b> · ${money(Number(LOK.total))}</p><p>Pague na barbearia quando vier retirar. O Leison avisa no WhatsApp quando estiver separado.</p><p class="note">Acompanhe em "Minha conta".</p><button class="ghost" type="button" id="pvolta">Ver mais produtos</button></div>`;return}
+if(PROD===null){if(!PERR){carregaProd();app.innerHTML=`<h2>Produtos</h2><div class="pz-grid">${'<div class="pz sk"></div>'.repeat(4)}</div>`;return}
+app.innerHTML=`<h2>Produtos</h2><div class="empty">Não deu para carregar os produtos.<br><button type="button" class="ghost" id="precar" style="margin-top:12px">Tentar de novo</button></div>`;return}
+const it=sacItens();
+if(LST==='sacola'){if(!it.length){LST='lista';return loja()}
+app.innerHTML=`<div class="flow"><section class="steps"><h2>Sua sacola</h2>
+<div class="sum">${it.map(({p,q})=>`<div class="pz-li"><span><b>${q}×</b> ${esc(p.nome)}</span><span>${money(Number(p.preco)*q)}</span></div><div class="pz-li2">${stepper(p)}</div>`).join('')}<div class="tot"><span>Total</span><span>${money(sacTot())}</span></div></div>
+<p class="note">Você paga na barbearia quando vier retirar (dinheiro, Pix ou cartão).</p>
+<form id="pf">${CLI?'':`<h2>Seus dados</h2>`}${camposConta(S)}${LMSG?`<p class="err" role="alert">${esc(LMSG)}</p>`:''}<button class="cta" type="submit">${CLI?'Reservar produtos':S.modo==='entrar'?'Entrar e reservar':'Criar conta e reservar'}</button><button class="ghost" type="button" id="pvolta" style="width:100%;margin-top:10px">Continuar comprando</button></form></section></div>`;return}
+app.innerHTML=`<h2>Produtos</h2><p class="note" style="margin-top:-6px">Reserve aqui e pague na barbearia quando vier retirar.</p>
+${PROD.length?`<div class="pz-grid">${PROD.map(p=>`<article class="pz ${p.estoque<1?'off':''}"><div class="pz-img">${p.foto?`<img src="${esc(NUVEM.fotoUrl(p.foto))}" alt="" loading="lazy" width="450" height="560">`:JARRO}</div><div class="pz-b"><h3>${esc(p.nome)}</h3>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}<div class="pz-f"><b class="pz-p">${money(Number(p.preco))}</b>${p.estoque>0&&p.estoque<=3?`<span class="pz-ult">Últimas ${p.estoque}</span>`:''}</div>${stepper(p)}</div></article>`).join('')}</div>`:'<div class="empty">Nenhum produto à venda agora. Volte em breve.</div>'}
+${it.length?`<div class="pz-bar"><button type="button" class="cta" id="psac">Ver sacola · ${sacQtd()} ${sacQtd()===1?'item':'itens'} · ${money(sacTot())}</button></div>`:''}`}
+async function pedir(){LMSG='';const itens=sacItens().map(x=>({id:Number(x.p.id),qtd:x.q}));if(!itens.length){LST='lista';render();return}
+LMSG='Reservando…';render();const r=await NUVEM.fazerPedido(itens);
+if(r&&r.ok){LOK=r;SAC={};salvaSac();LMSG='';LST='ok';PROD=null;PEDS=null;render();return}
+const e=r&&r.erro;if(e==='login'){CLI=null;LMSG='Entre na sua conta de novo.'}else if(e==='estoque'){LMSG=`Só tem ${r.tem} de "${r.nome}" agora. Ajustei a sacola.`;await carregaProd()}else if(e==='sumiu'){LMSG='Um produto saiu da loja. Ajustei a sacola.';await carregaProd()}else if(e==='muitos'){LMSG='Você já tem 3 pedidos abertos. Retire um deles ou chame no WhatsApp.'}else LMSG='Não deu para reservar. Confira a internet e tente de novo.';render()}
+app.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||VIEW!=='loja')return;const d=t.dataset;
+if(d.padd||d.pmais){e.stopImmediatePropagation();const id=d.padd||d.pmais,p=PROD.find(x=>String(x.id)===id);if(p)SAC[id]=Math.min(lim(p),(SAC[id]||0)+1);salvaSac();render();return}
+if(d.pmenos){e.stopImmediatePropagation();const id=d.pmenos;SAC[id]=(SAC[id]||0)-1;if(SAC[id]<=0)delete SAC[id];salvaSac();render();return}
+if(t.id==='psac'){e.stopImmediatePropagation();LST='sacola';LMSG='';render();return}
+if(t.id==='pvolta'){e.stopImmediatePropagation();LST='lista';LMSG='';if(PROD===null)carregaProd();render();return}
+if(t.id==='precar'){e.stopImmediatePropagation();PROD=null;PERR=false;render();return}},true);
+app.addEventListener('submit',async e=>{if(e.target.id!=='pf')return;e.preventDefault();e.stopImmediatePropagation();if(!CLI){const nm=document.getElementById('nome'),fo=document.getElementById('fone');if(nm)S.nome=nm.value;if(fo)S.fone=fo.value;const v=VIEW;if(!await fazConta())return;VIEW=v}pedir()},true);
+// pedidos do cliente na "Minha conta"
+const PST={novo:['Recebido','w'],separado:['Pronto para retirar','p'],entregue:['Entregue',''],cancelado:['Cancelado','']};
+const dh=s=>{const x=new Date(s);return pad(x.getDate())+'/'+pad(x.getMonth()+1)+' '+pad(x.getHours())+':'+pad(x.getMinutes())};
+function blocoPedidos(){if(PEDS===null)return'';if(!PEDS.length)return'';
+return`<h2>Seus pedidos</h2>${PEDS.map(p=>{const[st,c]=PST[p.status]||[p.status,''];return`<div class="sum"><div><span><b>Pedido nº ${Number(p.id)}</b> · ${dh(p.criado)}</span><span class="tag ${c}">${st}</span></div>${(p.itens||[]).map(i=>`<div><span>${Number(i.qtd)}× ${esc(i.nome)}</span><span>${money(Number(i.preco)*Number(i.qtd))}</span></div>`).join('')}<div class="tot"><span>Total</span><span>${money(Number(p.total))}</span></div>${p.status==='novo'?`<button type="button" class="ghost" data-pcanc="${Number(p.id)}" style="margin-top:8px;width:100%">${PCONF===Number(p.id)?'Toque de novo para cancelar':'Cancelar pedido'}</button>`:''}</div>`}).join('')}`}
+async function carregaPeds(){PEDS=CLI?await NUVEM.meusPedidos():null;if(VIEW==='conta')render()}
+app.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||!t.dataset.pcanc)return;e.stopImmediatePropagation();const id=Number(t.dataset.pcanc);if(PCONF!==id){PCONF=id;render();return}PCONF=null;S.cmsg='Cancelando…';render();const ok=await NUVEM.cancelarPedido(id);S.cmsg=ok?'Pedido cancelado.':'Não deu para cancelar. Se já foi separado, chame no WhatsApp.';PROD=null;await carregaPeds();render()},true);
+function render0(){if(location.hash==='#painel'){location.replace('agenda/');return}if(VIEW==='cortes'){cortes();return}if(VIEW==='loja'){loja();return}if(VIEW==='conta'){conta();return}if(VIEW==='x')return;const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
