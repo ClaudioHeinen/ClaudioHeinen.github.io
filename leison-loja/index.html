@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LB.CO · Streetwear de Santo Cristo-RS</title>
+<meta name="description" content="Loja online da LB.CO: camisetas, moletons e bonés. Pague com Pix, cartão ou boleto e receba em casa.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:100 900;font-display:swap;src:url("../assets/fonts/big-shoulders-display-latin.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url("../assets/fonts/figtree-latin.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url("../assets/fonts/figtree-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+:root{--bg:#f4f3f0;--paper:#fff;--ink:#0d0d0d;--ink-2:#55524c;--line:#dedad2;--dark:#0d0d0d;--on-dark:#fff;--on-dark-2:#b9b5ad;--silver:#c9c9c9;--accent:#e8ff3a;--ok:#1d7a46;--warn:#9a5b00;--display:"Big Shoulders Display",Impact,sans-serif;--text:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--text)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;background:var(--dark);color:var(--on-dark)}
+button.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+a{color:inherit}
+input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+/* topo */
+.top{background:var(--dark);color:var(--on-dark);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.logo{font:900 30px/1 var(--display);letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--accent)}
+.cartbtn{background:transparent;color:var(--on-dark);border:1.5px solid #444;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:var(--accent);color:var(--ink);border-radius:999px;min-width:24px;height:24px;display:inline grid;place-items:center;font-size:13px;padding:0 6px}
+.strip{background:var(--accent);color:var(--ink);font-size:14px;font-weight:700;text-align:center;padding:7px 12px}
+.hero{background:var(--dark);color:var(--on-dark);padding:36px 0 44px}
+.hero h1{font-size:clamp(56px,12vw,128px)}
+.hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--on-dark);color:transparent}
+.hero p{color:var(--on-dark-2);max-width:42ch;font-size:18px;margin:16px 0 22px}
+.hero .go{background:var(--accent);color:var(--ink);font-size:17px;min-height:52px;padding:0 26px}
+/* catálogo */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:22px 0 6px;scrollbar-width:none}
+.cats button{background:#fff;color:var(--ink);border:1.5px solid var(--line);white-space:nowrap}
+.cats button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:14px 0 40px}
+.card{background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;padding:0;color:var(--ink);font-weight:400;min-height:0}
+.card .pic{background:#ebe9e4;aspect-ratio:1/1;display:grid;place-items:center;position:relative}
+.card .pic svg{width:78%;height:auto}
+.tag{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em}
+.tag.out{background:#8a8a8a}
+.card .inf{padding:12px 14px 16px}
+.card h3{font-size:24px}
+.card .pr{font-weight:800;font-size:18px;margin-top:4px}
+.card .pr s{color:var(--ink-2);font-weight:500;font-size:14px;margin-left:6px}
+.card .px{font-size:13px;color:var(--ink-2)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding-bottom:40px}
+.why div{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.why b{display:block;font:800 22px/1.1 var(--display);text-transform:uppercase;margin-bottom:4px}
+.why span{color:var(--ink-2);font-size:15px}
+footer{background:var(--dark);color:var(--on-dark-2);padding:28px 0 90px;font-size:14px}
+footer b{color:#fff}
+/* painéis */
+dialog{border:0;padding:0;border-radius:16px;width:min(560px,calc(100% - 20px));max-height:calc(100% - 20px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dh h2{font-size:28px}
+.x{background:transparent;color:var(--ink);font-size:26px;padding:0 10px}
+.db{padding:16px}
+.big{background:#ebe9e4;border-radius:12px;display:grid;place-items:center;aspect-ratio:4/3}
+.big svg{height:88%;width:auto}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:#fff;color:var(--ink);border:1.5px solid var(--line);min-width:52px}
+.opts button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts button.sw{width:44px;min-width:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.opts button.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px}
+.qty button{background:transparent;color:var(--ink);padding:0 14px}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.full{width:100%;min-height:52px;font-size:17px;margin-top:16px}
+.full.y{background:var(--accent);color:var(--ink)}
+.muted{color:var(--ink-2);font-size:14px}
+.help{font-size:14px;margin-top:10px}
+.help a{font-weight:700}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it .mini{background:#ebe9e4;border-radius:8px;aspect-ratio:1/1;display:grid;place-items:center}
+.it .mini svg{width:80%}
+.it p{margin:0;font-size:15px;line-height:1.3}
+.it small{color:var(--ink-2)}
+.rm{background:transparent;color:var(--ink-2);font-size:13px;min-height:32px;padding:0 6px;text-decoration:underline}
+.sum{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.sum.t{font-weight:800;font-size:19px;border-top:1.5px solid var(--ink);margin-top:6px;padding-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.ship label,.pay label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 0;font-weight:500;cursor:pointer}
+.ship input,.pay input{width:20px;min-height:20px;accent-color:#000}
+.ship label:has(input:checked),.pay label:has(input:checked){border-color:var(--ink);background:#f7f6f3}
+.ship b,.pay b{margin-left:auto}
+.err{color:#b3261e;font-size:14px;font-weight:600;margin:8px 0 0}
+.note{background:#f7f6f3;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink-2);margin-top:12px}
+.pix{display:grid;place-items:center;gap:8px;text-align:center;padding:10px 0}
+.pix svg{width:190px;height:190px}
+.code{font:13px/1.3 ui-monospace,monospace;word-break:break-all;background:#f7f6f3;padding:8px;border-radius:8px}
+.steps{list-style:none;padding:0;margin:14px 0 0}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:var(--ink-2)}
+.steps li i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:1px}
+.steps li.on{color:var(--ink);font-weight:600}
+.steps li.on i{background:var(--ok);border-color:var(--ok)}
+/* whatsapp */
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.wa>button{background:#1faa53;width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa>button svg{width:32px;height:32px}
+.wamenu{background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:8px;width:260px}
+.wamenu p{margin:6px 8px 8px;font-size:14px;color:var(--ink-2)}
+.wamenu a{display:block;padding:11px 10px;border-radius:8px;text-decoration:none;font-weight:600}
+.wamenu a:hover{background:#f1f7f3}
+[hidden]{display:none!important}
+/* painel */
+.adm{max-width:1120px;margin:auto;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpis div{background:#fff;border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.kpis b{display:block;font:800 30px/1 var(--display)}
+.kpis small{color:var(--ink-2)}
+.ord{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.ord h3{font-size:22px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ord .st{font:700 13px var(--text);text-transform:none;padding:3px 10px;border-radius:999px;background:#eee}
+.st.pago{background:#e3f4ea;color:var(--ok)}.st.nf{background:#e7eefc;color:#1b4bb3}.st.env{background:#fff3d6;color:var(--warn)}.st.ent{background:#0d0d0d;color:#fff}
+.ord p{margin:4px 0;font-size:15px}
+.ord .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ord .acts button,.ord .acts a{min-height:40px;font-size:14px}
+.ord .acts a{display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#1faa53;color:#fff;text-decoration:none;font-weight:700}
+.nfbox{font:12px/1.35 ui-monospace,monospace;background:#f7f6f3;border-radius:8px;padding:8px;margin-top:8px;word-break:break-all}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+td input{min-height:38px;width:80px}
+.tabs{display:flex;gap:8px;margin-top:10px}
+.tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media (max-width:520px){.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:20px}.card .inf{padding:10px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<div id="loja">
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" aria-label="LB.CO, início">LB<span>.</span>CO</a>
+  <button class="cartbtn" id="openCart" aria-label="Abrir carrinho">Carrinho <b id="cnt">0</b></button>
+</div></header>
+<div class="strip">Frete grátis acima de R$ 299 · Pix com 5% de desconto · Troca grátis em 30 dias</div>
+<section class="hero"><div class="wrap">
+  <h1>Feito na<br><em>cadeira.</em><br>Usado na rua.</h1>
+  <p>Streetwear criado em Santo Cristo-RS, por quem vive o estilo todo dia. Peças em algodão pesado, tiragem pequena.</p>
+  <button class="go" id="goShop">Ver a coleção</button>
+</div></section>
+<main class="wrap" id="shop">
+  <h2 class="sr">Produtos</h2>
+  <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+  <div class="grid" id="grid"></div>
+  <div class="why">
+    <div><b>Pix, cartão ou boleto</b><span>Cartão em até 6x sem juros. Pix aprova na hora.</span></div>
+    <div><b>Entrega no Brasil todo</b><span>Correios ou transportadora, com código de rastreio no seu WhatsApp.</span></div>
+    <div><b>Nota fiscal em todo pedido</b><span>A nota sai sozinha assim que o pagamento é aprovado.</span></div>
+    <div><b>Troca fácil</b><span>Não serviu? Fala com a gente no WhatsApp e a troca é por nossa conta.</span></div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <p><b>LB.CO</b> · Santo Cristo-RS</p>
+  <p>Atendimento pelo WhatsApp, de segunda a sábado, das 8h às 20h.</p>
+  <p><a id="insta" target="_blank" rel="noopener">Siga no Instagram</a> para ver os lançamentos primeiro.</p>
+</div></footer>
+</div>
+
+<div id="adm" hidden></div>
+
+<!-- WhatsApp com direcionamentos -->
+<div class="wa" id="wa">
+  <div class="wamenu" id="wamenu" hidden>
+    <p>Fala com a gente. Sobre o que é?</p>
+    <a data-wa="Oi! Tenho uma dúvida sobre tamanho." target="_blank" rel="noopener">📏 Dúvida de tamanho</a>
+    <a data-wa="Oi! Quero saber do meu pedido." target="_blank" rel="noopener">📦 Meu pedido</a>
+    <a data-wa="Oi! Quero trocar uma peça." target="_blank" rel="noopener">🔁 Troca ou devolução</a>
+    <a data-wa="Oi! Quero comprar no atacado ou para um grupo." target="_blank" rel="noopener">👥 Atacado e grupos</a>
+  </div>
+  <button id="waBtn" aria-label="Falar no WhatsApp" aria-expanded="false"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></button>
+</div>
+
+<dialog id="dProd" aria-labelledby="pTitle"></dialog>
+<dialog id="dCart" aria-labelledby="cTitle"></dialog>
+
+<script>
+"use strict";
+/* ===== Configuração da loja (trocar por cliente) ===== */
+const SHOP={nome:"LB.CO",whats:"5555996026501",cepOrigem:"98960000",freteGratis:299,pixDesc:.05,parcelas:6,senha:"1234",key:"lbco_loja_v1",insta:"lbco.oficial"};
+const CATS=["Tudo","Camisetas","Moletons","Bonés","Bermudas"];
+const COR={preto:"#151515",branco:"#f6f6f2",off:"#e9e2d0",grafite:"#4a4a4a",verde:"#3c4a32",areia:"#c8b08a",vinho:"#5a1f27"};
+const PROD0=[
+ {id:"c1",cat:"Camisetas",tipo:"tee",nome:"Camiseta Navalha",preco:119.9,de:149.9,cores:["preto","branco","off"],est:{P:6,M:10,G:9,GG:4},desc:"Algodão 30.1 penteado, 220 g/m², modelagem oversized. Estampa navalha nas costas."},
+ {id:"c2",cat:"Camisetas",tipo:"tee",nome:"Camiseta Do Tradicional",preco:99.9,cores:["branco","preto"],est:{P:4,M:8,G:8,GG:3},desc:"Frase “do tradicional ao mais ousado” no peito. Algodão 100%, regular."},
+ {id:"c3",cat:"Camisetas",tipo:"tee",nome:"Camiseta Fade",preco:109.9,cores:["grafite","areia"],est:{P:0,M:3,G:5,GG:2},desc:"Lavagem estonada, gola canelada reforçada. Cada peça sai com um tom único."},
+ {id:"m1",cat:"Moletons",tipo:"hood",nome:"Moletom Santo Cristo",preco:249.9,cores:["preto","verde","vinho"],est:{P:3,M:6,G:6,GG:2},desc:"Moletom flanelado 380 g/m², capuz forrado e bolso canguru. Bordado no peito."},
+ {id:"m2",cat:"Moletons",tipo:"hood",nome:"Moletom Cadeira 01",preco:229.9,de:279.9,cores:["off","grafite"],est:{P:2,M:0,G:4,GG:1},desc:"Edição numerada. Silk em alta densidade nas costas."},
+ {id:"b1",cat:"Bonés",tipo:"cap",nome:"Boné Trucker LB",preco:89.9,cores:["preto","areia"],est:{U:15},desc:"Aba curva, tela traseira e regulagem snapback. Tamanho único."},
+ {id:"b2",cat:"Bonés",tipo:"cap",nome:"Boné Dad Hat Navalha",preco:79.9,cores:["off","verde","preto"],est:{U:0},desc:"Sarja lavada, bordado frontal e fivela metálica."},
+ {id:"s1",cat:"Bermudas",tipo:"short",nome:"Bermuda Moletom Rua",preco:139.9,cores:["preto","grafite"],est:{P:3,M:5,G:5,GG:2},desc:"Moletom leve, cordão chato e bolsos laterais fundos."}
+];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waLink=t=>"https://wa.me/"+SHOP.whats+"?text="+encodeURIComponent(t);
+
+/* ===== estado ===== */
+function load(){try{return JSON.parse(localStorage.getItem(SHOP.key))||null}catch(e){return null}}
+let S=load()||{prod:PROD0,cart:[],ped:[],seq:1040};
+if(!S.prod)S.prod=PROD0;
+const save=()=>localStorage.setItem(SHOP.key,JSON.stringify(S));
+const P=id=>S.prod.find(p=>p.id===id);
+const estTot=p=>Object.values(p.est).reduce((a,b)=>a+b,0);
+
+/* ===== desenhos das peças ===== */
+function art(p,cor){
+ const c=COR[cor]||cor,dark=["preto","grafite","verde","vinho"].includes(cor),ink=dark?"#f2f2ee":"#151515",st="#00000022";
+ const mark=`<text x="100" y="${p.tipo==="cap"?108:p.tipo==="short"?95:96}" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="${p.tipo==="cap"?26:22}" fill="${ink}">LB.CO</text>`;
+ const sh={
+  tee:`<path d="M62 30l-36 18 12 30 16-7v99h92V71l16 7 12-30-36-18c-6 12-18 18-38 18s-32-6-38-18z" fill="${c}" stroke="${st}" stroke-width="2"/><path d="M78 30c4 9 12 13 22 13s18-4 22-13" fill="none" stroke="${st}" stroke-width="3"/>`,
+  hood:`<path d="M70 32c4-14 56-14 60 0l34 20 14 82-18 4-8-50v92H48V88l-8 50-18-4 14-82z" fill="${c}" stroke="${st}" stroke-width="2"/><path d="M76 34c0 22 48 22 48 0" fill="none" stroke="${st}" stroke-width="4"/><path d="M74 140h52v26H74z" fill="none" stroke="${st}" stroke-width="2"/><path d="M94 52v22M106 52v22" stroke="${ink}" stroke-width="2"/>`,
+  cap:`<path d="M40 120c0-44 26-70 60-70s60 26 60 70z" fill="${c}" stroke="${st}" stroke-width="2"/><path d="M30 120h140c8 0 10 14 0 16-40 8-100 8-140 0-10-2-8-16 0-16z" fill="${c}" stroke="#00000044" stroke-width="2"/><circle cx="100" cy="52" r="5" fill="${st}"/>`,
+  short:`<path d="M52 40h96l12 120h-50l-10-60-10 60H40z" fill="${c}" stroke="${st}" stroke-width="2"/><path d="M52 52h96" stroke="${st}" stroke-width="3"/><path d="M96 52l-4 18M104 52l4 18" stroke="${ink}" stroke-width="2"/>`
+ };
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(p.nome)} ${esc(cor)}">${sh[p.tipo]}${mark}</svg>`;
+}
+
+/* ===== catálogo ===== */
+let cat="Tudo";
+function renderCats(){
+ $("#cats").innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+ const l=S.prod.filter(p=>cat==="Tudo"||p.cat===cat);
+ $("#grid").innerHTML=l.map(p=>{const out=estTot(p)===0;return `<button class="card" data-p="${p.id}">
+  <div class="pic">${art(p,p.cores[0])}${out?'<span class="tag out">Esgotado</span>':p.de?'<span class="tag">Oferta</span>':""}</div>
+  <div class="inf"><h3>${esc(p.nome)}</h3><div class="pr">${brl(p.preco)}${p.de?`<s>${brl(p.de)}</s>`:""}</div>
+  <div class="px">${brl(p.preco*(1-SHOP.pixDesc))} no Pix · ${SHOP.parcelas}x de ${brl(p.preco/SHOP.parcelas)}</div></div></button>`}).join("");
+}
+$("#cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderCats();renderGrid()});
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".card");if(b)openProd(b.dataset.p)});
+$("#goShop").addEventListener("click",()=>$("#shop").scrollIntoView({behavior:"smooth"}));
+
+/* ===== produto ===== */
+let sel={};
+function openProd(id){
+ const p=P(id);const tams=Object.keys(p.est);
+ sel={id,cor:p.cores[0],tam:tams.length===1?tams[0]:null,q:1};
+ drawProd();$("#dProd").showModal();
+}
+function drawProd(){
+ const p=P(sel.id),tams=Object.keys(p.est),max=sel.tam?p.est[sel.tam]:0;
+ if(sel.q>max)sel.q=Math.max(1,max);
+ $("#dProd").innerHTML=`<div class="dh"><h2 id="pTitle">${esc(p.nome)}</h2><button class="x" data-x aria-label="Fechar">×</button></div>
+ <div class="db"><div class="big">${art(p,sel.cor)}</div>
+ <div class="pr" style="font-size:24px;font-weight:800;margin-top:12px">${brl(p.preco)} ${p.de?`<s class="muted">${brl(p.de)}</s>`:""}</div>
+ <div class="muted">${brl(p.preco*(1-SHOP.pixDesc))} no Pix ou ${SHOP.parcelas}x de ${brl(p.preco/SHOP.parcelas)} sem juros</div>
+ <p>${esc(p.desc)}</p>
+ <label id="lCor">Cor: ${esc(sel.cor)}</label><div class="opts" role="group" aria-labelledby="lCor">${p.cores.map(c=>`<button class="sw" style="background:${COR[c]}" aria-pressed="${c===sel.cor}" data-cor="${c}" aria-label="${c}"></button>`).join("")}</div>
+ ${tams.length>1?`<label id="lTam">Tamanho</label><div class="opts" role="group" aria-labelledby="lTam">${tams.map(t=>`<button aria-pressed="${t===sel.tam}" data-tam="${t}" ${p.est[t]?"":"disabled"}>${t}</button>`).join("")}</div>`:""}
+ <p class="help">Na dúvida do tamanho? <a href="${waLink("Oi! Qual tamanho da "+p.nome+" fica bom pra mim?")}" target="_blank" rel="noopener">Pergunte no WhatsApp</a></p>
+ ${sel.tam&&max?`<div class="row"><div class="qty"><button data-q="-1" aria-label="Menos um">−</button><span aria-live="polite">${sel.q}</span><button data-q="1" aria-label="Mais um">+</button></div><span class="muted">${max<=3?`Só ${max} em estoque`:"Em estoque"}</span></div>`:""}
+ <button class="full y" data-add ${sel.tam&&max?"":"disabled"}>${estTot(p)===0?"Esgotado":sel.tam?"Pôr no carrinho":"Escolha o tamanho"}</button>
+ ${estTot(p)===0?`<p class="help"><a href="${waLink("Oi! Me avisa quando a "+p.nome+" voltar?")}" target="_blank" rel="noopener">Me avise quando voltar</a></p>`:""}
+ </div>`;
+}
+$("#dProd").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.x!==undefined)return $("#dProd").close();
+ if(b.dataset.cor){sel.cor=b.dataset.cor;drawProd()}
+ if(b.dataset.tam){sel.tam=b.dataset.tam;sel.q=1;drawProd()}
+ if(b.dataset.q){const m=P(sel.id).est[sel.tam];sel.q=Math.min(m,Math.max(1,sel.q+ +b.dataset.q));drawProd()}
+ if(b.dataset.add!==undefined){
+  const k=sel.id+"|"+sel.cor+"|"+sel.tam,ex=S.cart.find(i=>i.k===k),m=P(sel.id).est[sel.tam];
+  if(ex)ex.q=Math.min(m,ex.q+sel.q);else S.cart.push({k,id:sel.id,cor:sel.cor,tam:sel.tam,q:sel.q});
+  save();count();$("#dProd").close();openCart();
+ }
+});
+
+/* ===== carrinho e checkout ===== */
+let step="cart",ck={nome:"",cpf:"",email:"",tel:"",cep:"",end:null,num:"",fretes:[],frete:null,pag:"pix"};
+const sub=()=>S.cart.reduce((a,i)=>a+P(i.id).preco*i.q,0);
+function count(){$("#cnt").textContent=S.cart.reduce((a,i)=>a+i.q,0)}
+function totals(){
+ const s=sub(),f=ck.frete?(s>=SHOP.freteGratis?0:ck.frete.v):0,d=ck.pag==="pix"?s*SHOP.pixDesc:0;
+ return {s,f,d,t:s+f-d};
+}
+function sumHTML(){const t=totals();return `<div class="sum"><span>Produtos</span><span>${brl(t.s)}</span></div>
+ ${ck.frete?`<div class="sum"><span>Frete (${esc(ck.frete.n)})</span><span>${t.f?brl(t.f):"Grátis"}</span></div>`:""}
+ ${t.d?`<div class="sum"><span>Desconto Pix</span><span>− ${brl(t.d)}</span></div>`:""}
+ <div class="sum t"><span>Total</span><span>${brl(t.t)}</span></div>`}
+function openCart(){step="cart";drawCart();if(!$("#dCart").open)$("#dCart").showModal()}
+$("#openCart").addEventListener("click",openCart);
+function drawCart(err){
+ const d=$("#dCart");let h="";
+ if(step==="cart"){
+  h=`<div class="dh"><h2 id="cTitle">Carrinho</h2><button class="x" data-x aria-label="Fechar">×</button></div><div class="db">`;
+  if(!S.cart.length)h+=`<p>Seu carrinho está vazio.</p><button class="full" data-x>Ver produtos</button>`;
+  else{
+   h+=S.cart.map(i=>{const p=P(i.id);return `<div class="it"><div class="mini">${art(p,i.cor)}</div><p><b>${esc(p.nome)}</b><br><small>${esc(i.cor)}${i.tam!=="U"?" · "+i.tam:""} · ${i.q} un.</small><br><button class="rm" data-rm="${esc(i.k)}">Tirar</button></p><b>${brl(p.preco*i.q)}</b></div>`}).join("");
+   const falta=SHOP.freteGratis-sub();
+   h+=`<p class="muted" style="margin-top:10px">${falta>0?`Faltam ${brl(falta)} para o frete grátis.`:"Você ganhou frete grátis."}</p>${sumHTML()}<button class="full y" data-go="dados">Finalizar compra</button>`;
+  }
+  h+="</div>";
+ }
+ if(step==="dados"){
+  h=`<div class="dh"><h2 id="cTitle">Entrega</h2><button class="x" data-x aria-label="Fechar">×</button></div><form class="db" id="fDados" novalidate>
+  <label for="iNome">Nome completo</label><input id="iNome" autocomplete="name" value="${esc(ck.nome)}" required>
+  <div class="two"><div><label for="iCpf">CPF (para a nota fiscal)</label><input id="iCpf" inputmode="numeric" value="${esc(ck.cpf)}" maxlength="14" required></div>
+  <div><label for="iTel">WhatsApp</label><input id="iTel" inputmode="tel" autocomplete="tel" value="${esc(ck.tel)}" required></div></div>
+  <label for="iEmail">E-mail</label><input id="iEmail" type="email" autocomplete="email" value="${esc(ck.email)}" required>
+  <div class="two"><div><label for="iCep">CEP</label><input id="iCep" inputmode="numeric" autocomplete="postal-code" value="${esc(ck.cep)}" maxlength="9" required></div>
+  <div><label for="iNum">Número</label><input id="iNum" value="${esc(ck.num)}" required></div></div>
+  <p class="muted" id="endTxt" aria-live="polite">${ck.end?esc(ck.end.txt):"Digite o CEP para calcular o frete."}</p>
+  <div class="ship" id="ship">${shipHTML()}</div>
+  ${err?`<p class="err" role="alert">${esc(err)}</p>`:""}
+  <div class="row" style="margin-top:6px"><button type="button" class="line" data-go="cart">Voltar</button><button type="submit" style="flex:1">Ir para o pagamento</button></div></form>`;
+ }
+ if(step==="pag"){
+  const t=totals();
+  h=`<div class="dh"><h2 id="cTitle">Pagamento</h2><button class="x" data-x aria-label="Fechar">×</button></div><div class="db">
+  <div class="pay" role="radiogroup" aria-label="Forma de pagamento">
+   <label><input type="radio" name="pg" value="pix" ${ck.pag==="pix"?"checked":""}> Pix <small class="muted">aprova na hora, 5% off</small><b>${brl(sub()-sub()*SHOP.pixDesc+(t.f))}</b></label>
+   <label><input type="radio" name="pg" value="cartao" ${ck.pag==="cartao"?"checked":""}> Cartão <small class="muted">até ${SHOP.parcelas}x sem juros</small><b>${brl(sub()+t.f)}</b></label>
+   <label><input type="radio" name="pg" value="boleto" ${ck.pag==="boleto"?"checked":""}> Boleto <small class="muted">aprova em até 2 dias</small><b>${brl(sub()+t.f)}</b></label>
+  </div>${sumHTML()}
+  <button class="full y" data-go="pagar">${ck.pag==="pix"?"Gerar Pix":ck.pag==="cartao"?"Pagar com cartão":"Gerar boleto"}</button>
+  <button class="full line" data-go="dados">Voltar</button>
+  <p class="note">Ambiente de demonstração: nenhum valor é cobrado.</p></div>`;
+ }
+ if(step==="pix"){
+  const o=S.ped[0];
+  h=`<div class="dh"><h2 id="cTitle">Pague com Pix</h2><button class="x" data-x aria-label="Fechar">×</button></div><div class="db"><div class="pix">${qr(o.id)}
+  <b style="font-size:22px">${brl(o.tot)}</b><div class="code">00020126580014br.gov.bcb.pix0136demo-${o.id}-lbco5204000053039865802BR5905LB.CO6012SANTO CRISTO</div>
+  <button class="line" data-copy>Copiar código Pix</button></div>
+  <button class="full y" data-go="pago">Já paguei (simular aprovação)</button></div>`;
+ }
+ if(step==="fim"){
+  const o=S.ped[0];
+  h=`<div class="dh"><h2 id="cTitle">Pedido ${o.id}</h2><button class="x" data-x aria-label="Fechar">×</button></div><div class="db">
+  <p style="font-size:18px"><b>${o.st==="aguardando"?"Pedido recebido!":"Pagamento aprovado!"}</b> ${o.st==="aguardando"?"Assim que o boleto compensar, a gente separa sua peça.":"A gente já está separando sua peça."}</p>
+  ${stepsHTML(o)}
+  <p class="muted">Cada passo chega no seu WhatsApp, com o código de rastreio e a nota fiscal.</p>
+  <a class="full" style="display:grid;place-items:center;text-decoration:none;border-radius:10px;background:#1faa53;color:#fff;font-weight:700" target="_blank" rel="noopener" href="${waLink("Oi! Fiz o pedido "+o.id+" no site.")}">Falar sobre o pedido no WhatsApp</a>
+  <button class="full line" data-x>Continuar comprando</button></div>`;
+ }
+ d.innerHTML=h;
+ if(step==="dados")bindDados();
+}
+function shipHTML(){
+ if(!ck.fretes.length)return "";
+ const gr=sub()>=SHOP.freteGratis;
+ return ck.fretes.map((f,i)=>`<label><input type="radio" name="fr" value="${i}" ${ck.frete&&ck.frete.n===f.n?"checked":""}> ${esc(f.n)} <small class="muted">${f.d} dias úteis</small><b>${gr?"Grátis":brl(f.v)}</b></label>`).join("");
+}
+/* frete simulado: na versão real, isso vem da API do Melhor Envio */
+function cotar(cep){
+ const r=+cep[0],dist=[6,6,5,4,5,4,6,6,2,0][r],peso=S.cart.reduce((a,i)=>a+(P(i.id).tipo==="hood"?0.8:0.35)*i.q,0);
+ const base=16+dist*4+peso*6;
+ return [{n:"PAC (Correios)",v:+base.toFixed(2),d:3+dist},{n:"SEDEX (Correios)",v:+(base*1.7).toFixed(2),d:1+Math.ceil(dist/2)},{n:"Jadlog .Package",v:+(base*.92).toFixed(2),d:4+dist}];
+}
+function bindDados(){
+ const cep=$("#iCep");
+ cep.addEventListener("input",async()=>{
+  let v=cep.value.replace(/\D/g,"").slice(0,8);cep.value=v.length>5?v.slice(0,5)+"-"+v.slice(5):v;ck.cep=cep.value;
+  if(v.length<8){ck.end=null;ck.fretes=[];ck.frete=null;$("#ship").innerHTML="";$("#endTxt").textContent="Digite o CEP para calcular o frete.";return}
+  $("#endTxt").textContent="Buscando endereço…";
+  try{const r=await fetch("https://viacep.com.br/ws/"+v+"/json/");const j=await r.json();
+   if(j.erro)throw 0;ck.end={...j,txt:[j.logradouro,j.bairro,j.localidade+"-"+j.uf].filter(Boolean).join(", ")};
+  }catch(e){ck.end={uf:"",localidade:"",txt:"Endereço não encontrado: confira o CEP."}}
+  $("#endTxt").textContent=ck.end.txt;ck.fretes=cotar(v);ck.frete=ck.fretes[0];$("#ship").innerHTML=shipHTML();
+ });
+ $("#iCpf").addEventListener("input",e=>{let v=e.target.value.replace(/\D/g,"").slice(0,11);e.target.value=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")});
+ $("#ship").addEventListener("change",e=>{ck.frete=ck.fretes[+e.target.value]});
+ $("#fDados").addEventListener("submit",e=>{
+  e.preventDefault();
+  Object.assign(ck,{nome:$("#iNome").value.trim(),cpf:$("#iCpf").value,email:$("#iEmail").value.trim(),tel:$("#iTel").value.trim(),num:$("#iNum").value.trim()});
+  if(!ck.nome||ck.cpf.replace(/\D/g,"").length!==11||!/.+@.+\..+/.test(ck.email)||ck.tel.replace(/\D/g,"").length<10||!ck.num)return drawCart("Preencha nome, CPF, WhatsApp, e-mail e número.");
+  if(!ck.frete)return drawCart("Digite um CEP válido para escolher o frete.");
+  step="pag";drawCart();
+ });
+}
+function stepsHTML(o){
+ const L=[["pago","Pagamento aprovado"],["nf","Nota fiscal emitida"],["env","Enviado, com rastreio"],["ent","Entregue"]],ord=["aguardando","pago","nf","env","ent"],k=ord.indexOf(o.st);
+ return `<ol class="steps">${L.map(([s,t])=>`<li class="${ord.indexOf(s)<=k?"on":""}"><i></i>${t}${s==="env"&&o.rastreio&&k>=3?` · ${esc(o.rastreio)}`:""}</li>`).join("")}</ol>`;
+}
+function qr(seed){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;let r="";const n=25;
+ const fix=(x,y)=>[[0,0],[n-7,0],[0,n-7]].some(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(fix(x,y)){const a=x<7?x:x-(n-7),b=y<7?y:y-(n-7);on=a===0||a===6||b===0||b===6||(a>=2&&a<=4&&b>=2&&b<=4)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+ return `<svg viewBox="-1 -1 27 27" role="img" aria-label="QR Code Pix"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/>${r}</svg>`}
+function criarPedido(){
+ const t=totals(),id="#"+(++S.seq);
+ const o={id,data:new Date().toISOString(),cli:{nome:ck.nome,cpf:ck.cpf,email:ck.email,tel:ck.tel,cep:ck.cep,end:(ck.end&&ck.end.txt||"")+", nº "+ck.num},itens:S.cart.map(i=>({...i,nome:P(i.id).nome,preco:P(i.id).preco})),frete:ck.frete.n,vf:t.f,desc:t.d,tot:t.t,pag:ck.pag,st:ck.pag==="boleto"?"aguardando":"pendente"};
+ S.cart.forEach(i=>{P(i.id).est[i.tam]=Math.max(0,P(i.id).est[i.tam]-i.q)});
+ S.ped.unshift(o);S.cart=[];save();count();renderGrid();return o;
+}
+$("#dCart").addEventListener("change",e=>{if(e.target.name==="pg"){ck.pag=e.target.value;drawCart()}});
+$("#dCart").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.x!==undefined)return $("#dCart").close();
+ if(b.dataset.rm){S.cart=S.cart.filter(i=>i.k!==b.dataset.rm);save();count();drawCart()}
+ if(b.dataset.copy!==undefined){navigator.clipboard&&navigator.clipboard.writeText($(".code").textContent);b.textContent="Código copiado"}
+ const g=b.dataset.go;if(!g)return;
+ if(g==="cart"||g==="dados"||g==="pag"){step=g;drawCart()}
+ if(g==="pagar"){const o=criarPedido();if(ck.pag==="pix"){step="pix"}else{if(ck.pag==="cartao"){o.st="pago";save()}step="fim"}drawCart()}
+ if(g==="pago"){S.ped[0].st="pago";save();step="fim";drawCart()}
+});
+
+/* ===== WhatsApp com direcionamentos ===== */
+$("#insta").href="https://instagram.com/"+SHOP.insta;$("#insta").textContent="@"+SHOP.insta;
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=waLink(a.dataset.wa));
+$("#waBtn").addEventListener("click",()=>{const m=$("#wamenu");m.hidden=!m.hidden;$("#waBtn").setAttribute("aria-expanded",String(!m.hidden))});
+
+/* ===== Painel do lojista (#painel) ===== */
+const STL={pendente:"Aguardando Pix",aguardando:"Aguardando boleto",pago:"Pago",nf:"NF emitida",env:"Enviado",ent:"Entregue"};
+let tab="ped";
+function painel(){
+ if(sessionStorage.getItem("lbco_ok")!=="1"){
+  $("#adm").innerHTML=`<div class="adm" style="max-width:380px;padding-top:60px"><h1 style="font-size:44px">Painel ${esc(SHOP.nome)}</h1><form id="fLog"><label for="iPw">Senha</label><input id="iPw" type="password" autocomplete="current-password"><p class="err" id="pwErr" hidden role="alert">Senha errada.</p><button class="full">Entrar</button></form><p class="muted"><a href="#">← Voltar para a loja</a></p></div>`;
+  $("#fLog").addEventListener("submit",e=>{e.preventDefault();if($("#iPw").value===SHOP.senha){sessionStorage.setItem("lbco_ok","1");painel()}else $("#pwErr").hidden=false});
+  $("#iPw").focus();return;
+ }
+ const pagos=S.ped.filter(o=>!["pendente","aguardando"].includes(o.st)),fat=pagos.reduce((a,o)=>a+o.tot,0);
+ const pend=S.ped.filter(o=>o.st==="pago").length,baixo=S.prod.filter(p=>Object.values(p.est).some(v=>v<=2)).length;
+ let h=`<div class="adm"><div class="row" style="justify-content:space-between"><h1 style="font-size:44px">Painel ${esc(SHOP.nome)}</h1><a href="#" class="muted">Ver a loja</a></div>
+ <div class="kpis"><div><b>${brl(fat)}</b><small>Vendido (pagos)</small></div><div><b>${pagos.length}</b><small>Pedidos pagos</small></div><div><b>${pend}</b><small>Esperando nota e envio</small></div><div><b>${baixo}</b><small>Produtos com estoque baixo</small></div></div>
+ <div class="tabs" role="group" aria-label="Seção"><button aria-pressed="${tab==="ped"}" data-tab="ped">Pedidos</button><button aria-pressed="${tab==="est"}" data-tab="est">Estoque</button><button aria-pressed="${tab==="at"}" data-tab="at">Respostas prontas</button></div><div style="margin-top:14px">`;
+ if(tab==="ped"){
+  if(!S.ped.length)h+=`<p class="muted">Nenhum pedido ainda. Faça uma compra na loja para ver como chega aqui.</p>`;
+  h+=S.ped.map(o=>{const fn=o.cli.nome.split(" ")[0];return `<div class="ord"><h3>${esc(o.id)} · ${esc(o.cli.nome)}<span class="st ${o.st}">${STL[o.st]}</span></h3>
+  <p>${o.itens.map(i=>`${i.q}× ${esc(i.nome)} (${esc(i.cor)}${i.tam!=="U"?", "+i.tam:""})`).join(" · ")}</p>
+  <p class="muted">${new Date(o.data).toLocaleString("pt-BR")} · ${o.pag==="pix"?"Pix":o.pag==="cartao"?"Cartão":"Boleto"} · <b>${brl(o.tot)}</b> · ${esc(o.frete)}</p>
+  <p class="muted">${esc(o.cli.end)} · CEP ${esc(o.cli.cep)} · CPF ${esc(o.cli.cpf)}</p>
+  ${o.nf?`<div class="nfbox">NF-e nº ${o.nf.n} · série 1 · chave ${o.nf.chave}</div>`:""}
+  <div class="acts">
+   ${o.st==="pendente"||o.st==="aguardando"?`<button data-a="pago" data-o="${esc(o.id)}">Marcar como pago</button>`:""}
+   ${o.st==="pago"?`<button data-a="nf" data-o="${esc(o.id)}">Emitir nota fiscal</button>`:""}
+   ${o.st==="nf"?`<button data-a="env" data-o="${esc(o.id)}">Gerar etiqueta e enviar</button>`:""}
+   ${o.st==="env"?`<button data-a="ent" data-o="${esc(o.id)}">Marcar entregue</button>`:""}
+   <a target="_blank" rel="noopener" href="https://wa.me/55${esc(o.cli.tel.replace(/\D/g,"").replace(/^55/,""))}?text=${encodeURIComponent(msgCli(o,fn))}">Avisar no WhatsApp</a>
+  </div></div>`}).join("");
+ }else if(tab==="at"){
+  h+=`<p class="muted">Respostas para o WhatsApp. Na versão completa, a IA escreve a sugestão lendo a pergunta do cliente e o pedido dele, e quem atende só confere e envia.</p>`+RESP.map((r,i)=>`<div class="ord"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><div class="acts"><button data-cp="${i}">Copiar resposta</button></div></div>`).join("");
+ }else{
+  h+=`<table><thead><tr><th>Produto</th><th>Preço</th><th>Estoque por tamanho</th></tr></thead><tbody>${S.prod.map(p=>`<tr><td><b>${esc(p.nome)}</b><br><small class="muted">${p.cat}</small></td><td>${brl(p.preco)}</td><td><div class="row">${Object.entries(p.est).map(([t,v])=>`<label style="margin:0;font-weight:500">${t==="U"?"Único":t} <input type="number" min="0" value="${v}" data-pe="${p.id}" data-t="${t}" aria-label="Estoque ${esc(p.nome)} ${t}"></label>`).join("")}</div></td></tr>`).join("")}</tbody></table>`;
+ }
+ h+=`</div><p class="muted" style="margin-top:20px"><button class="line" id="sair">Sair</button> <button class="line" id="zerar">Apagar pedidos de teste</button></p></div>`;
+ $("#adm").innerHTML=h;
+}
+const RESP=[
+ ["Dúvida de tamanho","Oi! As camisetas são oversized: se você usa M em camiseta normal, o M fica mais solto e o P fica mais justo. Me fala sua altura e peso que eu te indico certinho."],
+ ["Prazo de entrega","Oi! Postamos em até 1 dia útil depois do pagamento. O prazo dos Correios aparece no carrinho quando você coloca o CEP, e o código de rastreio chega aqui no WhatsApp."],
+ ["Troca","Oi! A troca é grátis em até 30 dias. Me manda o número do pedido e o tamanho que você quer, que eu te passo o código de postagem."],
+ ["Pix não caiu","Oi! O Pix aprova em poucos segundos. Se já pagou e não confirmou, me manda o comprovante aqui que eu confiro na hora."],
+ ["Volta ao estoque","Oi! Essa peça esgotou, mas vamos repor. Quer que eu te avise aqui assim que chegar?"]
+];
+function msgCli(o,fn){
+ return {pendente:`Oi ${fn}! Seu pedido ${o.id} está esperando o Pix. Qualquer dúvida, é só chamar.`,aguardando:`Oi ${fn}! Recebemos o pedido ${o.id}. Assim que o boleto compensar, a gente separa.`,pago:`Oi ${fn}! Pagamento do pedido ${o.id} aprovado. Já estamos separando sua peça.`,nf:`Oi ${fn}! A nota fiscal do pedido ${o.id} foi emitida (nº ${o.nf&&o.nf.n}). Envio em breve.`,env:`Oi ${fn}! Seu pedido ${o.id} saiu para entrega. Rastreio: ${o.rastreio}`,ent:`Oi ${fn}! Seu pedido ${o.id} foi entregue. Curtiu? Manda uma foto usando!`}[o.st];
+}
+$("#adm").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tab){tab=b.dataset.tab;return painel()}
+ if(b.dataset.cp){navigator.clipboard&&navigator.clipboard.writeText(RESP[+b.dataset.cp][1]);b.textContent="Copiada";return}
+ if(b.id==="sair"){sessionStorage.removeItem("lbco_ok");location.hash="";return}
+ if(b.id==="zerar"){S.ped=[];S.prod=JSON.parse(JSON.stringify(PROD0));save();renderGrid();return painel()}
+ const o=S.ped.find(x=>x.id===b.dataset.o);if(!o)return;
+ const a=b.dataset.a;
+ /* na versão real: "nf" chama a API de nota fiscal e "env" compra a etiqueta no Melhor Envio */
+ if(a==="nf"){o.nf={n:String(100+S.ped.length).padStart(6,"0"),chave:"43"+Date.now().toString().padEnd(42,"7").slice(0,42)}}
+ if(a==="env"){o.rastreio="BR"+Math.floor(1e8+Math.random()*9e8)+"BR"}
+ o.st=a;save();painel();
+});
+$("#adm").addEventListener("change",e=>{const i=e.target;if(i.dataset.pe){P(i.dataset.pe).est[i.dataset.t]=Math.max(0,parseInt(i.value)||0);save();renderGrid()}});
+
+/* ===== rotas ===== */
+function route(){const adm=location.hash==="#painel";$("#loja").hidden=adm;$("#wa").hidden=adm;$("#adm").hidden=!adm;if(adm)painel()}
+addEventListener("hashchange",route);
+renderCats();renderGrid();count();route();
+</script>
+</body>
+</html>
