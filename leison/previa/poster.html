@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leison Barber Shop · prévia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0a;--ink2:#161614;--bone:#efe8d8;--bone2:#d9d0bc;--alien:#a8e03a;--alien2:#7fb51c;--red:#d8261c;
+--disp:'Anton',Impact,'Arial Narrow',sans-serif;--mark:'Permanent Marker','Comic Sans MS',cursive;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{color:var(--bone);font:16px/1.5 var(--mono);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+/* grão de xerox por cima de tudo */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.13;mix-blend-mode:overlay;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.prev{position:fixed;left:0;bottom:0;z-index:60;background:var(--alien);color:var(--ink);font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-top-right-radius:6px}
+
+/* topo */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.bar .logo{width:64px;height:auto}
+.bar .mid{font:700 12px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--bone2);text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--alien);color:var(--ink);font:400 18px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--bone);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--bone)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--bone)}
+.btn.sm{font-size:15px;padding:10px 14px;box-shadow:3px 3px 0 var(--bone)}
+.btn.ghost{background:transparent;color:var(--bone);border-color:var(--bone);box-shadow:5px 5px 0 var(--alien)}
+
+/* herói */
+.hero{position:relative;padding:10px 0 70px}
+.hero .grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+.big{font:400 clamp(64px,19vw,210px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+.big span{display:block}
+.big .o{color:transparent;-webkit-text-stroke:2px var(--bone)}
+.big .g{color:var(--alien);position:relative;width:max-content}
+.big .g svg{position:absolute;left:2%;right:0;top:86%;width:96%;height:.5em;overflow:visible}
+.lead{max-width:34ch;margin-top:30px;font-size:15px;color:var(--bone2)}
+.lead b{color:var(--bone);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
+.foto{position:relative;background:var(--bone);padding:10px 10px 46px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(1.02)}
+.foto .cap{position:absolute;left:14px;right:14px;bottom:10px;font:22px/1 var(--mark);color:var(--ink)}
+.fita{position:absolute;width:110px;height:30px;background:rgba(168,224,58,.82);top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.fita.b{background:rgba(239,232,216,.75)}
+.hero .foto{width:min(360px,78%);margin-left:auto;transform:rotate(3deg)}
+.hero .foto .ph{aspect-ratio:3/4.2;overflow:hidden}
+.selo{position:absolute;left:-36px;bottom:40px;width:118px;height:118px;transform:rotate(-14deg)}
+.selo text{font:700 11.5px var(--mono);letter-spacing:.2em;fill:var(--ink)}
+@media (min-width:900px){.hero .grid{grid-template-columns:1.4fr .8fr}.big{font-size:clamp(64px,10.5vw,168px)}.hero .foto{margin:40px 0 0 auto;width:min(380px,100%)}.h2{font-size:clamp(46px,7.4vw,104px)}}
+
+/* faixa */
+.faixa{background:var(--alien);color:var(--ink);transform:rotate(-2.2deg);margin:0 -20px;border-block:3px solid var(--ink);overflow:hidden;position:relative;z-index:2}
+.faixa .t{display:flex;gap:28px;white-space:nowrap;padding:12px 0;font:400 30px/1 var(--disp);text-transform:uppercase;width:max-content;animation:corre 28s linear infinite}
+.faixa svg{width:22px;height:22px;flex:none;align-self:center}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* o pico */
+.pico{padding:110px 0 90px;position:relative}
+.pico .grid{display:grid;gap:40px}
+.h2{font:400 clamp(46px,11vw,120px)/.88 var(--disp);text-transform:uppercase}
+.h2 small{display:block;font:22px/1.1 var(--mark);color:var(--alien);text-transform:none;margin-bottom:10px;transform:rotate(-3deg);width:max-content}
+.duo{position:relative;border:3px solid var(--bone);overflow:hidden;background:var(--alien)}
+.duo img{width:100%;filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
+.duo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.35) 1px,transparent 1.4px) 0 0/5px 5px;mix-blend-mode:multiply}
+.pico p{font-size:15px;color:var(--bone2);max-width:40ch}
+.pico ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.pico li{display:flex;gap:12px;align-items:baseline;font-size:14px;border-bottom:1px dashed #3a3a36;padding-bottom:10px}
+.pico li b{font:400 20px/1 var(--disp);color:var(--alien);min-width:2.2em}
+@media (min-width:900px){.pico .grid{grid-template-columns:1fr 1.1fr;align-items:end}}
+
+/* caveiras (a capa da barbearia) */
+.cave{height:46px;background:var(--ink2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cg fill='%23efe8d8'%3E%3Cpath d='M23 9c-6 0-10 4-10 9.5 0 3 1.4 5.3 3.4 6.6V29h13.2v-3.9c2-1.3 3.4-3.6 3.4-6.6C33 13 29 9 23 9z'/%3E%3Crect x='18' y='30' width='10' height='4' rx='1'/%3E%3C/g%3E%3Cg fill='%23161614'%3E%3Ccircle cx='19' cy='19' r='2.8'/%3E%3Ccircle cx='27' cy='19' r='2.8'/%3E%3Cpath d='M23 22l-1.6 3h3.2z'/%3E%3Crect x='21' y='30' width='1' height='4'/%3E%3Crect x='24' y='30' width='1' height='4'/%3E%3C/g%3E%3C/svg%3E") 0 0/46px 46px;border-block:3px solid var(--ink)}
+
+/* setlist */
+.set{background:var(--bone);color:var(--ink);padding:90px 0 100px;position:relative}
+.set .h2 small{color:var(--red)}
+.set .grid{display:grid;gap:40px}
+.lista{list-style:none;border-top:4px solid var(--ink)}
+.lista li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:20px 0;border-bottom:2px solid var(--ink)}
+.lista .n{font:700 13px var(--mono);opacity:.55}
+.lista .s{font:400 clamp(26px,6vw,44px)/1 var(--disp);text-transform:uppercase}
+.lista .s em{display:block;font:400 13px/1.4 var(--mono);text-transform:none;opacity:.7;margin-top:6px;font-style:normal}
+.lista .p{font:400 clamp(30px,7vw,52px)/1 var(--disp)}
+.lista .p sup{font-size:.4em;vertical-align:.9em;margin-right:2px}
+.nota{font:24px/1.2 var(--mark);color:var(--red);transform:rotate(-2deg);margin-top:26px}
+@media (min-width:900px){.set .grid{grid-template-columns:.8fr 1.2fr}}
+
+/* mural */
+.mural{padding:110px 0 120px}
+.fotos{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 18px;margin-top:50px}
+.fotos .foto{padding:8px 8px 40px}
+.fotos .foto .ph{aspect-ratio:4/5;overflow:hidden}
+.fotos .foto .cap{font-size:18px;bottom:9px}
+.fotos .foto:nth-child(1){transform:rotate(-3deg)}
+.fotos .foto:nth-child(2){transform:rotate(2.5deg) translateY(22px)}
+.fotos .foto:nth-child(3){transform:rotate(1.5deg)}
+.fotos .foto:nth-child(4){transform:rotate(-2deg) translateY(18px)}
+.fotos .foto:hover img{filter:none}
+@media (min-width:900px){.fotos{grid-template-columns:repeat(4,1fr);gap:30px}}
+
+/* frase */
+.frase{background:var(--alien);color:var(--ink);padding:100px 0;position:relative;overflow:hidden}
+.frase q{display:block;font:400 clamp(40px,8.5vw,104px)/.95 var(--disp);text-transform:uppercase;quotes:none;max-width:16ch}
+.frase .by{margin-top:24px;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* fim */
+.fim{padding:110px 0 70px;text-align:left}
+.fim .h2{font-size:clamp(60px,15vw,170px)}
+.fim .h2 .g{color:var(--alien)}
+.info{display:grid;gap:22px;margin-top:50px;padding-top:30px;border-top:2px solid #2e2e2a;font-size:14px;color:var(--bone2)}
+.info b{display:block;font:400 18px/1.2 var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--bone);margin-bottom:4px}
+@media (min-width:760px){.info{grid-template-columns:repeat(3,1fr)}}
+.rod{padding:30px 0 70px;font-size:12px;color:#77756d;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* o único momento: o slogan "bate" na tela */
+@media (prefers-reduced-motion:no-preference){
+.big span{animation:bate .7s cubic-bezier(.2,.9,.25,1.25) both}
+.big span:nth-child(2){animation-delay:.12s}.big span:nth-child(3){animation-delay:.24s}
+.big .g path{stroke-dasharray:900;stroke-dashoffset:900;animation:risca .8s .7s ease-out forwards}
+.hero .foto{animation:cai .8s .35s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes bate{from{opacity:0;transform:scale(1.35) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes risca{to{stroke-dashoffset:0}}
+@keyframes cai{from{opacity:0;transform:translateY(-40px) rotate(12deg)}}
+}
+@media (prefers-reduced-motion:reduce){.faixa .t{animation:none}}
+:focus-visible{outline:3px solid var(--alien);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="prev">Prévia do visual</div>
+
+<header class="wrap bar">
+  <img class="logo" src="logo-branco.png" alt="Leison Barber Shop" width="600" height="627">
+  <div class="mid">Santo Cristo · RS<br>Since 2018</div>
+  <a class="btn sm" href="../">Marcar</a>
+</header>
+
+<section class="wrap hero">
+  <div class="grid">
+    <div>
+      <h1 class="big"><span>Do tradicional</span><span class="o">ao mais</span><span class="g">ousado.<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 34 C 90 14, 180 50, 270 26 S 380 22, 396 30" fill="none" stroke="#efe8d8" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Fade, mullet, platinado, barba na navalha. <b>Precisão, estilo e atitude</b> na Av. Dom Pedro II, com resenha de graça.</p>
+      <div class="acts"><a class="btn" href="../">Marcar horário</a><a class="btn ghost" href="https://wa.me/5555996026501">WhatsApp</a></div>
+    </div>
+    <figure class="foto">
+      <span class="fita"></span>
+      <div class="ph"><img src="leison.jpg" alt="Leison cortando cabelo na barbearia" width="420" height="700"></div>
+      <figcaption class="cap">o Leison em ação</figcaption>
+      <svg class="selo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#a8e03a" stroke="#0b0b0a" stroke-width="3"/><path id="cc" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0" fill="none"/><text><textPath href="#cc">DESDE 2018 · SANTO CRISTO · </textPath></text><text x="60" y="70" text-anchor="middle" style="font:400 30px Anton,Impact,sans-serif;letter-spacing:0">LB</text></svg>
+    </figure>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="t" id="t"></div></div>
+
+<section class="wrap pico">
+  <div class="grid">
+    <div>
+      <h2 class="h2"><small>o pico</small>Parede verde. Caveira na capa.</h2>
+      <p style="margin-top:24px">Não é salão de shopping. É barbearia com poltrona chesterfield, quadro na parede, o alienígena de guarda no canto e futebol na TV.</p>
+      <ul>
+        <li><b>01</b>Você marca pelo site, sem ficar trocando mensagem.</li>
+        <li><b>02</b>Senta, conversa e sai com o corte no capricho.</li>
+        <li><b>03</b>Paga direto na barbearia, sem complicação.</li>
+      </ul>
+    </div>
+    <div class="duo"><img src="salao.jpg" alt="Dentro da barbearia: TV, quadro, poltrona e o alienígena verde" width="720" height="640"></div>
+  </div>
+</section>
+
+<div class="cave" aria-hidden="true"></div>
+
+<section class="set">
+  <div class="wrap grid">
+    <div>
+      <h2 class="h2"><small>set list</small>O que rola na cadeira</h2>
+      <p class="nota">pagamento na barbearia</p>
+    </div>
+    <ol class="lista">
+      <li><span class="n">01</span><span class="s">Corte de cabelo<em>tesoura, máquina, fade: do jeito que você pedir</em></span><span class="p"><sup>R$</sup>50</span></li>
+      <li><span class="n">02</span><span class="s">Corte + barba<em>o combo completo</em></span><span class="p"><sup>R$</sup>80</span></li>
+      <li><span class="n">03</span><span class="s">Barba<em>aparar, desenhar e alinhar</em></span><span class="p"><sup>R$</sup>30</span></li>
+      <li><span class="n">04</span><span class="s">Sobrancelha<em>acabamento</em></span><span class="p"><sup>R$</sup>10</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="cave" aria-hidden="true"></div>
+
+<section class="wrap mural">
+  <h2 class="h2"><small>mural</small>Saiu da cadeira assim</h2>
+  <div class="fotos">
+    <figure class="foto"><span class="fita"></span><div class="ph"><img src="mullet.jpg" alt="Corte mullet" loading="lazy" width="720" height="960"></div><figcaption class="cap">mullet</figcaption></figure>
+    <figure class="foto"><span class="fita b"></span><div class="ph"><img src="platinado.jpg" alt="Platinado com risco" loading="lazy" width="900" height="1199"></div><figcaption class="cap">platinado + risco</figcaption></figure>
+    <figure class="foto"><span class="fita"></span><div class="ph"><img src="maquina.jpg" alt="Máquina vermelha na nuca" loading="lazy" width="640" height="876"></div><figcaption class="cap">zero na nuca</figcaption></figure>
+    <figure class="foto"><span class="fita b"></span><div class="ph"><img src="divisao.jpg" alt="Divisão do cabelo com presilhas" loading="lazy" width="900" height="1200"></div><figcaption class="cap">divisão no capricho</figcaption></figure>
+  </div>
+</section>
+
+<section class="frase">
+  <div class="wrap">
+    <q>Da barbearia para a vida: precisão, estilo e atitude.</q>
+    <p class="by">Leison Baumgratz · barbeiro desde 2018</p>
+  </div>
+</section>
+
+<section class="wrap fim">
+  <h2 class="h2">Senta na<br><span class="g">cadeira.</span></h2>
+  <div class="acts"><a class="btn" href="../">Marcar horário</a><a class="btn ghost" href="https://wa.me/5555996026501">Chamar no WhatsApp</a></div>
+  <div class="info">
+    <div><b>Onde</b>Av. Dom Pedro II, 2816<br>Santo Cristo · RS</div>
+    <div><b>Quando</b>Segunda a sábado<br>das 8h às 20h</div>
+    <div><b>Segue lá</b><a href="https://www.instagram.com/leison_barber">@leison_barber</a></div>
+  </div>
+</section>
+<footer class="wrap rod"><span>Leison Barber Shop</span><span>Do tradicional ao mais ousado.</span></footer>
+
+<script>
+const itens=['Corte','Barba','Fade','Mullet','Platinado','Sobrancelha','Navalha','Resenha'];
+const x='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="#0b0b0a" stroke-width="3.5" stroke-linecap="square"/></svg>';
+const um=itens.map(i=>'<span>'+i+'</span>'+x).join('');
+document.getElementById('t').innerHTML=um+um+um+um;
+</script>
+</body>
+</html>

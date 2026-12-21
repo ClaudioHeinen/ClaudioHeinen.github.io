@@ -2,230 +2,638 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Leison Barber Shop · prévia</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b0a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leison Barber Shop · Santo Cristo-RS · Agende online</title>
+<meta name="claude:search" content="Site de agendamento da Leison Barber Shop, em Santo Cristo-RS: corte e barba desde 2018. O cliente escolhe o serviço, o dia e o horário e pode pagar online ou na barbearia; o barbeiro vê tudo num painel privado. Visual preto e branco, com o escudo do barbeiro e os machados da marca.">
+<meta name="theme-color" content="#0b0b0a"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/site.css">
 <style>
-:root{--ink:#0b0b0a;--ink2:#161614;--bone:#efe8d8;--bone2:#d9d0bc;--alien:#a8e03a;--alien2:#7fb51c;--red:#d8261c;
---disp:'Anton',Impact,'Arial Narrow',sans-serif;--mark:'Permanent Marker','Comic Sans MS',cursive;--mono:'Space Mono',ui-monospace,monospace}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ink);-webkit-text-size-adjust:100%}
-body{color:var(--bone);font:16px/1.5 var(--mono);overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
-/* grão de xerox por cima de tudo */
-body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.13;mix-blend-mode:overlay;
-background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.wrap{width:min(1180px,100% - 40px);margin:0 auto}
-.prev{position:fixed;left:0;bottom:0;z-index:60;background:var(--alien);color:var(--ink);font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-top-right-radius:6px}
-
+:root{--enamel:#141414;--enamel-deep:#000;--tile:#f2efe9;--paper:#fff;--ink:#141414;--ink-2:#4d4943;--line:#dcd5c9;--signal:#e6e6e6;--pole:#b3261e;--on-enamel:#fff;--on-enamel-2:#d3ccc0}
+body{background:var(--tile)}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+header{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:hidden}
+.pole{position:absolute;right:20px;top:18px;bottom:18px;width:22px;border-radius:11px;background:repeating-linear-gradient(135deg,var(--pole) 0 10px,#fff 10px 20px,#1f4fd1 20px 30px,#fff 30px 40px);box-shadow:0 0 0 4px #2a2a2a}
+header{background:#000}.brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}.brand img{width:clamp(150px,42vw,220px);height:auto;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.brand small{display:block;font:600 13px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--signal);white-space:nowrap;margin-top:6px}
+.info{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:var(--on-enamel-2)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links a{min-height:44px;font-size:15px;padding:0 18px}
+.opt i{font-style:normal;color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.35;margin-top:4px}.opt.sel i{color:var(--on-enamel-2)}
+.hin{max-width:960px;margin:auto;padding:26px 64px 26px 20px}
+h1{font-size:clamp(44px,9vw,72px);text-transform:uppercase;margin:0 0 8px;line-height:.92}
+.hin p{margin:0;color:var(--on-enamel-2)}
+main{max-width:960px;margin:auto;padding:12px 16px 64px}
+h2{font-size:30px;text-transform:uppercase;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{background:var(--paper);border:2px solid var(--line);color:var(--ink);text-align:left;padding:14px 16px;border-radius:var(--r);display:flex;flex-direction:column;gap:2px;height:auto;transition:border-color .15s,background-color .15s}
+.opt:hover:not(:disabled){border-color:var(--enamel)}
+.opt b{font-size:17px}.opt span{color:var(--ink-2);font-size:14px;font-weight:500}
+.opt.sel{border-color:var(--enamel);background:var(--enamel);color:var(--on-enamel)}
+.opt.sel span{color:var(--on-enamel-2)}
+.opt:disabled{background:transparent;border-style:dashed;color:#6d807a;cursor:not-allowed;text-decoration:line-through}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.row .opt{flex:none;width:86px;align-items:center;text-align:center;scroll-snap-align:start}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.slots .opt{align-items:center;padding:10px}
+.slots .opt b{font:800 22px/1 var(--display)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+input:focus{border-color:var(--enamel)}
+.cta{background:var(--signal);color:var(--ink);width:100%;font-size:18px;margin-top:22px;min-height:56px;border-radius:999px}
+.cta:disabled{background:#dfe6e3;color:#5f716b;cursor:not-allowed}
+.sum{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:20px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.sum .tot{border-top:1.5px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:19px}
+.pix{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:560px){.pix{grid-template-columns:minmax(0,1fr)}.pix svg{max-width:200px;margin:auto}}
+.pix svg{width:100%;background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--line)}
+.code{font-size:13px;word-break:break-all;background:var(--tile);border:1.5px dashed var(--line);padding:8px 10px;border-radius:8px}
+.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px}
+.ok{background:var(--ok);color:#fff}
+.done{text-align:center;padding:34px 10px}
+.done .big{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+.done .big svg{width:40px;height:40px}
+.done h2{font-size:40px}
+.note{font-size:14px;color:var(--ink-2);margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font:800 clamp(24px,6vw,38px)/1 var(--display);white-space:nowrap}
+.stat span{color:var(--ink-2);font-size:14px}
+.stat.money{background:var(--enamel);border-color:var(--enamel);color:var(--on-enamel)}
+.stat.money span{color:var(--on-enamel-2)}
+.bk{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px}
+.bk.cancel{opacity:.55;border-style:dashed}
+.bk .t{font:800 30px/1 var(--display)}
+.bk .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bk .acts button,.bk .acts a{min-height:42px;font-size:14px;padding:0 14px;border-radius:999px}
+.wa{background:#25d366;color:#06301a;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tile);margin:6px 4px 0 0}
+.tag.p{background:#d6f0e1;color:#0d5b33}.tag.w{background:#fdebc8;color:#7a4700}
+.lock{max-width:380px;margin:40px auto;text-align:center}
+.empty{color:var(--ink-2);padding:20px;text-align:center;background:var(--paper);border-radius:var(--r);border:1.5px dashed var(--line)}
+.err{color:var(--pole);min-height:1.5em;font-weight:600}
+.vtabs{max-width:960px;margin:auto;display:flex;gap:8px;padding:16px 16px 0}.vtabs button{flex:1;background:var(--paper);border:2px solid var(--line);color:var(--ink);border-radius:999px}.vtabs button[aria-pressed=true]{background:var(--enamel);border-color:var(--enamel);color:#fff}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}.feed .instagram-media{min-width:0!important;width:100%!important;margin:0!important}
+.barb-btn{position:absolute;top:18px;right:56px;z-index:2;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #555;color:#fff;font-size:14px;font-weight:700;text-decoration:none;background:#000}.barb-btn:hover{border-color:#fff}
+.outra{margin-top:12px;max-width:320px}.outra label{margin:0 0 6px}
+/* ===== visual novo: escuro, vivo, com movimento ===== */
+:root{--tile:#0b0b0b;--paper:#161616;--paper-2:#1d1d1d;--ink:#f2efe9;--ink-2:#a9a39a;--line:#2c2c2c;--enamel:#f2efe9;--on-enamel:#111;--on-enamel-2:#4d4943;--signal:#f2efe9;--ok:#1f9d5c;--ease:cubic-bezier(.16,1,.3,1)}
+html{background:#0b0b0b;color-scheme:dark}
+body{background:radial-gradient(1200px 600px at 50% -200px,#1c1c1c,transparent 70%),#0b0b0b}
+main :focus-visible{outline-color:var(--ink)}
+.err{color:#ff7a6b}
 /* topo */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
-.bar .logo{width:64px;height:auto}
-.bar .mid{font:700 12px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--bone2);text-align:center}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--alien);color:var(--ink);font:400 18px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--bone);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--bone)}
-.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--bone)}
-.btn.sm{font-size:15px;padding:10px 14px;box-shadow:3px 3px 0 var(--bone)}
-.btn.ghost{background:transparent;color:var(--bone);border-color:var(--bone);box-shadow:5px 5px 0 var(--alien)}
-
-/* herói */
-.hero{position:relative;padding:10px 0 70px}
-.hero .grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
-.big{font:400 clamp(64px,19vw,210px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
-.big span{display:block}
-.big .o{color:transparent;-webkit-text-stroke:2px var(--bone)}
-.big .g{color:var(--alien);position:relative;width:max-content}
-.big .g svg{position:absolute;left:2%;right:0;top:86%;width:96%;height:.5em;overflow:visible}
-.lead{max-width:34ch;margin-top:30px;font-size:15px;color:var(--bone2)}
-.lead b{color:var(--bone);font-weight:700}
-.acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
-.foto{position:relative;background:var(--bone);padding:10px 10px 46px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(1.02)}
-.foto .cap{position:absolute;left:14px;right:14px;bottom:10px;font:22px/1 var(--mark);color:var(--ink)}
-.fita{position:absolute;width:110px;height:30px;background:rgba(168,224,58,.82);top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.25)}
-.fita.b{background:rgba(239,232,216,.75)}
-.hero .foto{width:min(360px,78%);margin-left:auto;transform:rotate(3deg)}
-.hero .foto .ph{aspect-ratio:3/4.2;overflow:hidden}
-.selo{position:absolute;left:-36px;bottom:40px;width:118px;height:118px;transform:rotate(-14deg)}
-.selo text{font:700 11.5px var(--mono);letter-spacing:.2em;fill:var(--ink)}
-@media (min-width:900px){.hero .grid{grid-template-columns:1.4fr .8fr}.big{font-size:clamp(64px,10.5vw,168px)}.hero .foto{margin:40px 0 0 auto;width:min(380px,100%)}.h2{font-size:clamp(46px,7.4vw,104px)}}
-
+header{background:#000;isolation:isolate;color:#fff}.hin p{color:#c9c3b8}.info{color:#b9b3a8}
+header::before{content:"";position:absolute;inset:-40% -20% auto;height:140%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent),radial-gradient(40% 50% at 85% 30%,rgba(179,38,30,.22),transparent 70%);z-index:-1;animation:glow 14s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate3d(6%,8%,0) scale(1.08)}}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#3a3a3a,transparent)}
+.pole{background-size:100% 56.57px;animation:pole 2.2s linear infinite}
+@keyframes pole{to{background-position:0 56.57px}}
+.hin{padding:28px 64px 30px 20px}
+.hin>*{animation:up .8s var(--ease) both}
+.hin>*:nth-child(2){animation-delay:.08s}.hin>*:nth-child(3){animation-delay:.16s}.hin>*:nth-child(4){animation-delay:.24s}.hin>*:nth-child(5){animation-delay:.32s}
+.brand img{animation:logo 1s var(--ease) both}
+@keyframes logo{from{opacity:0;transform:scale(.86);filter:blur(6px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.chip{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid #2e2e2e;font-size:14px;font-weight:600;color:#e9e4da}
+.chip i{width:8px;height:8px;border-radius:50%;background:#8a8a8a;flex:none}
+.chip.on i{background:#2fd27a;box-shadow:0 0 0 0 rgba(47,210,122,.6);animation:ping 2s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(47,210,122,0)}}
+#sub{font:800 clamp(30px,8vw,48px)/1 var(--display);text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.info{font-size:14px;gap:6px 14px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px;max-width:520px}
+.links a{min-height:46px;font-size:14px;padding:0 12px;white-space:nowrap;transition:transform .25s var(--ease),background-color .2s,border-color .2s}
+.links a:active{transform:scale(.96)}
+.links .btn-line{border:1.5px solid #333;background:rgba(255,255,255,.04)}.links .btn-line:hover{border-color:#777}
+.links .btn-signal{background:#f2efe9;color:#111}
+.barb-btn{background:rgba(0,0,0,.6);backdrop-filter:blur(6px);border-color:#3a3a3a;font-size:13px;animation:up .8s .4s var(--ease) both}
+/* faixa que corre */
+.marq{overflow:hidden;border-bottom:1px solid #1f1f1f;background:#0e0e0e;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:inline-flex;padding:12px 0;font:800 18px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:#8d877e;animation:marq 26s linear infinite}
+.marq div>*{margin-right:28px}.marq b{color:#f2efe9;font-weight:800}.marq s{text-decoration:none;color:var(--pole)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* abas */
+.vtabs{display:block;position:sticky;top:0;z-index:5;max-width:none;padding:10px 16px;background:rgba(11,11,11,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid #1c1c1c}
+.vtabs .seg{position:relative;max-width:560px;margin:auto;display:flex;padding:4px;border-radius:999px;background:#151515;border:1px solid #262626}
+.vtabs button{position:relative;z-index:1;flex:1;background:none!important;border:0!important;min-height:40px;padding:0 6px;font-size:15px;white-space:nowrap;color:#a9a39a!important;transition:color .3s}
+.vtabs button[aria-pressed=true]{color:#111!important}
+.vtabs .ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#f2efe9;transition:transform .45s var(--ease),width .45s var(--ease);box-shadow:0 4px 18px rgba(255,255,255,.12)}
+/* conteúdo */
+main{padding-top:4px}
+h2{font-size:28px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+h2 em{font:700 12px/1 var(--text);letter-spacing:.12em;font-style:normal;color:#111;background:#f2efe9;border-radius:999px;padding:6px 9px}
+#app.enter>*{animation:up .55s var(--ease) both}
+#app.enter>*:nth-child(2){animation-delay:.04s}#app.enter>*:nth-child(3){animation-delay:.08s}#app.enter>*:nth-child(4){animation-delay:.12s}#app.enter>*:nth-child(5){animation-delay:.16s}#app.enter>*:nth-child(6){animation-delay:.2s}#app.enter>*:nth-child(n+7){animation-delay:.24s}
+.opt{border:1.5px solid var(--line);background:linear-gradient(180deg,#191919,#141414);transition:transform .25s var(--ease),border-color .2s,background-color .2s,box-shadow .3s}
+.opt:hover:not(:disabled){border-color:#5a5a5a}
+.opt:active:not(:disabled){transform:scale(.96)}
+.opt.sel{background:#f2efe9;border-color:#f2efe9;color:#111;box-shadow:0 10px 30px -10px rgba(242,239,233,.35)}
+.opt.sel span,.opt.sel i{color:#4d4943}
+.grid .opt{position:relative;padding-right:42px}
+.grid .opt::after{content:"";position:absolute;right:14px;top:14px;width:20px;height:20px;border-radius:50%;border:1.5px solid #3a3a3a;transition:all .3s var(--ease)}
+.grid .opt.sel::after{border-color:#111;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23f2efe9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.just{animation:sel .45s var(--ease)}
+@keyframes sel{0%{transform:scale(.94);background:#2a2a2a;color:#f2efe9}60%{transform:scale(1.02)}100%{transform:none}}
+.opt:disabled{background:transparent;border:1.5px solid #1e1e1e;color:#4a4a4a;text-decoration:none;opacity:.6}
+.slots.pop .opt,.row.pop .opt{animation:up .45s var(--ease) both;animation-delay:calc(var(--i,0)*22ms)}
+.row{scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+input{border:1.5px solid var(--line);background:#121212;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:#f2efe9;box-shadow:0 0 0 4px rgba(242,239,233,.08);outline:0}
+input[type=date]{color-scheme:dark}
+.cta{background:#f2efe9;color:#111;transition:transform .25s var(--ease),opacity .2s,box-shadow .3s;box-shadow:0 12px 34px -12px rgba(242,239,233,.45)}
+.cta:active:not(:disabled){transform:scale(.97)}
+.cta:disabled{background:#242424;color:#6b6b6b;box-shadow:none}
+#next{position:sticky;bottom:14px;z-index:3}
+.ghost{border:1.5px solid #3a3a3a;color:var(--ink);transition:border-color .2s,transform .25s var(--ease)}.ghost:hover{border-color:#888}.ghost:active{transform:scale(.97)}
+a.ghost{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-weight:700}
+.sum{background:var(--paper);border:1px solid var(--line)}
+.tag{background:#262626}.tag.p{background:#123d27;color:#7ee2a8}.tag.w{background:#3a2a0c;color:#f3c878}
+.empty{border:1px dashed #2e2e2e}
+.note a{color:#fff}
+/* confirmado */
+.done .big{position:relative;background:#1f9d5c;animation:logo .7s var(--ease) both}
+.done .big::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1f9d5c;animation:ring 1.4s .3s ease-out both}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.done .big path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .35s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.feed .instagram-media{border-radius:16px!important;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.done .big path{stroke-dashoffset:0}}
+/* ===== v2: pôster noturno que agenda ===== */
+:root{--paper:#141414;--paper-2:#1b1b1b;--line:#262626;--ink-3:#6f6a63}
+::selection{background:#c8322b;color:#fff}
+html{scrollbar-color:#333 #0b0b0b}
+input,textarea{caret-color:#f2efe9}
+header::before{animation:none}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* topo novo */
+.hin{display:block;max-width:1240px;padding:22px 60px 30px 20px}
+.top{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:22px}
+.top .logo{width:84px;height:84px;mix-blend-mode:screen}
+.logo-xl{display:none}
+.chip{margin:0}
+.big{margin:0;font:900 clamp(50px,14vw,116px)/.86 var(--display);text-transform:uppercase;letter-spacing:-.005em;color:#fff!important}
+.big span{display:block;animation:rev .9s var(--ease) both}
+.big span:nth-child(2){animation-delay:.09s}.big span:nth-child(3){animation-delay:.18s;color:#f2efe9}
+.big span:nth-child(3) em{font-style:normal;color:var(--pole)}
+@keyframes rev{from{clip-path:inset(0 0 100% 0);transform:translateY(45%);filter:blur(8px);opacity:.2}to{clip-path:inset(-10% -5% -10% -5%);transform:none;filter:none;opacity:1}}
+.hin>.hl>*{animation:up .8s var(--ease) both}
+.hin>.hl>*:nth-child(3){animation-delay:.3s}.hin>.hl>*:nth-child(4){animation-delay:.38s}.hin>.hl>*:nth-child(5){animation-delay:.46s}
+.hin>.hl>.big,.hin>.hl>.top,.hin>.hl,.hin>.logo-xl{animation:none}
+#sub{font:600 18px/1.35 var(--text);text-transform:none;color:#e9e4da;margin:18px 0 0;letter-spacing:0}
+.info{display:block;margin:8px 0 0;font-size:14px;line-height:1.6;color:#a9a39a}
+.links{display:flex;gap:8px;margin-top:20px;grid-template-columns:none}
+.links a{flex:1;max-width:220px;gap:8px;border:1.5px solid #333;background:rgba(255,255,255,.04);color:#fff}
+.links a:hover{border-color:#777}
+.links .wa .ico{stroke:#25d366}
+.pole{animation:polein 1.4s var(--ease) both,pole 2.2s linear 1.4s infinite}
+@keyframes polein{from{background-position:0 -500px}to{background-position:0 0}}
+.barb-btn{top:16px;right:56px;font-size:12.5px;min-height:36px;border-color:#333;color:#d9d3c8}
 /* faixa */
-.faixa{background:var(--alien);color:var(--ink);transform:rotate(-2.2deg);margin:0 -20px;border-block:3px solid var(--ink);overflow:hidden;position:relative;z-index:2}
-.faixa .t{display:flex;gap:28px;white-space:nowrap;padding:12px 0;font:400 30px/1 var(--disp);text-transform:uppercase;width:max-content;animation:corre 28s linear infinite}
-.faixa svg{width:22px;height:22px;flex:none;align-self:center}
-@keyframes corre{to{transform:translateX(-50%)}}
-
-/* o pico */
-.pico{padding:110px 0 90px;position:relative}
-.pico .grid{display:grid;gap:40px}
-.h2{font:400 clamp(46px,11vw,120px)/.88 var(--disp);text-transform:uppercase}
-.h2 small{display:block;font:22px/1.1 var(--mark);color:var(--alien);text-transform:none;margin-bottom:10px;transform:rotate(-3deg);width:max-content}
-.duo{position:relative;border:3px solid var(--bone);overflow:hidden;background:var(--alien)}
-.duo img{width:100%;filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
-.duo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.35) 1px,transparent 1.4px) 0 0/5px 5px;mix-blend-mode:multiply}
-.pico p{font-size:15px;color:var(--bone2);max-width:40ch}
-.pico ul{list-style:none;margin-top:22px;display:grid;gap:10px}
-.pico li{display:flex;gap:12px;align-items:baseline;font-size:14px;border-bottom:1px dashed #3a3a36;padding-bottom:10px}
-.pico li b{font:400 20px/1 var(--disp);color:var(--alien);min-width:2.2em}
-@media (min-width:900px){.pico .grid{grid-template-columns:1fr 1.1fr;align-items:end}}
-
-/* caveiras (a capa da barbearia) */
-.cave{height:46px;background:var(--ink2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cg fill='%23efe8d8'%3E%3Cpath d='M23 9c-6 0-10 4-10 9.5 0 3 1.4 5.3 3.4 6.6V29h13.2v-3.9c2-1.3 3.4-3.6 3.4-6.6C33 13 29 9 23 9z'/%3E%3Crect x='18' y='30' width='10' height='4' rx='1'/%3E%3C/g%3E%3Cg fill='%23161614'%3E%3Ccircle cx='19' cy='19' r='2.8'/%3E%3Ccircle cx='27' cy='19' r='2.8'/%3E%3Cpath d='M23 22l-1.6 3h3.2z'/%3E%3Crect x='21' y='30' width='1' height='4'/%3E%3Crect x='24' y='30' width='1' height='4'/%3E%3C/g%3E%3C/svg%3E") 0 0/46px 46px;border-block:3px solid var(--ink)}
-
-/* setlist */
-.set{background:var(--bone);color:var(--ink);padding:90px 0 100px;position:relative}
-.set .h2 small{color:var(--red)}
-.set .grid{display:grid;gap:40px}
-.lista{list-style:none;border-top:4px solid var(--ink)}
-.lista li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:20px 0;border-bottom:2px solid var(--ink)}
-.lista .n{font:700 13px var(--mono);opacity:.55}
-.lista .s{font:400 clamp(26px,6vw,44px)/1 var(--disp);text-transform:uppercase}
-.lista .s em{display:block;font:400 13px/1.4 var(--mono);text-transform:none;opacity:.7;margin-top:6px;font-style:normal}
-.lista .p{font:400 clamp(30px,7vw,52px)/1 var(--disp)}
-.lista .p sup{font-size:.4em;vertical-align:.9em;margin-right:2px}
-.nota{font:24px/1.2 var(--mark);color:var(--red);transform:rotate(-2deg);margin-top:26px}
-@media (min-width:900px){.set .grid{grid-template-columns:.8fr 1.2fr}}
-
-/* mural */
-.mural{padding:110px 0 120px}
-.fotos{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 18px;margin-top:50px}
-.fotos .foto{padding:8px 8px 40px}
-.fotos .foto .ph{aspect-ratio:4/5;overflow:hidden}
-.fotos .foto .cap{font-size:18px;bottom:9px}
-.fotos .foto:nth-child(1){transform:rotate(-3deg)}
-.fotos .foto:nth-child(2){transform:rotate(2.5deg) translateY(22px)}
-.fotos .foto:nth-child(3){transform:rotate(1.5deg)}
-.fotos .foto:nth-child(4){transform:rotate(-2deg) translateY(18px)}
-.fotos .foto:hover img{filter:none}
-@media (min-width:900px){.fotos{grid-template-columns:repeat(4,1fr);gap:30px}}
-
-/* frase */
-.frase{background:var(--alien);color:var(--ink);padding:100px 0;position:relative;overflow:hidden}
-.frase q{display:block;font:400 clamp(40px,8.5vw,104px)/.95 var(--disp);text-transform:uppercase;quotes:none;max-width:16ch}
-.frase .by{margin-top:24px;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-
-/* fim */
-.fim{padding:110px 0 70px;text-align:left}
-.fim .h2{font-size:clamp(60px,15vw,170px)}
-.fim .h2 .g{color:var(--alien)}
-.info{display:grid;gap:22px;margin-top:50px;padding-top:30px;border-top:2px solid #2e2e2a;font-size:14px;color:var(--bone2)}
-.info b{display:block;font:400 18px/1.2 var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--bone);margin-bottom:4px}
-@media (min-width:760px){.info{grid-template-columns:repeat(3,1fr)}}
-.rod{padding:30px 0 70px;font-size:12px;color:#77756d;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* o único momento: o slogan "bate" na tela */
-@media (prefers-reduced-motion:no-preference){
-.big span{animation:bate .7s cubic-bezier(.2,.9,.25,1.25) both}
-.big span:nth-child(2){animation-delay:.12s}.big span:nth-child(3){animation-delay:.24s}
-.big .g path{stroke-dasharray:900;stroke-dashoffset:900;animation:risca .8s .7s ease-out forwards}
-.hero .foto{animation:cai .8s .35s cubic-bezier(.2,.9,.3,1.15) both}
-@keyframes bate{from{opacity:0;transform:scale(1.35) rotate(-4deg)}to{opacity:1;transform:none}}
-@keyframes risca{to{stroke-dashoffset:0}}
-@keyframes cai{from{opacity:0;transform:translateY(-40px) rotate(12deg)}}
+.marq div{padding:13px 0}
+.marq .sep{display:inline-block;width:7px;height:7px;background:var(--pole);transform:rotate(45deg);align-self:center}
+/* passos */
+h2{margin:48px 0 16px}
+main>h2:first-child,#app>h2:first-child,.steps>h2:first-child{margin-top:28px}
+h2 em{background:none;color:var(--ink-3);font:800 26px/1 var(--display);padding:0;letter-spacing:0}
+#app.enter .steps>*{animation:up .55s var(--ease) both}
+#app.enter .steps>*:nth-child(2){animation-delay:.05s}#app.enter .steps>*:nth-child(3){animation-delay:.1s}#app.enter .steps>*:nth-child(n+4){animation-delay:.15s}
+.opt{background:linear-gradient(180deg,#1a1a1a,#141414)}
+.opt:hover:not(:disabled){border-color:#4a4a4a}
+.slots .opt:disabled{color:#55504a;opacity:1;border-color:#1c1c1c}
+.slots .opt:disabled b{text-decoration:line-through;text-decoration-thickness:1px}
+/* bilhete / resumo */
+.tk{display:contents}
+.tk-card{display:none}
+.tk #next{position:sticky;bottom:14px;z-index:3}
+.tk.off #next{display:none}
+.tk.rise #next{animation:rise .5s var(--ease) both}
+@keyframes rise{from{transform:translateY(120%);opacity:0}}
+/* conta: alternador */
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#151515;border:1px solid #262626;border-radius:999px}
+.seg2 .opt{border:0;background:none;border-radius:999px;align-items:center;justify-content:center;padding:8px 10px;min-height:44px;box-shadow:none}
+.seg2 .opt span{display:none}.seg2 .opt b{font-size:15px}
+.seg2 .opt.sel{background:#f2efe9}
+/* rodapé */
+.foot{border-top:1px solid #1c1c1c;margin-top:40px;padding:36px 20px 48px;color:#a9a39a;font-size:14px}
+.foot .in{max-width:1240px;margin:auto;display:grid;gap:22px}
+.foot .who{display:flex;gap:14px;align-items:center}
+.foot .who img{width:56px;height:56px;mix-blend-mode:screen}
+.foot .who b{display:block;color:#f2efe9;font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot nav a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid #262626;border-radius:12px;text-decoration:none;color:#e9e4da;font-weight:600;transition:border-color .2s}
+.foot nav a:hover{border-color:#4a4a4a}
+.foot .star{stroke:#f3c878}
+/* computador */
+@media (min-width:1024px){
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:center;padding:64px 110px 72px 48px}
+.top .logo{display:none}
+.logo-xl{display:block;width:100%;height:auto;mix-blend-mode:screen}
+.big{font-size:clamp(84px,8.6vw,124px)}
+.pole{right:40px;top:28px;bottom:28px;width:26px}
+.barb-btn{right:90px;top:24px}
+main{max-width:1240px;padding:12px 48px 64px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:start}
+.tk{display:block;position:sticky;top:96px;margin-top:28px}
+.tk-card{display:block;background:linear-gradient(180deg,#1b1b1b,#121212);border:1px solid #2a2a2a;border-radius:20px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.tk-card h3{font:800 26px/1 var(--display);text-transform:uppercase;margin:0 0 16px;color:#f2efe9}
+.tk-card dl{margin:0}
+.tk-card dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #232323}
+.tk-card dt{color:#a9a39a}.tk-card dd{margin:0;font-weight:700;text-align:right}
+.tk-card .tk-h{font:800 30px/1 var(--display)}
+.tk-card .tk-h.tick{animation:rev .45s var(--ease) both}
+.tk-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.tk-tot b{font:800 34px/1 var(--display)}
+.tk #next,.tk.off #next{display:block;position:static;margin-top:14px}
+.tk.rise #next{animation:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slots{grid-template-columns:repeat(6,minmax(0,1fr))}
+.foot .in{grid-template-columns:1fr auto;align-items:center}
+.row{overflow:visible}.row .opt{flex:1 1 0;width:auto}
+.foot nav{grid-template-columns:repeat(4,auto)}
 }
-@media (prefers-reduced-motion:reduce){.faixa .t{animation:none}}
-:focus-visible{outline:3px solid var(--alien);outline-offset:3px}
+/* loja */
+.vtabs button{font-size:14px;padding:0 4px}
+.pz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pz{background:linear-gradient(180deg,#1a1a1a,#141414);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pz.sk{aspect-ratio:3/5;background:linear-gradient(100deg,#151515 30%,#1f1f1f 50%,#151515 70%) 0 0/300% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-150% 0}}
+.pz-img{aspect-ratio:4/5;background:#101010;display:grid;place-items:center;overflow:hidden}
+.pz-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.pz:hover .pz-img img{transform:scale(1.04)}
+.pz-img svg{width:44%;fill:none;stroke:#3a3a3a;stroke-width:2.5;stroke-linejoin:round}
+.pz-b{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pz h3{font:700 16px/1.25 var(--text);margin:0;text-transform:none;letter-spacing:0}
+.pz p{margin:0;font-size:13px;line-height:1.4;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pz-f{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;padding-top:4px}
+.pz-p{font:800 24px/1 var(--display)}
+.pz-ult{font-size:12px;font-weight:700;color:#f3c878}
+.pz.off{opacity:.55}
+.pz-add{width:100%;min-height:44px;border-radius:999px;background:#f2efe9;color:#111;font-size:15px;transition:transform .25s var(--ease)}
+.pz-add:active{transform:scale(.96)}
+.pz-esg{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px dashed #2e2e2e;border-radius:999px;color:#8d877e;font-size:14px;font-weight:700}
+.pz-q{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border:1.5px solid #3a3a3a;border-radius:999px;min-height:44px}
+.pz-q button{min-height:42px;padding:0;background:none;color:#f2efe9;font-size:22px;border-radius:999px}
+.pz-q button:disabled{color:#4a4a4a;cursor:not-allowed}
+.pz-q b{text-align:center;font:800 22px/1 var(--display)}
+.pz-bar{position:sticky;bottom:14px;z-index:3;margin-top:18px}
+.pz-bar .cta{margin:0}
+.pz-li{display:flex;justify-content:space-between;gap:12px;padding:10px 0 6px!important}
+.pz-li2{display:block!important;padding:0 0 10px!important;border-bottom:1px solid #232323}
+.pz-li2 .pz-q{max-width:170px}
+@media (min-width:700px){.pz-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media (min-width:1024px){.pz-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pz-bar{max-width:460px;margin-left:auto}}
+.opc{font-weight:500;color:var(--ink-2);font-size:14px}
+.linkbtn{background:none;border:0;min-height:44px;padding:0;color:#e9e4da;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+#cem input,#ctr input{margin:0}
+.err.okm{color:#7ee2a8}
+
+/* ===== prévia v3: a cara da barbearia, sóbria ===== */
+:root{--alien:#a8e03a;--alien-2:#c4f06a;--pole:#a8e03a}
+::selection{background:#a8e03a;color:#111}
+/* topo mais baixo, com a foto do Leison no fundo */
+header{overflow:hidden}
+.hfoto{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hfoto img{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.1) brightness(.62)}
+.hfoto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 30%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.25)),linear-gradient(0deg,#000,transparent 40%)}
+header::before{display:none}
+.hin{padding:18px 60px 24px 20px}
+.big{font-size:clamp(40px,11vw,92px)}
+.big span:nth-child(3) em{color:var(--alien)}
+#sub{margin-top:14px}
+.chip.on i{background:var(--alien);box-shadow:0 0 0 0 rgba(168,224,58,.6);animation:pinga 2s ease-out infinite}
+@keyframes pinga{to{box-shadow:0 0 0 10px rgba(168,224,58,0)}}
+.links .btn-signal{background:var(--alien);color:#111}
+/* faixa com caveiras da capa */
+.marq{border-bottom:0}
+.marq .sep{width:14px;height:14px;transform:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a8e03a' d='M12 2C7 2 4 5.3 4 9.6c0 2.5 1.2 4.4 2.9 5.5V18h10.2v-2.9c1.7-1.1 2.9-3 2.9-5.5C20 5.3 17 2 12 2zM8.5 19h7v3h-7z'/%3E%3Ccircle cx='8.8' cy='10' r='2.2' fill='%230e0e0e'/%3E%3Ccircle cx='15.2' cy='10' r='2.2' fill='%230e0e0e'/%3E%3C/svg%3E") center/contain no-repeat}
+.marq b{color:#f2efe9}
+/* abas e seleção em verde */
+.vtabs .ind{background:var(--alien);box-shadow:0 4px 18px rgba(168,224,58,.18)}
+.vtabs button[aria-pressed=true]{color:#111!important}
+h2 em{color:var(--alien)}
+.opt.sel{background:var(--alien);border-color:var(--alien);color:#111;box-shadow:0 10px 30px -12px rgba(168,224,58,.45)}
+.opt.sel span,.opt.sel i{color:#2c3a10}
+.grid .opt.sel::after{border-color:#111;background-color:#111}
+.cta{background:var(--alien);color:#111;box-shadow:0 12px 34px -14px rgba(168,224,58,.55)}
+.cta:hover:not(:disabled){background:var(--alien-2)}
+input:focus{border-color:var(--alien);box-shadow:0 0 0 4px rgba(168,224,58,.12)}
+.seg2 .opt.sel{background:var(--alien)}
+.pz-add{background:var(--alien)}
+.tk-card{border-color:#2a2f20}
+.tk-card .tk-h,.tk-tot b{color:var(--alien)}
+/* fotos da barbearia */
+.pico{max-width:1240px;margin:56px auto 0;padding:0 20px}
+.pico h3{font:800 26px/1 var(--display);text-transform:uppercase;margin:0 0 6px;color:#f2efe9}
+.pico p{margin:0 0 16px;color:#a9a39a;font-size:14px}
+.pico .fx{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.pico .fx::-webkit-scrollbar{display:none}
+.pico figure{margin:0;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;border:1px solid #262626;aspect-ratio:4/5;background:#141414}
+.pico img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .5s,transform .6s var(--ease)}
+.pico figure:hover img{filter:none;transform:scale(1.03)}
+.pico figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);color:#f2efe9;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px}
+@media (min-width:700px){.pico .fx{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}}
+@media (min-width:1024px){
+.hin{padding:44px 110px 48px 48px}
+.hfoto img{width:56%}
+.big{font-size:clamp(64px,6.6vw,100px)}
+.logo-xl{display:none}.top .logo{display:block;width:72px;height:72px}.hin{grid-template-columns:minmax(0,1fr)}
+.pico{padding:0 48px}
+}
 </style>
+
 </head>
 <body>
-<div class="prev">Prévia do visual</div>
-
-<header class="wrap bar">
-  <img class="logo" src="logo-branco.png" alt="Leison Barber Shop" width="600" height="627">
-  <div class="mid">Santo Cristo · RS<br>Since 2018</div>
-  <a class="btn sm" href="../">Marcar</a>
-</header>
-
-<section class="wrap hero">
-  <div class="grid">
-    <div>
-      <h1 class="big"><span>Do tradicional</span><span class="o">ao mais</span><span class="g">ousado.<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 34 C 90 14, 180 50, 270 26 S 380 22, 396 30" fill="none" stroke="#efe8d8" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
-      <p class="lead">Fade, mullet, platinado, barba na navalha. <b>Precisão, estilo e atitude</b> na Av. Dom Pedro II, com resenha de graça.</p>
-      <div class="acts"><a class="btn" href="../">Marcar horário</a><a class="btn ghost" href="https://wa.me/5555996026501">WhatsApp</a></div>
-    </div>
-    <figure class="foto">
-      <span class="fita"></span>
-      <div class="ph"><img src="leison.jpg" alt="Leison cortando cabelo na barbearia" width="420" height="700"></div>
-      <figcaption class="cap">o Leison em ação</figcaption>
-      <svg class="selo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#a8e03a" stroke="#0b0b0a" stroke-width="3"/><path id="cc" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0" fill="none"/><text><textPath href="#cc">DESDE 2018 · SANTO CRISTO · </textPath></text><text x="60" y="70" text-anchor="middle" style="font:400 30px Anton,Impact,sans-serif;letter-spacing:0">LB</text></svg>
-    </figure>
-  </div>
-</section>
-
-<div class="faixa" aria-hidden="true"><div class="t" id="t"></div></div>
-
-<section class="wrap pico">
-  <div class="grid">
-    <div>
-      <h2 class="h2"><small>o pico</small>Parede verde. Caveira na capa.</h2>
-      <p style="margin-top:24px">Não é salão de shopping. É barbearia com poltrona chesterfield, quadro na parede, o alienígena de guarda no canto e futebol na TV.</p>
-      <ul>
-        <li><b>01</b>Você marca pelo site, sem ficar trocando mensagem.</li>
-        <li><b>02</b>Senta, conversa e sai com o corte no capricho.</li>
-        <li><b>03</b>Paga direto na barbearia, sem complicação.</li>
-      </ul>
-    </div>
-    <div class="duo"><img src="salao.jpg" alt="Dentro da barbearia: TV, quadro, poltrona e o alienígena verde" width="720" height="640"></div>
-  </div>
-</section>
-
-<div class="cave" aria-hidden="true"></div>
-
-<section class="set">
-  <div class="wrap grid">
-    <div>
-      <h2 class="h2"><small>set list</small>O que rola na cadeira</h2>
-      <p class="nota">pagamento na barbearia</p>
-    </div>
-    <ol class="lista">
-      <li><span class="n">01</span><span class="s">Corte de cabelo<em>tesoura, máquina, fade: do jeito que você pedir</em></span><span class="p"><sup>R$</sup>50</span></li>
-      <li><span class="n">02</span><span class="s">Corte + barba<em>o combo completo</em></span><span class="p"><sup>R$</sup>80</span></li>
-      <li><span class="n">03</span><span class="s">Barba<em>aparar, desenhar e alinhar</em></span><span class="p"><sup>R$</sup>30</span></li>
-      <li><span class="n">04</span><span class="s">Sobrancelha<em>acabamento</em></span><span class="p"><sup>R$</sup>10</span></li>
-    </ol>
-  </div>
-</section>
-
-<div class="cave" aria-hidden="true"></div>
-
-<section class="wrap mural">
-  <h2 class="h2"><small>mural</small>Saiu da cadeira assim</h2>
-  <div class="fotos">
-    <figure class="foto"><span class="fita"></span><div class="ph"><img src="mullet.jpg" alt="Corte mullet" loading="lazy" width="720" height="960"></div><figcaption class="cap">mullet</figcaption></figure>
-    <figure class="foto"><span class="fita b"></span><div class="ph"><img src="platinado.jpg" alt="Platinado com risco" loading="lazy" width="900" height="1199"></div><figcaption class="cap">platinado + risco</figcaption></figure>
-    <figure class="foto"><span class="fita"></span><div class="ph"><img src="maquina.jpg" alt="Máquina vermelha na nuca" loading="lazy" width="640" height="876"></div><figcaption class="cap">zero na nuca</figcaption></figure>
-    <figure class="foto"><span class="fita b"></span><div class="ph"><img src="divisao.jpg" alt="Divisão do cabelo com presilhas" loading="lazy" width="900" height="1200"></div><figcaption class="cap">divisão no capricho</figcaption></figure>
-  </div>
-</section>
-
-<section class="frase">
-  <div class="wrap">
-    <q>Da barbearia para a vida: precisão, estilo e atitude.</q>
-    <p class="by">Leison Baumgratz · barbeiro desde 2018</p>
-  </div>
-</section>
-
-<section class="wrap fim">
-  <h2 class="h2">Senta na<br><span class="g">cadeira.</span></h2>
-  <div class="acts"><a class="btn" href="../">Marcar horário</a><a class="btn ghost" href="https://wa.me/5555996026501">Chamar no WhatsApp</a></div>
-  <div class="info">
-    <div><b>Onde</b>Av. Dom Pedro II, 2816<br>Santo Cristo · RS</div>
-    <div><b>Quando</b>Segunda a sábado<br>das 8h às 20h</div>
-    <div><b>Segue lá</b><a href="https://www.instagram.com/leison_barber">@leison_barber</a></div>
-  </div>
-</section>
-<footer class="wrap rod"><span>Leison Barber Shop</span><span>Do tradicional ao mais ousado.</span></footer>
-
+<header><div class="hfoto" aria-hidden="true"><img src="leison.jpg" alt="" width="420" height="700"></div><div class="pole" aria-hidden="true"></div><a class="barb-btn" href="../agenda/">Área do barbeiro</a><div class="hin">
+<div class="hl">
+<div class="top"><img class="logo" src="../logo.jpg" width="500" height="500" alt=""><p class="chip" id="aberto"><i></i><span>Seg a sáb</span></p></div>
+<h1 class="sr">Leison Barber Shop · Barbearia em Santo Cristo-RS</h1>
+<p class="big"><span>Do tradicional</span><span>ao mais</span><span>ousado<em>.</em></span></p>
+<p id="sub">Agende seu horário em 1 minuto.</p>
+<p class="info">Av. Dom Pedro II, 2816 · Santo Cristo-RS<br><span id="horas">Seg a sáb 8h–20h</span> · Desde 2018</p>
+<div class="links"><a class="btn wa" href="https://wa.me/5555996026501" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2.4 2.3 4.6 5 5.2l1.2-1.2-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>WhatsApp</a><a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a></div>
+</div>
+<img class="logo-xl" src="../logo.jpg" width="500" height="500" alt="Leison Barber Shop">
+</div></header>
+<div class="marq" aria-hidden="true"><div></div></div>
+<nav class="vtabs" aria-label="Seções"><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="loja" aria-pressed="false">Produtos</button><button type="button" data-view="cortes" aria-pressed="false">Cortes</button><button type="button" data-view="conta" aria-pressed="false">Minha conta</button></div></nav>
+<main id="app" aria-live="polite"></main>
+<section class="pico" aria-label="Fotos da barbearia"><h3>Na cadeira</h3><p>Parede verde, capa de caveira e resenha garantida.</p><div class="fx">
+<figure><img src="salao.jpg" alt="Dentro da barbearia" loading="lazy" width="720" height="640"><figcaption>O pico</figcaption></figure>
+<figure><img src="mullet.jpg" alt="Corte mullet" loading="lazy" width="720" height="960"><figcaption>Mullet</figcaption></figure>
+<figure><img src="platinado.jpg" alt="Platinado com risco" loading="lazy" width="900" height="1199"><figcaption>Platinado</figcaption></figure>
+<figure><img src="maquina.jpg" alt="Acabamento na nuca" loading="lazy" width="640" height="876"><figcaption>Acabamento</figcaption></figure>
+<figure><img src="divisao.jpg" alt="Divisão do cabelo" loading="lazy" width="900" height="1200"><figcaption>Divisão</figcaption></figure>
+</div></section>
+<footer class="foot"><div class="in">
+<div class="who"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Leison Barber Shop</b>Av. Dom Pedro II, 2816 · Santo Cristo-RS</div></div>
+<nav aria-label="Contato"><a href="https://wa.me/5555996026501" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2.4 2.3 4.6 5 5.2l1.2-1.2-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>WhatsApp</a><a href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@leison_barber</a><a href="https://search.google.com/local/writereview?placeid=ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener"><svg class="ico star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>Avaliar no Google</a><a href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a></nav>
+</div></footer>
+<script>window.AG_PUB=true</script>
+<script src="../agenda/dados.js"></script>
+<script src="../../lib/supabase-2.120.1.js"></script>
+<script src="../agenda/nuvem.js"></script>
+<script src="../cortes.js"></script>
 <script>
-const itens=['Corte','Barba','Fade','Mullet','Platinado','Sobrancelha','Navalha','Resenha'];
-const x='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="#0b0b0a" stroke-width="3.5" stroke-linecap="square"/></svg>';
-const um=itens.map(i=>'<span>'+i+'</span>'+x).join('');
-document.getElementById('t').innerHTML=um+um+um+um;
+{
+const SHOP={nome:'Leison Barber Shop',whats:'5555996026501'};
+const SERV=AG.SERV;
+const BARB=[{id:'z',n:'Leison'}];
+
+const hrsDe=dia=>AG.slots(dia);
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const days=[];function calcDays(){days.length=0;const d=new Date();for(let i=0;days.length<8&&i<60;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);const k=ymd(x);const sl=AG.slots(k);if(AG.expediente(k)&&!(i===0&&(!sl.length||AG.hm(sl[sl.length-1])<=d.getHours()*60+d.getMinutes())))days.push(x)}}calcDays();
+const KEY='leison-demo-v1';
+let mem=null;
+const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
+const save=b=>{mem=b;try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}};
+const seed=()=>{const t=ymd(days[0]);return[
+{id:1,dia:t,hora:'09:30',serv:'cb',barb:'z',nome:'Carlos Souza',fone:'55991112233',pag:'pix',pago:true,st:'ok'},
+{id:2,dia:t,hora:'10:30',serv:'c',barb:'z',nome:'Lucas Oliveira',fone:'55992223344',pag:'local',pago:false,st:'ok'},
+{id:3,dia:t,hora:'14:00',serv:'b',barb:'z',nome:'Rafael Lima',fone:'55993334455',pag:'pix',pago:true,st:'ok'},
+{id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'z',nome:'Pedro Santos',fone:'55994445566',pag:'cartao',pago:true,st:'ok'}]};
+let bks=load()||seed();save(bks);
+let S={step:'escolha',serv:null,barb:'z',dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'local',last:null,auth:false,pdia:ymd(days[0])};
+const hot=window.claude?.hot;
+const snap=()=>hot?.snapshot?.(()=>({...S,auth:false}));
+const app=document.getElementById('app');
+const sv=id=>SERV.find(s=>s.id===id),bb=id=>BARB.find(b=>b.id===id);
+const taken=(dia,barb)=>hrsDe(dia).filter(h=>AG.conflito(dia,h,S.serv||'c'));
+const nowPast=(dia,h)=>{const d=new Date();if(dia!==ymd(d))return false;const[hh,mm]=h.split(':').map(Number);return hh*60+mm<=d.getHours()*60+d.getMinutes()};
+const dLabel=s=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d);return WD[x.getDay()]+' '+pad(d)+'/'+pad(m)};
+function qr(seedStr){let h=0;for(const c of seedStr)h=(h*31+c.charCodeAt(0))>>>0;const n=25;let r='';const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)%100};
+const fin=(x,y)=>(x<7&&y<7)||(x>n-8&&y<7)||(x<7&&y>n-8);
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(fin(x,y)){const lx=x<7?x:x-(n-7),ly=y<7?y:y-(n-7);on=lx===0||lx===6||ly===0||ly===6||(lx>1&&lx<5&&ly>1&&ly<5)}else on=rnd()<48;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+return `<svg viewBox="0 0 ${n} ${n}" aria-label="QR code Pix de exemplo" fill="#111">${r}</svg>`}
+let POP={},LK='',LDIA='',PSV=false,LHORA=null;
+function client(){
+const s=S;POP={row:false,slots:LDIA!==s.dia};LDIA=s.dia;
+if(s.step==='escolha'){
+const tk=s.barb?taken(s.dia,s.barb):[];
+const ok=s.serv&&s.barb&&s.hora;
+const x=sv(s.serv);const rise=!PSV&&!!s.serv;PSV=!!s.serv;const hs=hrsDe(s.dia).filter(h=>!nowPast(s.dia,h));const tick=LHORA!==s.hora&&!!s.hora;LHORA=s.hora;
+app.innerHTML=`<div class="flow"><section class="steps">
+<h2><em>01</em>Escolha o serviço</h2>
+<div class="grid">${SERV.map(x=>`<button type="button" class="opt ${s.serv===x.id?'sel':''}" aria-pressed="${s.serv===x.id?'true':'false'}" data-serv="${x.id}"><b>${x.n}</b><span>${money(x.p)} · ${x.d} min</span>${x.t?`<i>${x.t}</i>`:''}</button>`).join('')}</div>
+<h2><em>02</em>Dia</h2>
+<div class="row ${POP.row?'pop':''}">${days.map((d,i)=>{const k=ymd(d);return`<button type="button" style="--i:${i}" class="opt ${s.dia===k?'sel':''}" aria-pressed="${s.dia===k?'true':'false'}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
+${days.some(d=>ymd(d)===s.dia)?'':`<p class="note" style="margin:8px 0 0">Data escolhida: <b>${dLabel(s.dia)}</b></p>`}
+<div class="outra"><label for="outra">Ou escolha outra data</label><input id="outra" type="date" min="${ymd(new Date())}" max="${AG.addD(ymd(new Date()),1826)}" value="${s.dia}"></div>
+<h2><em>03</em>Horário</h2>
+${s.barb&&!hs.length?`<div class="empty">${AG.expediente(s.dia)?`Sem horários livres em ${dLabel(s.dia)}.`:`A barbearia não abre em ${dLabel(s.dia)}.`} Escolha outra data.</div>`:''}
+${s.barb?`<div class="slots ${POP.slots?'pop':''}">${hs.map((h,i)=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" style="--i:${i}" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
+</section><aside class="tk ${s.serv?'':'off'} ${rise?'rise':''}" aria-label="Resumo"><div class="tk-card"><h3>Seu horário</h3><dl><div><dt>Serviço</dt><dd>${x?esc(x.n):'—'}</dd></div><div><dt>Dia</dt><dd>${dLabel(s.dia)}</dd></div><div><dt>Hora</dt><dd class="tk-h ${tick?'tick':''}">${s.hora||'—'}</dd></div></dl><div class="tk-tot"><span>Total</span><b>${x?money(x.p):'—'}</b></div></div>
+<button type="button" class="cta" id="next" ${ok?'':'disabled'}>${ok?`Continuar · ${dLabel(s.dia)} às ${s.hora}`:s.serv?'Escolha o horário':'Escolha um serviço'}</button></aside></div>`;
+}else if(s.step==='dados'){
+const x=sv(s.serv);
+app.innerHTML=`
+<h2>Seus dados</h2>
+<form id="f">
+${camposConta(s)}
+<h2>Como quer pagar?</h2>
+<div class="grid">
+${[['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" aria-pressed="${s.pag===k?'true':'false'}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
+</div>
+<div class="sum"><div><span>${x.n} com ${bb(s.barb).n}</span><span>${money(x.p)}</span></div><div><span>${dLabel(s.dia)} às ${s.hora}</span><span></span></div><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
+<button class="cta" type="submit">${s.pag==='local'?'Confirmar agendamento':'Ir para pagamento'}</button>
+<button class="ghost" type="button" id="back" style="width:100%;margin-top:10px">Voltar</button>
+</form>`;
+}else if(s.step==='pagar'){
+const x=sv(s.serv);
+app.innerHTML=s.pag==='pix'?`
+<h2>Pague com Pix</h2>
+<div class="sum pix">${qr(s.nome+s.hora+s.dia)}<div>
+<p style="margin-top:0">Abra o app do seu banco, escolha <b>Pix &gt; Ler QR code</b> ou use o código abaixo.</p>
+<div class="code">00020126580014br.gov.bcb.pix0136leison-exemplo-demo5204000053039865405${x.p.toFixed(2)}5802BR</div>
+<p><b>${money(x.p)}</b> · ${x.n}, ${dLabel(s.dia)} às ${s.hora}</p></div></div>
+<button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>
+<p class="note">Na versão real, a confirmação chega sozinha pelo Mercado Pago ou Asaas, e o dinheiro cai na conta da barbearia.</p>`:`
+<h2>Pague com cartão</h2>
+<div class="sum"><p style="margin:0">Na versão real aqui abre o checkout seguro do Mercado Pago. Nesta demonstração, nenhum dado de cartão é pedido.</p><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
+<button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>`;
+}else if(s.step==='falha'){
+app.innerHTML=`<div class="done"><h2 style="margin:0 0 6px">Não conseguimos confirmar</h2><p>${S.falha==='muitas'?'Você já tem 4 horários aguardando confirmação. Para marcar mais, chame no WhatsApp.':'Confira sua internet e tente de novo. Se continuar, chame no WhatsApp.'}</p>
+<button class="cta" type="button" id="retry">Tentar de novo</button> <a class="ghost" style="display:block;text-align:center;margin-top:10px" href="https://wa.me/${SHOP.whats}">Chamar no WhatsApp</a></div>`;
+}else if(s.step==='ok'){
+const b=bks.find(z=>z.id===s.last)||{};const x=sv(b.serv)||SERV[0];
+app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h2 style="margin:0 0 6px">Horário confirmado!</h2>
+<p>${esc(b.nome||'')}, te esperamos ${dLabel(b.dia)} às <b>${b.hora}</b> com ${bb(b.barb).n}.</p>
+<p>${x.n} · ${money(x.p)} · ${b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Pagar na barbearia</span>'}</p>
+${AG.db.pagOnline&&!b.pago?`<button type="button" class="cta" id="pagarok">Pagar agora (Pix ou cartão)</button>${S.pmsg?`<p class="err" role="alert">${esc(S.pmsg)}</p>`:""}`:""}
+<p class="note">Veja ou desmarque seus horários em "Minha conta".</p>
+<button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
+}
+}
+async function finish(pago){if(S.envia)return;S.envia=true;S.pmsg='';S.pagoPend=pago;const ok=await NUVEM.reservar({dia:S.dia,hora:S.hora,serv:S.serv});S.envia=false;if(ok==='login'){CLI=null;S.step='dados';S.cerr='Entre na sua conta de novo.';render();return}if(ok!==true){S.falha=ok;S.step='falha';render();return}setTimeout(carregaCli,500);const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
+function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
+function barber(){
+if(!S.auth){location.replace('agenda/');return}
+const list=bks.filter(b=>b.dia===S.pdia).sort((a,b)=>a.hora.localeCompare(b.hora));
+const act=list.filter(b=>b.st!=='cancel');
+const rec=act.filter(b=>b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
+const pend=act.filter(b=>!b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
+const PL={pix:'Pix',cartao:'Cartão',local:'Na barbearia'};
+app.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><h2 style="margin:0">Agenda</h2><button type="button" class="ghost" id="sair">Sair</button></div>
+<div class="row">${days.map(d=>{const k=ymd(d);const n=bks.filter(b=>b.dia===k&&b.st!=='cancel').length;return`<button type="button" class="opt ${S.pdia===k?'sel':''}" aria-pressed="${S.pdia===k?'true':'false'}" data-pdia="${k}"><span>${WD[d.getDay()]} ${pad(d.getDate())}</span><b>${n}</b></button>`}).join('')}</div>
+<div class="stats" style="margin-top:14px">
+<div class="stat"><b>${act.length}</b><span>agendamentos</span></div>
+<div class="stat money"><b>${money(rec)}</b><span>já recebido</span></div>
+<div class="stat"><b>${money(pend)}</b><span>a receber</span></div></div>
+<h2>${dLabel(S.pdia)}</h2>
+${list.length?list.map(b=>{const x=sv(b.serv);const cls=b.st==='cancel'?'cancel':b.st==='fin'?'fin':b.pago?'paid':'';return`<div class="bk ${cls}">
+<div class="t">${b.hora}</div>
+<div><b>${esc(b.nome)}</b><br>${x.n} · ${bb(b.barb).n} · ${money(x.p)}<br>
+${b.st==='cancel'?'<span class="tag">Cancelado</span>':b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Não pago</span>'}<span class="tag">${PL[b.pag]}</span>${b.st==='fin'?'<span class="tag">Atendido</span>':''}</div>
+${b.st==='cancel'?'':`<div class="acts">
+<a class="wa" href="${waLink(b,'lembrete')}" target="_blank" rel="noopener">Enviar lembrete</a>
+${b.pago?'':`<button type="button" class="ok" data-pay="${b.id}">Marcar pago</button>`}
+${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendido</button>`}
+<button type="button" class="ghost" data-cancel="${b.id}">Cancelar</button></div>`}
+</div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
+<p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
+}
+let VIEW='agendar';
+function cortes(){app.innerHTML=`<h2>Cortes recentes</h2><div class="feed">${CORTES.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`).join('')}</div>
+<p style="margin-top:18px"><a class="btn btn-line" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">Ver mais no @leison_barber</a></p>`;
+if(window.instgrm)instgrm.Embeds.process();else if(!document.getElementById('igjs')){const sc=document.createElement('script');sc.id='igjs';sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc)}}
+document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;if(VIEW==='loja'&&LST==='ok')LST='lista';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});
+document.getElementById('horas').textContent=AG.resumoHoras();
+const fh=t=>{const[h,m]=t.split(':');return +h+'h'+(m==='00'?'':m)};
+function chip(){const el=document.getElementById('aberto');if(!el)return;const d=new Date(),k=ymd(d),m=d.getHours()*60+d.getMinutes(),e=AG.expediente(k);
+if(e&&m>=AG.hm(e.a)&&m<AG.hm(e.f)){el.className='chip on';el.lastChild.textContent='Aberto agora · fecha às '+fh(e.f);return}
+el.className='chip';for(let i=0;i<14;i++){const kk=AG.addD(k,i),ee=AG.expediente(kk);if(ee&&(i>0||m<AG.hm(ee.a))){const[y,mo,dd]=kk.split('-').map(Number);el.lastChild.textContent='Fechado · abre '+(i===0?'hoje':i===1?'amanhã':WD[new Date(y,mo-1,dd).getDay()].toLowerCase())+' às '+fh(ee.a);return}}el.lastChild.textContent='Fechado'}
+chip();setInterval(chip,60000);
+{const it=SERV.map(x=>`<b>${esc(x.n)}</b><i class="sep"></i>`).join('')+'<span>Do tradicional ao mais ousado</span><i class="sep"></i><span>Desde 2018</span><i class="sep"></i>';document.querySelector('.marq div').innerHTML=it+it}
+window.AG_aoMudar=()=>{calcDays();document.getElementById('horas').textContent=AG.resumoHoras();chip();render()};
+// ---- conta do cliente
+let CLI=null;
+function camposConta(s){if(CLI)return`<div class="sum"><div><span>Marcando como <b>${esc(CLI.nome)}</b></span><span>${esc(AG.foneMask(CLI.fone.slice(2)))}</span></div></div><button type="button" class="ghost" id="clisair" style="margin:8px 0 4px">Não é você? Sair</button>`;
+const ent=s.modo==='entrar';
+return`<div class="seg2" role="group" aria-label="Sua conta"><button type="button" class="opt ${ent?'':'sel'}" aria-pressed="${!ent}" data-modo="novo"><b>Primeira vez</b><span>Crie sua conta em 1 passo</span></button><button type="button" class="opt ${ent?'sel':''}" aria-pressed="${ent}" data-modo="entrar"><b>Já tenho conta</b><span>Celular e senha</span></button></div>
+${ent?'':`<label for="nome">Nome</label><input id="nome" autocomplete="name" required value="${esc(s.nome)}">`}
+<label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="(55) 99999-9999" maxlength="15" value="${esc(s.fone)}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
+${ent?'':`<label for="cemail">E-mail <span class="opc">(opcional, para recuperar a senha)</span></label><input id="cemail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(s.email||'')}">`}
+<label for="senha">${ent?'Senha':'Crie uma senha (mínimo 6)'}</label><input id="senha" type="password" minlength="6" required autocomplete="${ent?'current-password':'new-password'}">
+<p class="err" id="cerr" role="alert">${esc(s.cerr||'')}</p>${ent?'<button type="button" class="linkbtn" id="cesq">Esqueci a senha</button>':''}`}
+async function carregaCli(){try{if(await NUVEM.cliSessao()){const m=await NUVEM.minhas();CLI=m&&m.nome?m:null}else CLI=null}catch(e){CLI=null}
+if(CLI){S.nome=CLI.nome;S.fone=AG.foneMask(CLI.fone.slice(2));CLI.email=await NUVEM.meuEmail()}render();carregaPeds()}
+function msgConta(R){if(R.bloq_min)return`Muitas tentativas. Tente de novo em ${R.bloq_min} min.`;if(R.restam)return`Celular ou senha errados. ${R.restam===1?'Resta 1 tentativa.':'Restam '+R.restam+' tentativas.'}`;
+return{existe:'Esse celular já tem conta. Toque em "Já tenho conta".',fone:AG.FONE_MSG,nome:'Preencha seu nome.',senha:'A senha precisa ter de 6 a 72 caracteres.',limite:'Muitas contas novas agora. Tente mais tarde.',email:'Confira o e-mail. Ou deixe em branco.',email_existe:'Esse e-mail já está em outra conta. Use outro ou deixe em branco.',rede:'Não deu para conectar. Tente de novo.'}[R.erro]||(R.erro===true?'Não deu para conectar. Tente de novo.':'Celular ou senha errados.')}
+// valida e entra/cria conta; devolve true se ficou logado
+async function fazConta(){const ent=S.modo==='entrar';const sen=(document.getElementById('senha')||{}).value||'';
+if(!ent&&!S.nome.trim()){S.cerr='Preencha seu nome.';render();return false}
+if(!AG.foneOk(S.fone)){S.cerr=AG.FONE_MSG;render();return false}
+if(sen.length<6){S.cerr='A senha precisa ter pelo menos 6 letras ou números.';render();return false}
+S.cerr=ent?'Entrando…':'Criando sua conta…';render();
+const f=AG.foneOk(S.fone);const R=ent?await NUVEM.cliEntrar(f,sen):await NUVEM.cliCriar(S.nome.trim(),f,sen,(S.email||'').trim());
+if(!R.ok){S.cerr=msgConta(R);render();return false}S.cerr='';const v=VIEW;VIEW='x';await carregaCli();VIEW=v;return true}
+function conta(){document.getElementById('sub').textContent='Sua conta';
+if(S.rec){app.innerHTML=`<h2>Senha nova</h2><form id="csn"><label for="cn1">Nova senha (mínimo 6)</label><input id="cn1" type="password" minlength="6" maxlength="72" required autocomplete="new-password"><label for="cn2">Repita a senha</label><input id="cn2" type="password" minlength="6" maxlength="72" required autocomplete="new-password"><p class="err" role="alert">${esc(S.cerr||'')}</p><button class="cta" type="submit">Salvar senha nova</button></form>`;return}
+if(!CLI&&S.cesq){app.innerHTML=`<h2>Esqueci a senha</h2><p class="note" style="margin-top:0">Digite o e-mail da sua conta. Mandamos um link para criar uma senha nova.</p><form id="cre"><label for="remail">E-mail</label><input id="remail" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(S.email||'')}"><p class="err" role="alert">${esc(S.cerr||'')}</p><button class="cta" type="submit">Mandar link</button><button class="ghost" type="button" id="cvolta" style="width:100%;margin-top:10px">Voltar</button></form><p class="note">Não cadastrou e-mail? Chame no <a href="https://wa.me/${SHOP.whats}">WhatsApp</a> que a barbearia ajuda.</p>`;return}
+if(!CLI){app.innerHTML=`<h2>Minha conta</h2><p class="note" style="margin-top:0">Entre para ver e desmarcar seus horários.</p><form id="cf">${camposConta(S)}<button class="cta" type="submit">${S.modo==='entrar'?'Entrar':'Criar conta'}</button></form>`;return}
+const L=CLI.itens||[];
+app.innerHTML=`<h2>Olá, ${esc(CLI.nome.split(' ')[0])}!</h2><p class="note" style="margin-top:0">${esc(AG.foneMask(CLI.fone.slice(2)))}</p>
+${blocoPedidos()}<h2>Seus horários</h2>${L.length?L.map(i=>{const x=sv(i.serv)||{n:'Serviço'};return`<div class="sum"><div><span><b>${dLabel(i.dia)} às ${esc(i.hora)}</b></span><span>${esc(x.n)}</span></div>${i.pago?'<span class="tag p">Pago</span>':AG.db.pagOnline?`<button type="button" class="cta" data-pagar="${Number(i.id)}" style="margin-top:8px">Pagar agora (Pix ou cartão)</button>`:'<span class="tag w">Pagar na barbearia</span>'}
+${i.pago?'':`<button type="button" class="ghost" data-desm="${Number(i.id)}" style="margin-top:8px">${S.conf===Number(i.id)?'Toque de novo para desmarcar':'Desmarcar'}</button>`}</div>`}).join(''):'<div class="empty">Nenhum horário marcado.</div>'}
+${S.cmsg?`<p class="err" role="alert">${esc(S.cmsg)}</p>`:''}
+<p class="note">Para desmarcar com menos de 2 horas, chame no <a href="https://wa.me/${SHOP.whats}">WhatsApp</a>.</p>
+<button type="button" class="cta" id="goag">Marcar horário</button>
+<h2>Sua conta</h2>
+<form id="cem" class="sum"><label for="mmail" style="margin-top:0">E-mail para recuperar a senha</label><input id="mmail" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="seuemail@exemplo.com" value="${esc(CLI.email||'')}"><button class="ghost" type="submit" style="width:100%;margin-top:10px">${CLI.email?'Trocar e-mail':'Salvar e-mail'}</button>${S.emsg?`<p class="err ${/^E-mail salvo/.test(S.emsg)?'okm':''}" role="alert" style="margin:8px 0 0">${esc(S.emsg)}</p>`:''}</form>
+<form id="ctr" class="sum"><label for="tn1" style="margin-top:0">Trocar senha</label><input id="tn1" type="password" minlength="6" maxlength="72" required autocomplete="new-password" placeholder="Senha nova"><input id="tn2" type="password" minlength="6" maxlength="72" required autocomplete="new-password" placeholder="Repita a senha nova" style="margin-top:8px"><button class="ghost" type="submit" style="width:100%;margin-top:10px">Salvar senha</button>${S.tmsg?`<p class="err ${/^Senha trocada/.test(S.tmsg)?'okm':''}" role="alert" style="margin:8px 0 0">${esc(S.tmsg)}</p>`:''}</form>
+<button type="button" class="ghost" id="clisair" style="margin-top:14px;width:100%">Sair da conta</button>`}
+app.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.modo){e.stopImmediatePropagation();S.modo=d.modo;S.cerr='';const n=document.getElementById('nome'),f=document.getElementById('fone');if(n)S.nome=n.value;if(f)S.fone=f.value;render();return}
+if(t.id==='cesq'){e.stopImmediatePropagation();const f=document.getElementById('fone');if(f)S.fone=f.value;S.cesq=true;S.cerr='';VIEW='conta';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='conta'));render();return}
+if(t.id==='cvolta'){e.stopImmediatePropagation();S.cesq=false;S.cerr='';render();return}
+if(t.id==='clisair'){e.stopImmediatePropagation();await NUVEM.cliSair();CLI=null;S.nome='';S.fone='';S.cmsg='';render();return}
+if(t.id==='goag'){e.stopImmediatePropagation();VIEW='agendar';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='agendar'));S.step='escolha';render();return}
+if(d.pagar||t.id==='pagarok'){e.stopImmediatePropagation();let id=Number(d.pagar);if(!d.pagar){const b=(CLI&&CLI.itens||[]).find(i=>i.dia===S.dia&&i.hora===S.hora&&!i.pago);if(!b){S.pmsg='Abra "Minha conta" para pagar.';render();return}id=Number(b.id)}
+S.pmsg=S.cmsg='Abrindo o pagamento…';render();const r=await NUVEM.pagar(id);if(r.url){location.href=r.url;return}
+S.pmsg=S.cmsg={pago:'Esse horário já está pago.',sem_pagamento:'Pagamento online ainda não está ativo. Pague na barbearia.',login:'Entre na sua conta de novo.'}[r.erro]||'Não deu para abrir o pagamento. Tente de novo ou pague na barbearia.';render();return}
+if(d.desm){e.stopImmediatePropagation();const id=Number(d.desm);if(S.conf!==id){S.conf=id;S.cmsg='';render();return}S.conf=null;S.cmsg='Desmarcando…';render();const r=await NUVEM.desmarcar(id);
+S.cmsg=r===true?'Horário desmarcado.':r==='pago'?'Horário já pago: para desmarcar, chame no WhatsApp.':r==='tarde'?'Falta menos de 2 horas. Chame no WhatsApp.':'Não deu certo. Tente de novo.';const v=VIEW;VIEW='x';await carregaCli();VIEW=v;await NUVEM.publico();render();return}},true);
+function render(){render0();const k=VIEW+'|'+(VIEW==='loja'?LST:S.step);if(k!==LK&&VIEW!=='x'){const t=app.offsetTop-70;if(LK&&scrollY>t)scrollTo({top:t,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});LK=k;app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter')}ind()}
+function ind(){const b=document.querySelector('.vtabs button[aria-pressed=true]'),i=document.querySelector('.vtabs .ind');if(b&&i){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft-4}px)`}}addEventListener('resize',ind);
+// ---- loja: o cliente reserva produtos e paga na barbearia ao retirar
+const SACK='leison-sacola';let PROD=null,PERR=false,LST='lista',LMSG='',LOK=null,PEDS=null,PCONF=null;
+let SAC=(()=>{try{return JSON.parse(localStorage.getItem(SACK))||{}}catch(e){return{}}})();
+const salvaSac=()=>{try{localStorage.setItem(SACK,JSON.stringify(SAC))}catch(e){}};
+const JARRO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="14" width="32" height="10" rx="3"/><path d="M14 26h36v22a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z"/><path d="M22 36h20"/></svg>';
+async function carregaProd(){PERR=false;const d=await NUVEM.produtos();if(!d){PERR=true;PROD=PROD||null}else{PROD=d.filter(p=>p.ativo);for(const id of Object.keys(SAC)){const p=PROD.find(x=>String(x.id)===id);if(!p||p.estoque<1)delete SAC[id];else if(SAC[id]>Math.min(10,p.estoque))SAC[id]=Math.min(10,p.estoque)}salvaSac()}if(VIEW==='loja')render()}
+const sacItens=()=>Object.entries(SAC).map(([id,q])=>({p:(PROD||[]).find(x=>String(x.id)===id),q})).filter(x=>x.p&&x.q>0);
+const sacTot=()=>sacItens().reduce((t,x)=>t+Number(x.p.preco)*x.q,0),sacQtd=()=>sacItens().reduce((t,x)=>t+x.q,0);
+const lim=p=>Math.min(10,p.estoque);
+function stepper(p){const q=SAC[p.id]||0;if(p.estoque<1)return`<span class="pz-esg">Esgotado</span>`;
+if(!q)return`<button type="button" class="pz-add" data-padd="${p.id}">Adicionar</button>`;
+return`<div class="pz-q" role="group" aria-label="Quantidade de ${esc(p.nome)}"><button type="button" data-pmenos="${p.id}" aria-label="Tirar um">−</button><b aria-live="polite">${q}</b><button type="button" data-pmais="${p.id}" aria-label="Pôr mais um" ${q>=lim(p)?'disabled':''}>+</button></div>`}
+function loja(){document.getElementById('sub').textContent='Produtos da barbearia';
+if(LST==='ok'){app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 style="margin:0 0 6px">Pedido reservado!</h2><p>Pedido nº <b>${LOK.id}</b> · ${money(Number(LOK.total))}</p><p>Pague na barbearia quando vier retirar. O Leison avisa no WhatsApp quando estiver separado.</p><p class="note">Acompanhe em "Minha conta".</p><button class="ghost" type="button" id="pvolta">Ver mais produtos</button></div>`;return}
+if(PROD===null){if(!PERR){carregaProd();app.innerHTML=`<h2>Produtos</h2><div class="pz-grid">${'<div class="pz sk"></div>'.repeat(4)}</div>`;return}
+app.innerHTML=`<h2>Produtos</h2><div class="empty">Não deu para carregar os produtos.<br><button type="button" class="ghost" id="precar" style="margin-top:12px">Tentar de novo</button></div>`;return}
+const it=sacItens();
+if(LST==='sacola'){if(!it.length){LST='lista';return loja()}
+app.innerHTML=`<div class="flow"><section class="steps"><h2>Sua sacola</h2>
+<div class="sum">${it.map(({p,q})=>`<div class="pz-li"><span><b>${q}×</b> ${esc(p.nome)}</span><span>${money(Number(p.preco)*q)}</span></div><div class="pz-li2">${stepper(p)}</div>`).join('')}<div class="tot"><span>Total</span><span>${money(sacTot())}</span></div></div>
+<p class="note">Você paga na barbearia quando vier retirar (dinheiro, Pix ou cartão).</p>
+<form id="pf">${CLI?'':`<h2>Seus dados</h2>`}${camposConta(S)}${LMSG?`<p class="err" role="alert">${esc(LMSG)}</p>`:''}<button class="cta" type="submit">${CLI?'Reservar produtos':S.modo==='entrar'?'Entrar e reservar':'Criar conta e reservar'}</button><button class="ghost" type="button" id="pvolta" style="width:100%;margin-top:10px">Continuar comprando</button></form></section></div>`;return}
+app.innerHTML=`<h2>Produtos</h2><p class="note" style="margin-top:-6px">Reserve aqui e pague na barbearia quando vier retirar.</p>
+${PROD.length?`<div class="pz-grid">${PROD.map(p=>`<article class="pz ${p.estoque<1?'off':''}"><div class="pz-img">${p.foto?`<img src="${esc(NUVEM.fotoUrl(p.foto))}" alt="" loading="lazy" width="450" height="560">`:JARRO}</div><div class="pz-b"><h3>${esc(p.nome)}</h3>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}<div class="pz-f"><b class="pz-p">${money(Number(p.preco))}</b>${p.estoque>0&&p.estoque<=3?`<span class="pz-ult">Últimas ${p.estoque}</span>`:''}</div>${stepper(p)}</div></article>`).join('')}</div>`:'<div class="empty">Nenhum produto à venda agora. Volte em breve.</div>'}
+${it.length?`<div class="pz-bar"><button type="button" class="cta" id="psac">Ver sacola · ${sacQtd()} ${sacQtd()===1?'item':'itens'} · ${money(sacTot())}</button></div>`:''}`}
+async function pedir(){LMSG='';const itens=sacItens().map(x=>({id:Number(x.p.id),qtd:x.q}));if(!itens.length){LST='lista';render();return}
+LMSG='Reservando…';render();const r=await NUVEM.fazerPedido(itens);
+if(r&&r.ok){LOK=r;SAC={};salvaSac();LMSG='';LST='ok';PROD=null;PEDS=null;render();return}
+const e=r&&r.erro;if(e==='login'){CLI=null;LMSG='Entre na sua conta de novo.'}else if(e==='estoque'){LMSG=`Só tem ${r.tem} de "${r.nome}" agora. Ajustei a sacola.`;await carregaProd()}else if(e==='sumiu'){LMSG='Um produto saiu da loja. Ajustei a sacola.';await carregaProd()}else if(e==='muitos'){LMSG='Você já tem 3 pedidos abertos. Retire um deles ou chame no WhatsApp.'}else LMSG='Não deu para reservar. Confira a internet e tente de novo.';render()}
+app.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||VIEW!=='loja')return;const d=t.dataset;
+if(d.padd||d.pmais){e.stopImmediatePropagation();const id=d.padd||d.pmais,p=PROD.find(x=>String(x.id)===id);if(p)SAC[id]=Math.min(lim(p),(SAC[id]||0)+1);salvaSac();render();return}
+if(d.pmenos){e.stopImmediatePropagation();const id=d.pmenos;SAC[id]=(SAC[id]||0)-1;if(SAC[id]<=0)delete SAC[id];salvaSac();render();return}
+if(t.id==='psac'){e.stopImmediatePropagation();LST='sacola';LMSG='';render();return}
+if(t.id==='pvolta'){e.stopImmediatePropagation();LST='lista';LMSG='';if(PROD===null)carregaProd();render();return}
+if(t.id==='precar'){e.stopImmediatePropagation();PROD=null;PERR=false;render();return}},true);
+app.addEventListener('submit',async e=>{if(e.target.id!=='pf')return;e.preventDefault();e.stopImmediatePropagation();if(!CLI){const nm=document.getElementById('nome'),fo=document.getElementById('fone');if(nm)S.nome=nm.value;if(fo)S.fone=fo.value;const v=VIEW;if(!await fazConta())return;VIEW=v}pedir()},true);
+// pedidos do cliente na "Minha conta"
+const PST={novo:['Recebido','w'],separado:['Pronto para retirar','p'],entregue:['Entregue',''],cancelado:['Cancelado','']};
+const dh=s=>{const x=new Date(s);return pad(x.getDate())+'/'+pad(x.getMonth()+1)+' '+pad(x.getHours())+':'+pad(x.getMinutes())};
+function blocoPedidos(){if(PEDS===null)return'';if(!PEDS.length)return'';
+return`<h2>Seus pedidos</h2>${PEDS.map(p=>{const[st,c]=PST[p.status]||[p.status,''];return`<div class="sum"><div><span><b>Pedido nº ${Number(p.id)}</b> · ${dh(p.criado)}</span><span class="tag ${c}">${st}</span></div>${(p.itens||[]).map(i=>`<div><span>${Number(i.qtd)}× ${esc(i.nome)}</span><span>${money(Number(i.preco)*Number(i.qtd))}</span></div>`).join('')}<div class="tot"><span>Total</span><span>${money(Number(p.total))}</span></div>${p.status==='novo'?`<button type="button" class="ghost" data-pcanc="${Number(p.id)}" style="margin-top:8px;width:100%">${PCONF===Number(p.id)?'Toque de novo para cancelar':'Cancelar pedido'}</button>`:''}</div>`}).join('')}`}
+async function carregaPeds(){PEDS=CLI?await NUVEM.meusPedidos():null;if(VIEW==='conta')render()}
+app.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||!t.dataset.pcanc)return;e.stopImmediatePropagation();const id=Number(t.dataset.pcanc);if(PCONF!==id){PCONF=id;render();return}PCONF=null;S.cmsg='Cancelando…';render();const ok=await NUVEM.cancelarPedido(id);S.cmsg=ok?'Pedido cancelado.':'Não deu para cancelar. Se já foi separado, chame no WhatsApp.';PROD=null;await carregaPeds();render()},true);
+function render0(){if(location.hash==='#painel'){location.replace('agenda/');return}if(VIEW==='cortes'){cortes();return}if(VIEW==='loja'){loja();return}if(VIEW==='conta'){conta();return}if(VIEW==='x')return;const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
+else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
+else if(t.id==='next'){S.step='dados'}else if(t.id==='back'){S.step='escolha'}
+else if(t.id==='paid'){finish(true);return}else if(t.id==='retry'){finish(S.pagoPend);return}else if(t.id==='again'){S={...S,step:'escolha',serv:null,barb:'z',hora:null,nome:'',fone:''}}
+else if(t.id==='sair'){S.auth=false;S.step='escolha';history.replaceState(null,'',location.pathname);}
+else if(d.pdia){S.pdia=d.pdia}
+else if(d.pay){bks.find(b=>b.id==d.pay).pago=true;save(bks)}
+else if(d.fin){bks.find(b=>b.id==d.fin).st='fin';save(bks)}
+else if(d.cancel){bks.find(b=>b.id==d.cancel).st='cancel';save(bks)}
+else return;
+render();const k=['serv','dia','hora','pag'].find(x=>d[x]);if(k){const el=app.querySelector(`[data-${k}="${CSS.escape(d[k])}"]`);if(el)el.classList.add('just')}});
+app.addEventListener('change',e=>{if(e.target.id==='outra'&&e.target.value){const v=e.target.value,t=ymd(new Date());S.dia=v<t?t:v;S.hora=null;render()}});
+app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='cemail'||e.target.id==='remail')S.email=e.target.value;if(e.target.id==='fone'){e.target.value=AG.foneMask(e.target.value);S.fone=e.target.value;e.target.setCustomValidity('');const r=document.getElementById('ferr');if(r)r.textContent=''}snap()});
+app.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='cf'){await fazConta();render();return}
+if(e.target.id==='cre'){S.email=document.getElementById('remail').value;S.cerr='Mandando…';render();const r=await NUVEM.esqueci(S.email);S.cerr=r==='limite'?'Muitos pedidos agora. Tente de novo em 1 hora.':r?'Não deu para mandar. Tente de novo.':'Pronto. Se esse e-mail estiver numa conta, o link chega em alguns minutos. Olhe também o lixo eletrônico.';render();return}
+if(e.target.id==='csn'){const a=document.getElementById('cn1').value,b=document.getElementById('cn2').value;if(a.length<6){S.cerr='A senha precisa ter pelo menos 6 letras ou números.';render();return}if(a!==b){S.cerr='As duas senhas não são iguais.';render();return}S.cerr='Salvando…';render();const er=await NUVEM.trocarSenha(a);if(er){S.cerr='Não deu para salvar. Abra o link do e-mail de novo.';render();return}NUVEM.fimRecuperacao();history.replaceState(null,'',location.pathname);S.rec=false;S.cerr='';S.cmsg='Senha nova salva.';await carregaCli();return}
+if(e.target.id==='cem'){const v=document.getElementById('mmail').value;S.emsg='Salvando…';render();const R=await NUVEM.definirEmail(v);if(R.ok){CLI.email=R.email;S.emsg='E-mail salvo.'}else S.emsg=R.erro==='email_existe'?'Esse e-mail já está em outra conta.':R.erro==='email'?'Confira o e-mail.':'Não deu para salvar. Tente de novo.';render();return}
+if(e.target.id==='ctr'){const a=document.getElementById('tn1').value,b=document.getElementById('tn2').value;if(a.length<6){S.tmsg='A senha precisa ter pelo menos 6 letras ou números.';render();return}if(a!==b){S.tmsg='As duas senhas não são iguais.';render();return}S.tmsg='Salvando…';render();const er=await NUVEM.trocarSenha(a);S.tmsg=er?'Não deu para salvar. Tente de novo.':'Senha trocada.';render();return}
+if(e.target.id==='f'&&!CLI){if(await fazConta())finish(false);return}
+if(e.target.id==='f'){if(!S.nome.trim()||!AG.foneOk(S.fone)){const f=document.getElementById(S.nome.trim()?'fone':'nome');f.focus();f.setCustomValidity(S.nome.trim()?AG.FONE_MSG:'Preencha seu nome');if(S.nome.trim())document.getElementById('ferr').textContent=AG.FONE_MSG;f.reportValidity();setTimeout(()=>f.setCustomValidity(''),1500);return}
+if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
+});
+addEventListener('hashchange',render);
+window.AG_recuperar=()=>{S.rec=true;S.cerr='';VIEW='conta';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='conta'));render()};
+const start=d=>{if(d&&d.step)S={...S,...d,auth:false};
+{const q=new URLSearchParams(location.search).get('pago');if(q){VIEW='conta';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='conta'));
+S.cmsg=q==='ok'?'Pagamento recebido! Pode levar alguns minutos para aparecer como Pago.':q==='pendente'?'Pagamento em análise. Assim que aprovar, aparece como Pago.':'O pagamento não foi concluído. Tente de novo ou pague na barbearia.';history.replaceState(null,'',location.pathname)}}S.pag='local';render();NUVEM.publico();carregaCli();if(NUVEM.emRecuperacao())window.AG_recuperar()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
 </script>
 </body>
 </html>
