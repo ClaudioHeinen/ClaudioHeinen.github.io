@@ -89,6 +89,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 .sitebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #555;color:#fff;text-decoration:none;font-weight:700}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 40px;gap:8px;align-items:center;margin-bottom:8px}.prow input,.prow select{padding:10px;font-size:16px}.prow .x{min-height:44px;padding:0;background:transparent;border:2px solid var(--pole);color:var(--pole)}
 .hrow{display:grid;grid-template-columns:104px 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}.hrow label{margin:0;display:flex;gap:8px;align-items:center}.hrow input[type=time]{padding:8px;font-size:16px}.hrow input:disabled{opacity:.4}
+.voz{background:var(--paper);border:2px solid var(--enamel);border-radius:var(--r);padding:12px;margin-bottom:6px}.vrow{display:flex;gap:8px}.vrow input{flex:1;min-width:0}.mic{background:#000;color:#fff;border-radius:999px;min-width:52px;font-size:20px}.vrow .ghost{min-height:44px;padding:0 14px}.vmsg{margin:8px 2px 0;font-size:14px;color:var(--ink-2)}.vmsg b{color:var(--ink)}.vmsg .w{color:#7a4700;font-weight:700}
 .danger{background:transparent;border:2px solid var(--pole)!important;color:var(--pole)}
 </style>
 </head>
@@ -99,6 +100,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 </div></header>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
+<script src="voz.js"></script>
 <script>
 const PIN='1234';
 const {foneOk,foneMask,FONE_MSG,SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
@@ -121,7 +123,7 @@ ${lista.map(o=>`<div class="bk"><div class="t">${o.hora}</div><div><b>${esc(o.no
 ${liv.length?`<h2 style="font-size:22px">Horários livres</h2>${liv.map(h=>`<div class="free"><span>${h}</span><button type="button" data-marcar="${h}">Marcar aqui</button></div>`).join('')}`:''}`;S.msg=''}
 function vNovo(){const f=S.form||(S.form={mode:'novo',id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:'09:00',cada:0,meses:12});const M=f.mode||'novo';
 const c=f.dia&&f.hora?conflito(f.dia,f.hora,f.serv,f.id):null;
-app.innerHTML=`<h2>${{novo:'Marcar horário',avulso:'Editar horário',dia:'Editar só este dia',fixo:'Editar cliente fixo'}[M]}</h2>${M==='dia'?`<p class="note" style="margin-top:0">Muda só ${br(f.orig)}. O fixo continua igual nas outras datas.</p>`:''}${M==='fixo'?`<p class="note" style="margin-top:0">Muda este cliente fixo a partir da data escolhida.</p>`:''}<form id="nf">
+app.innerHTML=`<h2>${{novo:'Marcar horário',avulso:'Editar horário',dia:'Editar só este dia',fixo:'Editar cliente fixo'}[M]}</h2>${M==='dia'?`<p class="note" style="margin-top:0">Muda só ${br(f.orig)}. O fixo continua igual nas outras datas.</p>`:''}${M==='fixo'?`<p class="note" style="margin-top:0">Muda este cliente fixo a partir da data escolhida.</p>`:''}${M==='novo'?`<div class="voz"><div class="vrow"><button type="button" id="mic" class="mic" aria-label="Falar o agendamento">${S.ouvindo?'■':'🎤'}</button><input id="vtxt" placeholder="Ex.: João quarta dia 12 às 9h30, corte" value="${esc(S.vtxt||'')}"><button type="button" id="vok" class="ghost">Preencher</button></div><p class="vmsg">${S.ouvindo?'Ouvindo… fale o nome, o dia e a hora.':S.vmsg||'Toque no microfone e fale, ou digite a frase.'}</p></div>`:''}<form id="nf">
 <label for="nome">Cliente</label><input id="nome" required autocomplete="off" value="${esc(f.nome)}">
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" placeholder="(55) 99999-9999" maxlength="15" value="${esc(foneMask(f.fone))}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
 <label for="serv">Serviço</label><select id="serv">${SERV.map(s=>`<option value="${s.id}" ${s.id===f.serv?'selected':''}>${s.n} · R$ ${s.p}</option>`).join('')}</select>
@@ -161,6 +163,25 @@ if(d.pd!==undefined){db.config.serv[+d.pd].d=+e.target.value;save()}
 else if(d.hw!==undefined){const w=+d.hw;D[w]=e.target.checked?{a:'08:00',f:'20:00'}:null;save();vHoras()}
 else if(d.ha!==undefined){D[+d.ha].a=e.target.value;save()}
 else if(d.hf!==undefined){D[+d.hf].f=e.target.value;save()}});
+
+function aplicaVoz(txt){S.vtxt=txt;const r=VOZ.ler(txt,SERV);const f=S.form;const ok=[];const falta=[];
+if(r.nome){f.nome=r.nome;ok.push(r.nome)}else falta.push('nome');
+if(r.dia){f.dia=r.dia;ok.push(br(r.dia))}else falta.push('dia');
+if(r.hora){f.hora=r.hora;ok.push(hora(r.hora))}else falta.push('hora');
+if(r.serv){f.serv=r.serv;ok.push(sv(r.serv).n)}
+if(r.cada){f.cada=r.cada;ok.push(r.cada===1?'toda semana':'a cada '+r.cada+' semanas')}
+if(r.fone)f.fone=r.fone;
+let w='';if(r.dia&&r.wd!==undefined&&parse(r.dia).getDay()!==r.wd)w=` <span class="w">Atenção: ${pad(parse(r.dia).getDate())}/${pad(parse(r.dia).getMonth()+1)} é ${WD[parse(r.dia).getDay()].toLowerCase()}, não ${WD[r.wd].toLowerCase()}.</span>`;
+S.vmsg=(ok.length?'Entendi: <b>'+esc(ok.join(' · '))+'</b>. Confira e toque em Marcar.':'Não entendi. Tente: “João quarta dia 12 às 9h30”.')+(falta.length&&ok.length?' Falta: '+falta.join(', ')+'.':'')+w;vNovo()}
+let REC=null;
+function ouvir(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){S.vmsg='Este navegador não tem microfone para sites. Toque na caixa de texto e use o microfone do teclado do celular, depois toque em Preencher.';vNovo();document.getElementById('vtxt').focus();return}
+if(REC){REC.stop();return}
+REC=new SR();REC.lang='pt-BR';REC.interimResults=false;REC.maxAlternatives=1;S.ouvindo=true;vNovo();
+REC.onresult=e=>{const t=e.results[0][0].transcript;S.ouvindo=false;REC=null;aplicaVoz(t)};
+REC.onerror=e=>{S.ouvindo=false;REC=null;S.vmsg=e.error==='not-allowed'?'O microfone foi bloqueado. Libere o microfone para este site nas configurações do navegador.':'Não ouvi nada. Toque no microfone e tente de novo.';vNovo()};
+REC.onend=()=>{if(S.ouvindo){S.ouvindo=false;REC=null;vNovo()}};
+try{REC.start()}catch(err){S.ouvindo=false;REC=null}}
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
 app.addEventListener('submit',e=>{e.preventDefault();
 if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;S.tab='novo';S.form=null;render()}else document.getElementById('err').textContent='Senha errada.';return}
@@ -186,9 +207,11 @@ else if(d.encerrar){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque
 else if(t.id==='padd'){db.config.serv.push({id:'s'+Date.now(),n:'Novo serviço',p:0,d:30});save();vPrecos()}
 else if(d.prm){const L=db.config.serv;if(L.length<2)return;if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='?';t.setAttribute('aria-label','Toque de novo para remover');return}L.splice(+d.prm,1);save();S.msg='Serviço removido.';vPrecos()}
 else if(d.frm){db.config.folgas=db.config.folgas.filter(f=>f.id!==+d.frm);save();S.msg='Liberado.';vHoras()}
+else if(t.id==='mic'){ouvir()}
+else if(t.id==='vok'){const v=document.getElementById('vtxt').value.trim();if(v)aplicaVoz(v)}
 else if(t.id==='cancel'){S.form=null;S.tab='dia';render()}
 else if(t.id==='ok'){}});
-tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.tab==='sair'){S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
+tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.vtxt='';S.vmsg='';if(t.dataset.tab==='sair'){S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
 render();
 </script>
 </body>
