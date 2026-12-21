@@ -38,7 +38,7 @@ const{data,error}=await sb.from('agendas').select('data,atualizado').eq('id',ID)
 const vazio=!data.data||!data.data.config;
 if(vazio){if(!AG.db.config)AG.db.config=AG.CFG0();await subir();}
 else if(data.atualizado!==ls.get(REV)){ls.set(REV,data.atualizado);trocaLocal(data.data)}
-await trazerReservas();aviso('salvo')}
+await trazerReservas();if(await trazerPag()&&window.render)window.render();aviso('salvo')}
 catch(e){aviso('offline')}}
 
 // desmarcações feitas pelos clientes saem da agenda e viram aviso
@@ -46,6 +46,10 @@ async function trazerCancel(){const{data,error}=await sb.from('cancelamentos').s
 const ids=new Set(data.map(c=>Number(c.item_id)));AG.db.avulsos=AG.db.avulsos.filter(a=>!ids.has(Number(a.id)));
 AG.db.avisos=(AG.db.avisos||[]).concat(data.map(c=>({t:c.texto,em:Date.now()})));AG.save();await subir();
 if(!ls.get(SUJO))await sb.from('cancelamentos').delete().in('id',data.map(c=>c.id));return true}
+// pagamentos aprovados no Mercado Pago marcam o horário como pago
+async function trazerPag(){const{data,error}=await sb.from('pagamentos').select('id,item_id,status').eq('agenda',ID).eq('status','approved');if(error||!data||!data.length)return false;
+const ids=new Set(data.map(c=>Number(c.item_id)));let n=0;for(const a of AG.db.avulsos)if(ids.has(Number(a.id))&&!a.pago){a.pago=true;n++}
+if(n){AG.save();await subir()}if(!ls.get(SUJO)&&AG.db.avulsos.some(a=>ids.has(Number(a.id))))await sb.from('pagamentos').delete().in('id',data.filter(c=>AG.db.avulsos.some(a=>Number(a.id)===Number(c.item_id))).map(c=>c.id));return n>0}
 // reservas feitas pelo site entram na agenda
 async function trazerReservas(){const mudou=await trazerCancel();if(mudou&&window.render)window.render();const{data,error}=await sb.from('reservas_site').select('id,item').eq('agenda',ID);if(error||!data||!data.length)return;
 const tem=new Set(AG.db.avulsos.map(a=>a.id));for(const r of data)if(!tem.has(r.item.id))AG.db.avulsos.push(r.item);
@@ -68,8 +72,11 @@ async function cliEntrar(fone,senha){const{data,error}=await sb.rpc('entrar',{p_
 async function cliCriar(nome,fone,senha){const{data,error}=await sb.rpc('criar_conta',{p_agenda:ID,p_nome:nome,p_fone:fone,p_senha:senha});if(error||!data)return{ok:false,erro:'rede'};if(!data.ok)return data;return await abrir(data.email,data.segredo)?{ok:true}:{ok:false,erro:'rede'}}
 async function cliSessao(){const{data}=await sb.auth.getSession();const u=data&&data.session&&data.session.user;return!!(u&&/\.clientes\.invalid$/.test(u.email||''))}
 async function minhas(){const{data,error}=await sb.rpc('minhas_reservas',{p_id:ID});return error?null:data}
-async function desmarcar(id){const{error}=await sb.rpc('desmarcar',{p_id:ID,p_item:id});return error?(/tarde/.test(error.message)?'tarde':'erro'):true}
+async function desmarcar(id){const{error}=await sb.rpc('desmarcar',{p_id:ID,p_item:id});return error?(/tarde/.test(error.message)?'tarde':/pago/.test(error.message)?'pago':'erro'):true}
 async function cliSair(){await sb.auth.signOut()}
+// pagamento online (Mercado Pago do Leison): devolve o endereço do checkout ou um código de erro
+async function pagar(item){try{const{data,error}=await sb.functions.invoke('pagar',{body:{agenda:ID,item}});if(data&&data.url)return{url:data.url};
+let e='erro';try{const j=error&&error.context&&await error.context.json();if(j&&j.erro)e=j.erro}catch(x){}return{erro:e}}catch(e){return{erro:'erro'}}}
 
-return{cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
+return{pagar,cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
 })();

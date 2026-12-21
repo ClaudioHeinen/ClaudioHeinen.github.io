@@ -181,11 +181,12 @@ app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-
 <h2 style="margin:0 0 6px">Horário confirmado!</h2>
 <p>${esc(b.nome||'')}, te esperamos ${dLabel(b.dia)} às <b>${b.hora}</b> com ${bb(b.barb).n}.</p>
 <p>${x.n} · ${money(x.p)} · ${b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Pagar na barbearia</span>'}</p>
-<p class="note">Você vai receber um lembrete no WhatsApp no dia anterior e 1 hora antes.</p>
+${AG.db.pagOnline&&!b.pago?`<button type="button" class="cta" id="pagarok">Pagar agora (Pix ou cartão)</button>${S.pmsg?`<p class="err" role="alert">${esc(S.pmsg)}</p>`:""}`:""}
+<p class="note">Veja ou desmarque seus horários em "Minha conta".</p>
 <button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
 }
 }
-async function finish(pago){if(S.envia)return;S.envia=true;S.pagoPend=pago;const ok=await NUVEM.reservar({dia:S.dia,hora:S.hora,serv:S.serv});S.envia=false;if(ok==='login'){CLI=null;S.step='dados';S.cerr='Entre na sua conta de novo.';render();return}if(ok!==true){S.falha=ok;S.step='falha';render();return}setTimeout(carregaCli,500);const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
+async function finish(pago){if(S.envia)return;S.envia=true;S.pmsg='';S.pagoPend=pago;const ok=await NUVEM.reservar({dia:S.dia,hora:S.hora,serv:S.serv});S.envia=false;if(ok==='login'){CLI=null;S.step='dados';S.cerr='Entre na sua conta de novo.';render();return}if(ok!==true){S.falha=ok;S.step='falha';render();return}setTimeout(carregaCli,500);const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
 if(!S.auth){location.replace('agenda/');return}
@@ -246,7 +247,8 @@ function conta(){document.getElementById('sub').textContent='Sua conta';
 if(!CLI){app.innerHTML=`<h2>Minha conta</h2><p class="note" style="margin-top:0">Entre para ver e desmarcar seus horários.</p><form id="cf">${camposConta(S)}<button class="cta" type="submit">${S.modo==='entrar'?'Entrar':'Criar conta'}</button></form>`;return}
 const L=CLI.itens||[];
 app.innerHTML=`<h2>Olá, ${esc(CLI.nome.split(' ')[0])}!</h2><p class="note" style="margin-top:0">${esc(AG.foneMask(CLI.fone.slice(2)))}</p>
-<h2>Seus horários</h2>${L.length?L.map(i=>{const x=sv(i.serv)||{n:'Serviço'};return`<div class="sum"><div><span><b>${dLabel(i.dia)} às ${esc(i.hora)}</b></span><span>${esc(x.n)}</span></div><button type="button" class="ghost" data-desm="${Number(i.id)}" style="margin-top:8px">${S.conf===Number(i.id)?'Toque de novo para desmarcar':'Desmarcar'}</button></div>`}).join(''):'<div class="empty">Nenhum horário marcado.</div>'}
+<h2>Seus horários</h2>${L.length?L.map(i=>{const x=sv(i.serv)||{n:'Serviço'};return`<div class="sum"><div><span><b>${dLabel(i.dia)} às ${esc(i.hora)}</b></span><span>${esc(x.n)}</span></div>${i.pago?'<span class="tag p">Pago</span>':AG.db.pagOnline?`<button type="button" class="cta" data-pagar="${Number(i.id)}" style="margin-top:8px">Pagar agora (Pix ou cartão)</button>`:'<span class="tag w">Pagar na barbearia</span>'}
+${i.pago?'':`<button type="button" class="ghost" data-desm="${Number(i.id)}" style="margin-top:8px">${S.conf===Number(i.id)?'Toque de novo para desmarcar':'Desmarcar'}</button>`}</div>`}).join(''):'<div class="empty">Nenhum horário marcado.</div>'}
 ${S.cmsg?`<p class="err" role="alert">${esc(S.cmsg)}</p>`:''}
 <p class="note">Para desmarcar com menos de 2 horas, chame no <a href="https://wa.me/${SHOP.whats}">WhatsApp</a>.</p>
 <button type="button" class="cta" id="goag">Marcar horário</button> <button type="button" class="ghost" id="clisair" style="margin-top:10px;width:100%">Sair da conta</button>`}
@@ -254,8 +256,11 @@ app.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)
 if(d.modo){e.stopImmediatePropagation();S.modo=d.modo;S.cerr='';const n=document.getElementById('nome'),f=document.getElementById('fone');if(n)S.nome=n.value;if(f)S.fone=f.value;render();return}
 if(t.id==='clisair'){e.stopImmediatePropagation();await NUVEM.cliSair();CLI=null;S.nome='';S.fone='';S.cmsg='';render();return}
 if(t.id==='goag'){e.stopImmediatePropagation();VIEW='agendar';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='agendar'));S.step='escolha';render();return}
+if(d.pagar||t.id==='pagarok'){e.stopImmediatePropagation();let id=Number(d.pagar);if(!d.pagar){const b=(CLI&&CLI.itens||[]).find(i=>i.dia===S.dia&&i.hora===S.hora&&!i.pago);if(!b){S.pmsg='Abra "Minha conta" para pagar.';render();return}id=Number(b.id)}
+S.pmsg=S.cmsg='Abrindo o pagamento…';render();const r=await NUVEM.pagar(id);if(r.url){location.href=r.url;return}
+S.pmsg=S.cmsg={pago:'Esse horário já está pago.',sem_pagamento:'Pagamento online ainda não está ativo. Pague na barbearia.',login:'Entre na sua conta de novo.'}[r.erro]||'Não deu para abrir o pagamento. Tente de novo ou pague na barbearia.';render();return}
 if(d.desm){e.stopImmediatePropagation();const id=Number(d.desm);if(S.conf!==id){S.conf=id;S.cmsg='';render();return}S.conf=null;S.cmsg='Desmarcando…';render();const r=await NUVEM.desmarcar(id);
-S.cmsg=r===true?'Horário desmarcado.':r==='tarde'?'Falta menos de 2 horas. Chame no WhatsApp.':'Não deu certo. Tente de novo.';const v=VIEW;VIEW='x';await carregaCli();VIEW=v;await NUVEM.publico();render();return}},true);
+S.cmsg=r===true?'Horário desmarcado.':r==='pago'?'Horário já pago: para desmarcar, chame no WhatsApp.':r==='tarde'?'Falta menos de 2 horas. Chame no WhatsApp.':'Não deu certo. Tente de novo.';const v=VIEW;VIEW='x';await carregaCli();VIEW=v;await NUVEM.publico();render();return}},true);
 function render(){if(location.hash==='#painel'){location.replace('agenda/');return}if(VIEW==='cortes'){cortes();return}if(VIEW==='conta'){conta();return}if(VIEW==='x')return;const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
@@ -277,7 +282,9 @@ if(e.target.id==='f'){if(!S.nome.trim()||!AG.foneOk(S.fone)){const f=document.ge
 if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
 });
 addEventListener('hashchange',render);
-const start=d=>{if(d&&d.step)S={...S,...d,auth:false};S.pag='local';render();NUVEM.publico();carregaCli()};
+const start=d=>{if(d&&d.step)S={...S,...d,auth:false};
+{const q=new URLSearchParams(location.search).get('pago');if(q){VIEW='conta';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='conta'));
+S.cmsg=q==='ok'?'Pagamento recebido! Pode levar alguns minutos para aparecer como Pago.':q==='pendente'?'Pagamento em análise. Assim que aprovar, aparece como Pago.':'O pagamento não foi concluído. Tente de novo ou pague na barbearia.';history.replaceState(null,'',location.pathname)}}S.pag='local';render();NUVEM.publico();carregaCli()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
