@@ -106,7 +106,9 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 <script src="voz.js"></script>
 <script>
 const LK='leison-login',MAXT=4,BLOQ=15*60000;
-const lk=()=>{try{return JSON.parse(localStorage.getItem(LK))||{n:0,ate:0}}catch(e){return{n:0,ate:0}}},lkSv=o=>localStorage.setItem(LK,JSON.stringify(o));
+// O bloqueio vale no servidor; aqui só lembramos o aviso enquanto a página está aberta.
+try{localStorage.removeItem(LK)}catch(e){}
+let LKO={n:0,ate:0};const lk=()=>LKO,lkSv=o=>{LKO=o};
 const bloqMin=()=>{const o=lk();return o.ate>Date.now()?Math.ceil((o.ate-Date.now())/60000):0};
 const {foneOk,foneMask,FONE_MSG,SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
 let S={auth:false,tab:'dia',dia:today,form:null,msg:''};
