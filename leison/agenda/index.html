@@ -115,10 +115,10 @@ const app=document.getElementById('app'),tabs=document.getElementById('tabs');
 async function tentar(v){if(bloqMin()){render();return}
 if(!navigator.onLine){S.lmsg='Sem internet. Conecte e tente de novo.';render();return}
 S.lmsg='Entrando…';render();
-if(await NUVEM.entrar(v)){lkSv({n:0,ate:0});S.lmsg='';S.auth=true;S.tab='novo';S.form=null;render();return}
-const o=lk();o.n=(o.n||0)+1;const r=MAXT-o.n;
-if(r<=0){o.n=0;o.ate=Date.now()+BLOQ;S.lmsg=''}else S.lmsg=`Senha errada. ${r===1?'Resta 1 tentativa.':'Restam '+r+' tentativas.'}`;
-lkSv(o);render();if(!r||r<0)setTimeout(render,BLOQ+500)}
+const R=await NUVEM.entrar(v);
+if(R.ok){lkSv({n:0,ate:0});S.lmsg='';S.auth=true;S.tab='novo';S.form=null;render();return}
+if(R.bloq_min){lkSv({n:0,ate:Date.now()+R.bloq_min*60000});S.lmsg='';render();setTimeout(render,R.bloq_min*60000+500);return}
+S.lmsg=R.erro?'Não deu para conectar. Tente de novo.':R.restam?`Senha errada. ${R.restam===1?'Resta 1 tentativa.':'Restam '+R.restam+' tentativas.'}`:'Senha errada.';render()}
 function render(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
 if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button></form>`;return}
 if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia()}
