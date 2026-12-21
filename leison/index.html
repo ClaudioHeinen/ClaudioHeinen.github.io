@@ -16,7 +16,6 @@ header{background:var(--enamel);color:var(--on-enamel);position:relative;overflo
 header{background:#000}.brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}.brand img{width:clamp(150px,42vw,220px);height:auto;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .brand small{display:block;font:600 13px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--signal);white-space:nowrap;margin-top:6px}
-.brand h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:.03em;font-size:clamp(30px,8.5vw,60px)}
 .info{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:var(--on-enamel-2)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links a{min-height:44px;font-size:15px;padding:0 18px}
 .opt i{font-style:normal;color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.35;margin-top:4px}.opt.sel i{color:var(--on-enamel-2)}
@@ -159,20 +158,121 @@ a.ghost{display:flex;align-items:center;justify-content:center;min-height:44px;t
 @keyframes draw{to{stroke-dashoffset:0}}
 .feed .instagram-media{border-radius:16px!important;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.done .big path{stroke-dashoffset:0}}
+/* ===== v2: pôster noturno que agenda ===== */
+:root{--paper:#141414;--paper-2:#1b1b1b;--line:#262626;--ink-3:#6f6a63}
+::selection{background:#c8322b;color:#fff}
+html{scrollbar-color:#333 #0b0b0b}
+input,textarea{caret-color:#f2efe9}
+header::before{animation:none}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* topo novo */
+.hin{display:block;max-width:1240px;padding:22px 60px 30px 20px}
+.top{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:22px}
+.top .logo{width:84px;height:84px;mix-blend-mode:screen}
+.logo-xl{display:none}
+.chip{margin:0}
+.big{margin:0;font:900 clamp(50px,14vw,116px)/.86 var(--display);text-transform:uppercase;letter-spacing:-.005em;color:#fff!important}
+.big span{display:block;animation:rev .9s var(--ease) both}
+.big span:nth-child(2){animation-delay:.09s}.big span:nth-child(3){animation-delay:.18s;color:#f2efe9}
+.big span:nth-child(3) em{font-style:normal;color:var(--pole)}
+@keyframes rev{from{clip-path:inset(0 0 100% 0);transform:translateY(45%);filter:blur(8px);opacity:.2}to{clip-path:inset(-10% -5% -10% -5%);transform:none;filter:none;opacity:1}}
+.hin>.hl>*{animation:up .8s var(--ease) both}
+.hin>.hl>*:nth-child(3){animation-delay:.3s}.hin>.hl>*:nth-child(4){animation-delay:.38s}.hin>.hl>*:nth-child(5){animation-delay:.46s}
+.hin>.hl>.big,.hin>.hl>.top,.hin>.hl,.hin>.logo-xl{animation:none}
+#sub{font:600 18px/1.35 var(--text);text-transform:none;color:#e9e4da;margin:18px 0 0;letter-spacing:0}
+.info{display:block;margin:8px 0 0;font-size:14px;line-height:1.6;color:#a9a39a}
+.links{display:flex;gap:8px;margin-top:20px;grid-template-columns:none}
+.links a{flex:1;max-width:220px;gap:8px;border:1.5px solid #333;background:rgba(255,255,255,.04);color:#fff}
+.links a:hover{border-color:#777}
+.links .wa .ico{stroke:#25d366}
+.pole{animation:polein 1.4s var(--ease) both,pole 2.2s linear 1.4s infinite}
+@keyframes polein{from{background-position:0 -500px}to{background-position:0 0}}
+.barb-btn{top:16px;right:56px;font-size:12.5px;min-height:36px;border-color:#333;color:#d9d3c8}
+/* faixa */
+.marq div{padding:13px 0}
+.marq .sep{display:inline-block;width:7px;height:7px;background:var(--pole);transform:rotate(45deg);align-self:center}
+/* passos */
+h2{margin:48px 0 16px}
+main>h2:first-child,#app>h2:first-child,.steps>h2:first-child{margin-top:28px}
+h2 em{background:none;color:var(--ink-3);font:800 26px/1 var(--display);padding:0;letter-spacing:0}
+#app.enter .steps>*{animation:up .55s var(--ease) both}
+#app.enter .steps>*:nth-child(2){animation-delay:.05s}#app.enter .steps>*:nth-child(3){animation-delay:.1s}#app.enter .steps>*:nth-child(n+4){animation-delay:.15s}
+.opt{background:linear-gradient(180deg,#1a1a1a,#141414)}
+.opt:hover:not(:disabled){border-color:#4a4a4a}
+.slots .opt:disabled{color:#55504a;opacity:1;border-color:#1c1c1c}
+.slots .opt:disabled b{text-decoration:line-through;text-decoration-thickness:1px}
+/* bilhete / resumo */
+.tk{display:contents}
+.tk-card{display:none}
+.tk #next{position:sticky;bottom:14px;z-index:3}
+.tk.off #next{display:none}
+.tk.rise #next{animation:rise .5s var(--ease) both}
+@keyframes rise{from{transform:translateY(120%);opacity:0}}
+/* conta: alternador */
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#151515;border:1px solid #262626;border-radius:999px}
+.seg2 .opt{border:0;background:none;border-radius:999px;align-items:center;justify-content:center;padding:8px 10px;min-height:44px;box-shadow:none}
+.seg2 .opt span{display:none}.seg2 .opt b{font-size:15px}
+.seg2 .opt.sel{background:#f2efe9}
+/* rodapé */
+.foot{border-top:1px solid #1c1c1c;margin-top:40px;padding:36px 20px 48px;color:#a9a39a;font-size:14px}
+.foot .in{max-width:1240px;margin:auto;display:grid;gap:22px}
+.foot .who{display:flex;gap:14px;align-items:center}
+.foot .who img{width:56px;height:56px;mix-blend-mode:screen}
+.foot .who b{display:block;color:#f2efe9;font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot nav a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid #262626;border-radius:12px;text-decoration:none;color:#e9e4da;font-weight:600;transition:border-color .2s}
+.foot nav a:hover{border-color:#4a4a4a}
+.foot .star{stroke:#f3c878}
+/* computador */
+@media (min-width:1024px){
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:center;padding:64px 110px 72px 48px}
+.top .logo{display:none}
+.logo-xl{display:block;width:100%;height:auto;mix-blend-mode:screen}
+.big{font-size:clamp(84px,8.6vw,124px)}
+.pole{right:40px;top:28px;bottom:28px;width:26px}
+.barb-btn{right:90px;top:24px}
+main{max-width:1240px;padding:12px 48px 64px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:start}
+.tk{display:block;position:sticky;top:96px;margin-top:28px}
+.tk-card{display:block;background:linear-gradient(180deg,#1b1b1b,#121212);border:1px solid #2a2a2a;border-radius:20px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.tk-card h3{font:800 26px/1 var(--display);text-transform:uppercase;margin:0 0 16px;color:#f2efe9}
+.tk-card dl{margin:0}
+.tk-card dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #232323}
+.tk-card dt{color:#a9a39a}.tk-card dd{margin:0;font-weight:700;text-align:right}
+.tk-card .tk-h{font:800 30px/1 var(--display)}
+.tk-card .tk-h.tick{animation:rev .45s var(--ease) both}
+.tk-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.tk-tot b{font:800 34px/1 var(--display)}
+.tk #next,.tk.off #next{display:block;position:static;margin-top:14px}
+.tk.rise #next{animation:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slots{grid-template-columns:repeat(6,minmax(0,1fr))}
+.foot .in{grid-template-columns:1fr auto;align-items:center}
+.row{overflow:visible}.row .opt{flex:1 1 0;width:auto}
+.foot nav{grid-template-columns:repeat(4,auto)}
+}
 </style>
 
 </head>
 <body>
 <header><div class="pole" aria-hidden="true"></div><a class="barb-btn" href="agenda/">Área do barbeiro</a><div class="hin">
-<div class="brand"><img src="logo.jpg" width="500" height="500" alt=""><div><h1 class="sr">Leison Barber Shop</h1><small>Barbearia · Santo Cristo-RS</small></div></div>
-<p class="chip" id="aberto"><i></i><span>Seg a sáb</span></p>
+<div class="hl">
+<div class="top"><img class="logo" src="logo.jpg" width="500" height="500" alt=""><p class="chip" id="aberto"><i></i><span>Seg a sáb</span></p></div>
+<h1 class="sr">Leison Barber Shop · Barbearia em Santo Cristo-RS</h1>
+<p class="big"><span>Do tradicional</span><span>ao mais</span><span>ousado<em>.</em></span></p>
 <p id="sub">Agende seu horário em 1 minuto.</p>
-<div class="info"><span>Do tradicional ao mais ousado</span><span>Desde 2018</span><span>Av. Dom Pedro II, 2816, Santo Cristo-RS</span><span id="horas">Seg a sáb 8h–20h</span></div>
-<div class="links"><a class="btn wa" href="https://wa.me/5555996026501" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-signal" href="https://search.google.com/local/writereview?placeid=ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">★ Avaliar no Google</a><a class="btn btn-line" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">@leison_barber</a><a class="btn btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">Como chegar</a></div>
+<p class="info">Av. Dom Pedro II, 2816 · Santo Cristo-RS<br><span id="horas">Seg a sáb 8h–20h</span> · Desde 2018</p>
+<div class="links"><a class="btn wa" href="https://wa.me/5555996026501" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2.4 2.3 4.6 5 5.2l1.2-1.2-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>WhatsApp</a><a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a></div>
+</div>
+<img class="logo-xl" src="logo.jpg" width="500" height="500" alt="Leison Barber Shop">
 </div></header>
 <div class="marq" aria-hidden="true"><div></div></div>
 <nav class="vtabs" aria-label="Seções"><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="cortes" aria-pressed="false">Cortes</button><button type="button" data-view="conta" aria-pressed="false">Minha conta</button></div></nav>
 <main id="app" aria-live="polite"></main>
+<footer class="foot"><div class="in">
+<div class="who"><img src="logo.jpg" width="500" height="500" alt=""><div><b>Leison Barber Shop</b>Av. Dom Pedro II, 2816 · Santo Cristo-RS</div></div>
+<nav aria-label="Contato"><a href="https://wa.me/5555996026501" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2.4 2.3 4.6 5 5.2l1.2-1.2-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>WhatsApp</a><a href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@leison_barber</a><a href="https://search.google.com/local/writereview?placeid=ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener"><svg class="ico star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>Avaliar no Google</a><a href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a></nav>
+</div></footer>
 <script>window.AG_PUB=true</script>
 <script src="agenda/dados.js"></script>
 <script src="../lib/supabase-2.120.1.js"></script>
@@ -213,13 +313,14 @@ function qr(seedStr){let h=0;for(const c of seedStr)h=(h*31+c.charCodeAt(0))>>>0
 const fin=(x,y)=>(x<7&&y<7)||(x>n-8&&y<7)||(x<7&&y>n-8);
 for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(fin(x,y)){const lx=x<7?x:x-(n-7),ly=y<7?y:y-(n-7);on=lx===0||lx===6||ly===0||ly===6||(lx>1&&lx<5&&ly>1&&ly<5)}else on=rnd()<48;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
 return `<svg viewBox="0 0 ${n} ${n}" aria-label="QR code Pix de exemplo" fill="#111">${r}</svg>`}
-let POP={},LK='',LDIA='';
+let POP={},LK='',LDIA='',PSV=false,LHORA=null;
 function client(){
 const s=S;POP={row:false,slots:LDIA!==s.dia};LDIA=s.dia;
 if(s.step==='escolha'){
 const tk=s.barb?taken(s.dia,s.barb):[];
 const ok=s.serv&&s.barb&&s.hora;
-app.innerHTML=`
+const x=sv(s.serv);const rise=!PSV&&!!s.serv;PSV=!!s.serv;const hs=hrsDe(s.dia).filter(h=>!nowPast(s.dia,h));const tick=LHORA!==s.hora&&!!s.hora;LHORA=s.hora;
+app.innerHTML=`<div class="flow"><section class="steps">
 <h2><em>01</em>Escolha o serviço</h2>
 <div class="grid">${SERV.map(x=>`<button type="button" class="opt ${s.serv===x.id?'sel':''}" aria-pressed="${s.serv===x.id?'true':'false'}" data-serv="${x.id}"><b>${x.n}</b><span>${money(x.p)} · ${x.d} min</span>${x.t?`<i>${x.t}</i>`:''}</button>`).join('')}</div>
 <h2><em>02</em>Dia</h2>
@@ -227,9 +328,10 @@ app.innerHTML=`
 ${days.some(d=>ymd(d)===s.dia)?'':`<p class="note" style="margin:8px 0 0">Data escolhida: <b>${dLabel(s.dia)}</b></p>`}
 <div class="outra"><label for="outra">Ou escolha outra data</label><input id="outra" type="date" min="${ymd(new Date())}" max="${AG.addD(ymd(new Date()),1826)}" value="${s.dia}"></div>
 <h2><em>03</em>Horário</h2>
-${s.barb&&!hrsDe(s.dia).length?`<div class="empty">${AG.expediente(s.dia)?`Sem horários livres em ${dLabel(s.dia)}.`:`A barbearia não abre em ${dLabel(s.dia)}.`} Escolha outra data.</div>`:''}
-${s.barb?`<div class="slots ${POP.slots?'pop':''}">${hrsDe(s.dia).map((h,i)=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" style="--i:${i}" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
-<button type="button" class="cta" id="next" ${ok?'':'disabled'}>${ok?`Continuar · ${dLabel(s.dia)} às ${s.hora}`:'Continuar'}</button>`;
+${s.barb&&!hs.length?`<div class="empty">${AG.expediente(s.dia)?`Sem horários livres em ${dLabel(s.dia)}.`:`A barbearia não abre em ${dLabel(s.dia)}.`} Escolha outra data.</div>`:''}
+${s.barb?`<div class="slots ${POP.slots?'pop':''}">${hs.map((h,i)=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" style="--i:${i}" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
+</section><aside class="tk ${s.serv?'':'off'} ${rise?'rise':''}" aria-label="Resumo"><div class="tk-card"><h3>Seu horário</h3><dl><div><dt>Serviço</dt><dd>${x?esc(x.n):'—'}</dd></div><div><dt>Dia</dt><dd>${dLabel(s.dia)}</dd></div><div><dt>Hora</dt><dd class="tk-h ${tick?'tick':''}">${s.hora||'—'}</dd></div></dl><div class="tk-tot"><span>Total</span><b>${x?money(x.p):'—'}</b></div></div>
+<button type="button" class="cta" id="next" ${ok?'':'disabled'}>${ok?`Continuar · ${dLabel(s.dia)} às ${s.hora}`:s.serv?'Escolha o horário':'Escolha um serviço'}</button></aside></div>`;
 }else if(s.step==='dados'){
 const x=sv(s.serv);
 app.innerHTML=`
@@ -311,13 +413,13 @@ function chip(){const el=document.getElementById('aberto');if(!el)return;const d
 if(e&&m>=AG.hm(e.a)&&m<AG.hm(e.f)){el.className='chip on';el.lastChild.textContent='Aberto agora · fecha às '+fh(e.f);return}
 el.className='chip';for(let i=0;i<14;i++){const kk=AG.addD(k,i),ee=AG.expediente(kk);if(ee&&(i>0||m<AG.hm(ee.a))){const[y,mo,dd]=kk.split('-').map(Number);el.lastChild.textContent='Fechado · abre '+(i===0?'hoje':i===1?'amanhã':WD[new Date(y,mo-1,dd).getDay()].toLowerCase())+' às '+fh(ee.a);return}}el.lastChild.textContent='Fechado'}
 chip();setInterval(chip,60000);
-{const it=SERV.map(x=>`<b>${esc(x.n)}</b><s>✦</s>`).join('')+'<span>Do tradicional ao mais ousado</span><s>✦</s><span>Desde 2018</span><s>✦</s>';document.querySelector('.marq div').innerHTML=it+it}
+{const it=SERV.map(x=>`<b>${esc(x.n)}</b><i class="sep"></i>`).join('')+'<span>Do tradicional ao mais ousado</span><i class="sep"></i><span>Desde 2018</span><i class="sep"></i>';document.querySelector('.marq div').innerHTML=it+it}
 window.AG_aoMudar=()=>{calcDays();document.getElementById('horas').textContent=AG.resumoHoras();chip();render()};
 // ---- conta do cliente
 let CLI=null;
 function camposConta(s){if(CLI)return`<div class="sum"><div><span>Marcando como <b>${esc(CLI.nome)}</b></span><span>${esc(AG.foneMask(CLI.fone.slice(2)))}</span></div></div><button type="button" class="ghost" id="clisair" style="margin:8px 0 4px">Não é você? Sair</button>`;
 const ent=s.modo==='entrar';
-return`<div class="grid" role="group" aria-label="Sua conta"><button type="button" class="opt ${ent?'':'sel'}" aria-pressed="${!ent}" data-modo="novo"><b>Primeira vez</b><span>Crie sua conta em 1 passo</span></button><button type="button" class="opt ${ent?'sel':''}" aria-pressed="${ent}" data-modo="entrar"><b>Já tenho conta</b><span>Celular e senha</span></button></div>
+return`<div class="seg2" role="group" aria-label="Sua conta"><button type="button" class="opt ${ent?'':'sel'}" aria-pressed="${!ent}" data-modo="novo"><b>Primeira vez</b><span>Crie sua conta em 1 passo</span></button><button type="button" class="opt ${ent?'sel':''}" aria-pressed="${ent}" data-modo="entrar"><b>Já tenho conta</b><span>Celular e senha</span></button></div>
 ${ent?'':`<label for="nome">Nome</label><input id="nome" autocomplete="name" required value="${esc(s.nome)}">`}
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="(55) 99999-9999" maxlength="15" value="${esc(s.fone)}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
 <label for="senha">${ent?'Senha':'Crie uma senha (mínimo 6)'}</label><input id="senha" type="password" minlength="6" required autocomplete="${ent?'current-password':'new-password'}">
