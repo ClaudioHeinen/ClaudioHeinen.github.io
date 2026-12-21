@@ -17,10 +17,13 @@ if(d.config){if(!cfg)db.config=d.config;else{const ns=d.config.serv||[];for(cons
 if(window.AG_aoMudar)window.AG_aoMudar();else if(window.render)window.render()}
 
 // ---- área do barbeiro
-async function entrar(senha){const{error}=await sb.auth.signInWithPassword({email:EMAIL,password:senha});if(error)return false;logado=true;await puxar();return true}
+// A senha é conferida no servidor (função entrar): 4 erros travam a conta por 15 min, em qualquer aparelho ou aba.
+// Só com a senha certa o servidor devolve o segredo que abre a sessão.
+async function entrar(senha){const{data,error}=await sb.rpc('entrar',{p_email:EMAIL,p_senha:senha});if(error||!data)return{ok:false,erro:true};
+if(!data.ok)return data;const r=await sb.auth.signInWithPassword({email:EMAIL,password:data.segredo});if(r.error)return{ok:false,erro:true};logado=true;await puxar();return{ok:true}}
 async function sair(){logado=false;await sb.auth.signOut()}
 async function sessao(){const{data}=await sb.auth.getSession();logado=!!(data&&data.session);return logado}
-async function trocarSenha(nova){const{error}=await sb.auth.updateUser({password:nova});return error?error.message:''}
+async function trocarSenha(nova){const{error}=await sb.rpc('trocar_senha',{p_nova:nova});return error?'tente de novo':''}
 
 async function subir(){if(!logado){return}clearTimeout(timer);if(subindo){timer=setTimeout(subir,800);return}
 subindo=true;aviso('salvando');
