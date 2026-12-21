@@ -31,6 +31,11 @@ for(const f of db.fixos){if(dia<f.inicio||dia>f.ate||f.excl.includes(dia))contin
 for(const a of db.avulsos)if(a.dia===dia)r.push({...a,fixo:false});
 return r.sort((a,b)=>hm(a.hora)-hm(b.hora))}
 function proximos(f,n){const r=[];let d=f.inicio;while(d<=f.ate&&r.length<n){if(d>=today&&!f.excl.includes(d))r.push(d);d=addD(d,f.cada*7)}return r}
+// Celular brasileiro: DDD válido + 9 + 8 dígitos. Devolve "55DDD9XXXXXXXX" ou null.
+const DDDS='11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
+function foneOk(s){let n=String(s||'').replace(/\D/g,'');if(n.length===13&&n.startsWith('55'))n=n.slice(2);if(n.length!==11)return null;if(!DDDS.includes(n.slice(0,2))||n[2]!=='9')return null;if(/^(\d)\1{7}$/.test(n.slice(3)))return null;return'55'+n}
+function foneMask(s){let n=String(s||'').replace(/\D/g,'');if(n.length>11&&n.startsWith('55'))n=n.slice(2);n=n.slice(0,11);if(n.length<=2)return n?'('+n:'';if(n.length<=7)return'('+n.slice(0,2)+') '+n.slice(2);return'('+n.slice(0,2)+') '+n.slice(2,7)+'-'+n.slice(7)}
+const FONE_MSG='Digite um celular com DDD, por exemplo (55) 99602-6501.';
 // expediente do dia: {a,f} ou null se fechado / folga o dia todo
 function expediente(dia){const e=db.config.dias[parse(dia).getDay()];if(!e)return null;if(db.config.folgas.some(x=>x.dia===dia&&!x.de))return null;return e}
 const mh=m=>pad(Math.floor(m/60))+':'+pad(m%60);
@@ -41,5 +46,5 @@ function conflito(dia,h,serv,ignora){const a=hm(h),b=a+(serv==='_30'?30:sv(serv)
 function resumoHoras(){const g=[];const ord=[1,2,3,4,5,6,0];for(const w of ord){const e=db.config.dias[w];const k=e?e.a+'-'+e.f:'';const l=g[g.length-1];if(e&&l&&l.k===k&&ord.indexOf(l.ate)===ord.indexOf(w)-1)l.ate=w;else if(e)g.push({k,de:w,ate:w,e})}
 const h=s=>{const[a,b]=s.split(':');return(+a)+'h'+(b==='00'?'':b)};return g.map(x=>(x.de===x.ate?WDs[x.de]:WDs[x.de]+' a '+WDs[x.ate].toLowerCase())+' '+h(x.e.a)+'–'+h(x.e.f)).join(' · ')||'Fechado'}
 function waLembrete(o){const txt=`Olá ${o.nome.split(' ')[0]}! Lembrete da Leison Barber Shop: ${sv(o.serv).n} ${br(o.dia)} às ${hora(o.hora)}. Até lá!`;let f=o.fone.replace(/\D/g,'');if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
-return{KEY,SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete};
+return{KEY,SERV,foneOk,foneMask,FONE_MSG,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete};
 })();
