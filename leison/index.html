@@ -84,10 +84,11 @@ input:focus{border-color:var(--enamel)}
 <div class="links"><a class="btn wa" href="https://wa.me/5555996026501" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-signal" href="https://search.google.com/local/writereview?placeid=ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">★ Avalie no Google</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">@leison_barber</a><a class="btn btn-line" style="color:#fff" href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">Como chegar</a></div>
 </div></header>
 <main id="app" aria-live="polite"></main>
+<script src="agenda/dados.js"></script>
 <script>
 {
 const SHOP={nome:'Leison Barber Shop',pin:'1234',whats:'5555996026501'};
-const SERV=[{id:'c',n:'Corte de cabelo',p:50,d:30},{id:'b',n:'Barba',p:30,d:30},{id:'cb',n:'Corte e barba',p:80,d:60},{id:'s',n:'Sobrancelha',p:10,d:10}];
+const SERV=AG.SERV;
 const BARB=[{id:'z',n:'Leison'}];
 const FECHA={1:19,2:19,3:19,4:19,5:19,6:19};// última vaga por dia da semana (seg–sáb, abre 8h, fecha 20h)
 const hrsDe=dia=>{const[y,m,d]=dia.split('-').map(Number);const f=FECHA[new Date(y,m-1,d).getDay()]||0;const r=[];for(let h=8;h<=f;h++){r.push(String(h).padStart(2,'0')+':00');if(h<f)r.push(String(h).padStart(2,'0')+':30')}return r};
@@ -112,7 +113,7 @@ const hot=window.claude?.hot;
 const snap=()=>hot?.snapshot?.(()=>({...S,auth:false}));
 const app=document.getElementById('app');
 const sv=id=>SERV.find(s=>s.id===id),bb=id=>BARB.find(b=>b.id===id);
-const taken=(dia,barb)=>bks.filter(b=>b.dia===dia&&b.barb===barb&&b.st!=='cancel').map(b=>b.hora);
+const taken=(dia,barb)=>hrsDe(dia).filter(h=>AG.conflito(dia,h,S.serv||'c'));
 const nowPast=(dia,h)=>{const d=new Date();if(dia!==ymd(d))return false;const[hh,mm]=h.split(':').map(Number);return hh*60+mm<=d.getHours()*60+d.getMinutes()};
 const dLabel=s=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d);return WD[x.getDay()]+' '+pad(d)+'/'+pad(m)};
 function qr(seedStr){let h=0;for(const c of seedStr)h=(h*31+c.charCodeAt(0))>>>0;const n=25;let r='';const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)%100};
@@ -170,7 +171,7 @@ app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-
 <button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
 }
 }
-function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),pag:S.pag,pago,st:'ok'});save(bks);S.last=id;S.step='ok';render()}
+function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
 if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada.</p>
@@ -200,7 +201,7 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 </div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
-function render(){const b=location.hash==='#painel';document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
+function render(){if(location.hash==='#painel'){location.replace('agenda/');return}const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
