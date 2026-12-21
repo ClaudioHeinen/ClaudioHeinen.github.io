@@ -137,7 +137,7 @@ app.innerHTML=`
 <h2>2. Dia</h2>
 <div class="row">${days.map(d=>{const k=ymd(d);return`<button type="button" class="opt ${s.dia===k?'sel':''}" aria-pressed="${s.dia===k?'true':'false'}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
 ${days.some(d=>ymd(d)===s.dia)?'':`<p class="note" style="margin:8px 0 0">Data escolhida: <b>${dLabel(s.dia)}</b></p>`}
-<div class="outra"><label for="outra">Ou escolha outra data</label><input id="outra" type="date" min="${ymd(new Date())}" max="${AG.addD(ymd(new Date()),365)}" value="${s.dia}"></div>
+<div class="outra"><label for="outra">Ou escolha outra data</label><input id="outra" type="date" min="${ymd(new Date())}" max="${AG.addD(ymd(new Date()),1826)}" value="${s.dia}"></div>
 <h2>3. Horário</h2>
 ${s.barb&&!hrsDe(s.dia).length?`<div class="empty">A barbearia não abre em ${dLabel(s.dia)}. Escolha outra data.</div>`:''}
 ${s.barb?`<div class="slots">${hrsDe(s.dia).map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
