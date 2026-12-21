@@ -35,12 +35,18 @@ const FONE_MSG='Digite um celular com DDD, por exemplo (55) 99602-6501.';
 // expediente do dia: {a,f} ou null se fechado / folga o dia todo
 function expediente(dia){const e=db.config.dias[parse(dia).getDay()];if(!e)return null;if(db.config.folgas.some(x=>x.dia===dia&&!x.de))return null;return e}
 const mh=m=>pad(Math.floor(m/60))+':'+pad(m%60);
-function slots(dia){const e=expediente(dia);if(!e)return[];const r=[];for(let m=hm(e.a);m+30<=hm(e.f);m+=30)r.push(mh(m));return r}
+const passo=()=>+db.config.passo||30;
+// horários de início: de "passo" em "passo", com encaixe. Se um atendimento ocupa o horário,
+// o próximo começa quando ele termina (ex.: corte e barba 14h-15h -> próximo 15h, não 15h20).
+function ocupado(dia){const o=doDia(dia).map(x=>[hm(x.hora),hm(x.hora)+sv(x.serv).d,x.id]);
+for(const f of db.config.folgas)if(f.dia===dia&&f.de)o.push([hm(f.de),hm(f.ate||'23:59'),'bloq']);return o}
+function slots(dia,ignora){const e=expediente(dia);if(!e)return[];const P=passo(),fim=hm(e.f),oc=ocupado(dia).filter(x=>x[2]!==ignora),r=[];let m=hm(e.a),g=0;
+while(m+P<=fim&&g++<400){const o=oc.filter(x=>x[0]<m+P&&x[1]>m).sort((a,b)=>a[0]-b[0])[0];if(o){m=Math.max(m+1,o[1]);continue}r.push(mh(m));m+=P}return r}
 function bloqueio(dia,a,b){return db.config.folgas.find(x=>x.dia===dia&&x.de&&hm(x.de)<b&&hm(x.ate||'23:59')>a)}
-function livres(dia){return slots(dia).filter(h=>!conflito(dia,h,'_30'))}
-function conflito(dia,h,serv,ignora){const a=hm(h),b=a+(serv==='_30'?30:sv(serv).d);const f=bloqueio(dia,a,b);if(f)return{nome:'Horário bloqueado',hora:f.de};return doDia(dia).find(o=>o.id!==ignora&&hm(o.hora)<b&&hm(o.hora)+sv(o.serv).d>a)}
+function livres(dia){return slots(dia).filter(h=>!conflito(dia,h,'_p'))}
+function conflito(dia,h,serv,ignora){const a=hm(h),b=a+(serv==='_p'||serv==='_30'?passo():sv(serv).d);const e=expediente(dia);if(e&&b>hm(e.f))return{nome:'Passa do horário de fechar',hora:e.f};const f=bloqueio(dia,a,b);if(f)return{nome:'Horário bloqueado',hora:f.de};return doDia(dia).find(o=>o.id!==ignora&&hm(o.hora)<b&&hm(o.hora)+sv(o.serv).d>a)}
 function resumoHoras(){const g=[];const ord=[1,2,3,4,5,6,0];for(const w of ord){const e=db.config.dias[w];const k=e?e.a+'-'+e.f:'';const l=g[g.length-1];if(e&&l&&l.k===k&&ord.indexOf(l.ate)===ord.indexOf(w)-1)l.ate=w;else if(e)g.push({k,de:w,ate:w,e})}
 const h=s=>{const[a,b]=s.split(':');return(+a)+'h'+(b==='00'?'':b)};return g.map(x=>(x.de===x.ate?WDs[x.de]:WDs[x.de]+' a '+WDs[x.ate].toLowerCase())+' '+h(x.e.a)+'–'+h(x.e.f)).join(' · ')||'Fechado'}
 function waLembrete(o){const txt=`Olá ${o.nome.split(' ')[0]}! Lembrete da Leison Barber Shop: ${sv(o.serv).n} ${br(o.dia)} às ${hora(o.hora)}. Até lá!`;let f=o.fone.replace(/\D/g,'');if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
-return{KEY,SERV,foneOk,foneMask,FONE_MSG,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete};
+return{KEY,SERV,passo,foneOk,foneMask,FONE_MSG,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete};
 })();

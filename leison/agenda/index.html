@@ -151,7 +151,7 @@ app.innerHTML=`<h2>Clientes fixos</h2>${l.length?'':'<div class="empty">Nenhum c
 ${l.map(f=>`<div class="bk"><div class="t" style="font-size:22px">${WDs[parse(f.inicio).getDay()]}<br>${f.hora}</div><div><b>${esc(f.nome)}</b><br><span>${sv(f.serv).n} · ${f.cada===1?'toda semana':'a cada '+f.cada+' semanas'}</span><br><span>Próximos: ${proximos(f,2).map(br).join(' e ')||'—'}</span></div>
 <div class="acts"><a class="wa" href="https://wa.me/${f.fone.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="ghost" data-edfixo="${f.id}">Editar</button><button type="button" class="danger" data-encerrar="${f.id}">Encerrar fixo</button></div></div>`).join('')}`}
 
-const DUR=[10,15,20,30,40,45,60,75,90,120];
+const DUR=[10,15,20,30,40,45,50,60,75,80,90,120];
 function vPrecos(){const L=db.config.serv;
 app.innerHTML=`<h2>Preços e serviços</h2><p class="note" style="margin-top:0">O que mudar aqui aparece no site na hora.</p>
 <div class="prow" style="font-weight:700;font-size:13px;color:var(--ink-2)"><span>Serviço</span><span>Preço R$</span><span>Duração</span><span></span></div>
@@ -160,6 +160,8 @@ ${L.map((s,i)=>`<div class="prow"><input aria-label="Nome do serviço" data-pn="
 ${S.msg?`<p class="warn" style="background:#d6f0e1;color:#0d5b33">${esc(S.msg)}</p>`:''}`;S.msg=''}
 function vHoras(){const D=db.config.dias;const ord=[1,2,3,4,5,6,0];
 app.innerHTML=`<h2>Dias e horários</h2><p class="note" style="margin-top:0">Dias que a barbearia abre. O site só mostra horários dentro do expediente.</p>
+<label for="passo">Intervalo entre horários</label><select id="passo" style="max-width:220px">${[20,30,40,45,50,60].map(m=>`<option value="${m}" ${AG.passo()===m?'selected':''}>${m} min</option>`).join('')}</select>
+<p class="note">Encaixe automático: se um atendimento termina fora do intervalo (ex.: corte e barba 14h–15h), o próximo horário começa quando ele acaba (15h), sem buraco.</p>
 <div class="hrow" style="background:none;border:0;padding:0 12px;font-weight:700;font-size:13px;color:var(--ink-2)"><span>Aberto</span><span>Abre</span><span>Fecha</span></div>
 ${ord.map(w=>{const e=D[w];return`<div class="hrow"><label><input type="checkbox" data-hw="${w}" ${e?'checked':''} style="width:auto"> ${WD[w]}</label><input type="time" aria-label="Abre ${WD[w]}" data-ha="${w}" value="${e?e.a:'08:00'}" ${e?'':'disabled'}><input type="time" aria-label="Fecha ${WD[w]}" data-hf="${w}" value="${e?e.f:'20:00'}" ${e?'':'disabled'}></div>`}).join('')}
 <h2>Folgas e horários bloqueados</h2><p class="note" style="margin-top:0">Para um dia de folga, deixe as horas em branco. Para bloquear só um pedaço do dia, preencha de e até.</p>
@@ -174,7 +176,8 @@ if(e.target.id==='fone'){e.target.value=foneMask(e.target.value);const r=documen
 if(d.pn!==undefined){L[+d.pn].n=e.target.value;save()}
 else if(d.pp!==undefined){const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)){L[+d.pp].p=v;save()}}});
 app.addEventListener('change',e=>{const d=e.target.dataset,D=db.config.dias;
-if(d.pd!==undefined){db.config.serv[+d.pd].d=+e.target.value;save()}
+if(e.target.id==='passo'){db.config.passo=+e.target.value;save();vHoras()}
+else if(d.pd!==undefined){db.config.serv[+d.pd].d=+e.target.value;save()}
 else if(d.hw!==undefined){const w=+d.hw;D[w]=e.target.checked?{a:'08:00',f:'20:00'}:null;save();vHoras()}
 else if(d.ha!==undefined){D[+d.ha].a=e.target.value;save()}
 else if(d.hf!==undefined){D[+d.hf].f=e.target.value;save()}});
