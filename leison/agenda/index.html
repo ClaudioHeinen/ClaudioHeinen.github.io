@@ -117,24 +117,24 @@ ${S.dia!==today?`<button type="button" class="ghost" data-dia="${today}" style="
 ${S.msg?`<p class="warn" style="background:#d6f0e1;color:#0d5b33">${esc(S.msg)}</p>`:''}
 ${fech&&!lista.length?'<div class="empty">Fechado.</div>':''}
 ${lista.map(o=>`<div class="bk"><div class="t">${o.hora}</div><div><b>${esc(o.nome)}</b>${o.site?`<span class="fx" style="background:#25d366;color:#06301a">PELO SITE${o.pago?' · PAGO':''}</span>`:''}${o.fixo?`<span class="fx">FIXO · ${o.cada===1?'toda semana':'a cada '+o.cada+' sem.'}</span>`:''}<br><span>${sv(o.serv).n} · R$ ${sv(o.serv).p}</span></div>
-<div class="acts"><a class="wa" href="${wa(o)}" target="_blank" rel="noopener">Lembrete no WhatsApp</a><button type="button" class="ghost" data-mover="${o.id}" data-d="${o.dia}">Trocar horário</button><button type="button" class="danger" data-tirar="${o.id}" data-d="${o.dia}" data-fixo="${o.fixo}">${o.fixo?'Desmarcar só este dia':'Desmarcar'}</button></div></div>`).join('')}
+<div class="acts"><a class="wa" href="${wa(o)}" target="_blank" rel="noopener">Lembrete no WhatsApp</a><button type="button" class="ghost" data-ed="${o.id}" data-d="${o.dia}" data-fixo="${o.fixo}">${o.fixo?'Editar só este dia':'Editar'}</button>${o.fixo?`<button type="button" class="ghost" data-edfixo="${o.id}">Editar fixo</button>`:''}<button type="button" class="danger" data-tirar="${o.id}" data-d="${o.dia}" data-fixo="${o.fixo}">${o.fixo?'Desmarcar só este dia':'Desmarcar'}</button></div></div>`).join('')}
 ${liv.length?`<h2 style="font-size:22px">Horários livres</h2>${liv.map(h=>`<div class="free"><span>${h}</span><button type="button" data-marcar="${h}">Marcar aqui</button></div>`).join('')}`:''}`;S.msg=''}
-function vNovo(){const f=S.form||(S.form={id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:'09:00',cada:0,meses:12});
+function vNovo(){const f=S.form||(S.form={mode:'novo',id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:'09:00',cada:0,meses:12});const M=f.mode||'novo';
 const c=f.dia&&f.hora?conflito(f.dia,f.hora,f.serv,f.id):null;
-app.innerHTML=`<h2>${f.id?'Trocar horário':'Marcar horário'}</h2><form id="nf">
+app.innerHTML=`<h2>${{novo:'Marcar horário',avulso:'Editar horário',dia:'Editar só este dia',fixo:'Editar cliente fixo'}[M]}</h2>${M==='dia'?`<p class="note" style="margin-top:0">Muda só ${br(f.orig)}. O fixo continua igual nas outras datas.</p>`:''}${M==='fixo'?`<p class="note" style="margin-top:0">Muda este cliente fixo a partir da data escolhida.</p>`:''}<form id="nf">
 <label for="nome">Cliente</label><input id="nome" required autocomplete="off" value="${esc(f.nome)}">
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" placeholder="55 99999-9999" value="${esc(f.fone)}">
 <label for="serv">Serviço</label><select id="serv">${SERV.map(s=>`<option value="${s.id}" ${s.id===f.serv?'selected':''}>${s.n} · R$ ${s.p}</option>`).join('')}</select>
-<div class="two"><div><label for="dia">Dia</label><input id="dia" type="date" required value="${f.dia}"></div><div><label for="hora">Hora</label><input id="hora" type="time" step="300" required value="${f.hora}"></div></div>
-${f.id?'':`<label for="cada">Repetir</label><select id="cada">${[[0,'Não, só este dia'],[1,'Toda semana'],[2,'A cada 2 semanas'],[3,'A cada 3 semanas'],[4,'A cada 4 semanas'],[5,'A cada 5 semanas'],[6,'A cada 6 semanas']].map(([v,t])=>`<option value="${v}" ${+f.cada===v?'selected':''}>${t}</option>`).join('')}</select>
-${+f.cada?`<label for="meses">Por quanto tempo</label><select id="meses">${[[3,'3 meses'],[6,'6 meses'],[12,'1 ano'],[24,'2 anos']].map(([v,t])=>`<option value="${v}" ${+f.meses===v?'selected':''}>${t}</option>`).join('')}</select><p class="note" style="margin-top:8px">Fica marcado ${WD[parse(f.dia).getDay()].toLowerCase()} às ${hora(f.hora)}, ${+f.cada===1?'toda semana':'a cada '+f.cada+' semanas'}. Próximos: ${proximos({inicio:f.dia,ate:addD(f.dia,f.meses*30),cada:+f.cada,excl:[]},3).map(br).join(', ')||'—'}.</p>`:''}`}
+<div class="two"><div><label for="dia">${M==='fixo'?'A partir de':'Dia'}</label><input id="dia" type="date" required value="${f.dia}"></div><div><label for="hora">Hora</label><input id="hora" type="time" step="300" required value="${f.hora}"></div></div>
+${M==='novo'||M==='fixo'?`<label for="cada">Repetir</label><select id="cada">${[...(M==='fixo'?[]:[[0,'Não, só este dia']]),[1,'Toda semana'],[2,'A cada 2 semanas'],[3,'A cada 3 semanas'],[4,'A cada 4 semanas'],[5,'A cada 5 semanas'],[6,'A cada 6 semanas']].map(([v,t])=>`<option value="${v}" ${+f.cada===v?'selected':''}>${t}</option>`).join('')}</select>
+${+f.cada&&M==='novo'?`<label for="meses">Por quanto tempo</label><select id="meses">${[[3,'3 meses'],[6,'6 meses'],[12,'1 ano'],[24,'2 anos']].map(([v,t])=>`<option value="${v}" ${+f.meses===v?'selected':''}>${t}</option>`).join('')}</select><p class="note" style="margin-top:8px">Fica marcado ${WD[parse(f.dia).getDay()].toLowerCase()} às ${hora(f.hora)}, ${+f.cada===1?'toda semana':'a cada '+f.cada+' semanas'}. Próximos: ${proximos({inicio:f.dia,ate:addD(f.dia,f.meses*30),cada:+f.cada,excl:[]},3).map(br).join(', ')||'—'}.</p>`:''}`:''}
 ${c?`<p class="warn">Atenção: ${esc(c.nome)} já está às ${c.hora} nesse dia.</p>`:''}
-<button class="cta" type="submit">${f.id?'Salvar':'Marcar'}</button>
+<button class="cta" type="submit">${M==='novo'?'Marcar':'Salvar alterações'}</button>
 <button class="ghost" type="button" id="cancel" style="width:100%;margin-top:10px">Cancelar</button></form>`}
 function vFixos(){const l=[...db.fixos].filter(f=>f.ate>=today).sort((a,b)=>parse(a.inicio).getDay()-parse(b.inicio).getDay()||hm(a.hora)-hm(b.hora));
 app.innerHTML=`<h2>Clientes fixos</h2>${l.length?'':'<div class="empty">Nenhum cliente fixo ainda. Use “+ Marcar” e escolha repetir.</div>'}
 ${l.map(f=>`<div class="bk"><div class="t" style="font-size:22px">${WDs[parse(f.inicio).getDay()]}<br>${f.hora}</div><div><b>${esc(f.nome)}</b><br><span>${sv(f.serv).n} · ${f.cada===1?'toda semana':'a cada '+f.cada+' semanas'}</span><br><span>Próximos: ${proximos(f,2).map(br).join(' e ')||'—'}</span></div>
-<div class="acts"><a class="wa" href="https://wa.me/${f.fone.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="danger" data-encerrar="${f.id}">Encerrar fixo</button></div></div>`).join('')}`}
+<div class="acts"><a class="wa" href="https://wa.me/${f.fone.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="ghost" data-edfixo="${f.id}">Editar</button><button type="button" class="danger" data-encerrar="${f.id}">Encerrar fixo</button></div></div>`).join('')}`}
 
 const DUR=[10,15,20,30,40,45,60,75,90,120];
 function vPrecos(){const L=db.config.serv;
@@ -166,17 +166,22 @@ app.addEventListener('submit',e=>{e.preventDefault();
 if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;S.tab='novo';S.form=null;render()}else document.getElementById('err').textContent='Senha errada.';return}
 if(e.target.id==='ff'){const dia=document.getElementById('fd').value,de=document.getElementById('fde').value,ate=document.getElementById('fat').value;if(!dia)return;db.config.folgas.push({id:Date.now(),dia,de,ate:de?ate:''});save();S.msg=de?'Horário bloqueado.':'Dia de folga marcado.';vHoras();return}
 if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;const id=Date.now();
-if(f.id){const o=db.avulsos.find(a=>a.id===f.id);if(o){o.dia=f.dia;o.hora=f.hora;o.serv=f.serv;o.nome=f.nome.trim();o.fone=f.fone}}
+const M=f.mode||'novo';
+if(M==='avulso'){const o=db.avulsos.find(a=>a.id===f.id);if(o){o.dia=f.dia;o.hora=f.hora;o.serv=f.serv;o.nome=f.nome.trim();o.fone=f.fone}}
+else if(M==='dia'){const s=db.fixos.find(x=>x.id===f.id);s.excl.push(f.orig);db.avulsos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,dia:f.dia,hora:f.hora})}
+else if(M==='fixo'){const s=db.fixos.find(x=>x.id===f.id);s.nome=f.nome.trim();s.fone=f.fone;s.serv=f.serv;
+ if(f.dia!==s.inicio||f.hora!==s.hora||+f.cada!==s.cada){if(s.inicio<f.dia){const ate=s.ate;s.ate=addD(f.dia,-1);db.fixos.push({id,nome:s.nome,fone:s.fone,serv:s.serv,inicio:f.dia,hora:f.hora,cada:+f.cada,ate:ate<f.dia?addD(f.dia,364):ate,excl:s.excl.filter(x=>x>=f.dia)});s.excl=s.excl.filter(x=>x<f.dia)}else{s.inicio=f.dia;s.hora=f.hora;s.cada=+f.cada}}}
 else if(+f.cada)db.fixos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,inicio:f.dia,hora:f.hora,cada:+f.cada,ate:addD(f.dia,f.meses*30),excl:[]});
 else db.avulsos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,dia:f.dia,hora:f.hora});
-save();S.dia=f.dia;S.msg=f.id?'Horário trocado.':(+f.cada?'Cliente fixo marcado para os próximos '+f.meses+' meses.':'Horário marcado.');S.form=null;S.tab='dia';render()}});
+save();S.dia=f.dia;S.msg=M==='fixo'?'Cliente fixo atualizado.':M!=='novo'?'Alterações salvas.':(+f.cada?'Cliente fixo marcado para os próximos '+f.meses+' meses.':'Horário marcado.');S.form=null;S.tab='dia';render()}});
 app.addEventListener('change',e=>{if(e.target.closest('#nf')){ler();if(e.target.id!=='nome'&&e.target.id!=='fone')vNovo()}});
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.sem){S.dia=addD(S.dia,+d.sem);render()}
 else if(d.dia){S.dia=d.dia;render()}
 else if(d.marcar){S.form={id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:d.marcar,cada:0,meses:12};S.tab='novo';render()}
 else if(d.tirar){const id=+d.tirar;if(d.fixo==='true'){const f=db.fixos.find(x=>x.id===id);f.excl.push(d.d);S.msg='Desmarcado só neste dia. O fixo continua nas próximas datas.'}else{db.avulsos=db.avulsos.filter(a=>a.id!==id);S.msg='Horário desmarcado.'}save();render()}
-else if(d.mover){const id=+d.mover;let o=db.avulsos.find(a=>a.id===id);if(!o){const f=db.fixos.find(x=>x.id===id);f.excl.push(d.d);o={id:Date.now(),nome:f.nome,fone:f.fone,serv:f.serv,dia:d.d,hora:f.hora};db.avulsos.push(o);save()}S.form={id:o.id,nome:o.nome,fone:o.fone,serv:o.serv,dia:o.dia,hora:o.hora,cada:0,meses:12};S.tab='novo';render()}
+else if(d.ed){const id=+d.ed;if(d.fixo==='true'){const s=db.fixos.find(x=>x.id===id);S.form={mode:'dia',id,orig:d.d,nome:s.nome,fone:s.fone,serv:s.serv,dia:d.d,hora:s.hora,cada:0,meses:12}}else{const o=db.avulsos.find(x=>x.id===id);S.form={mode:'avulso',id,nome:o.nome,fone:o.fone,serv:o.serv,dia:o.dia,hora:o.hora,cada:0,meses:12}}S.tab='novo';render()}
+else if(d.edfixo){const s=db.fixos.find(x=>x.id===+d.edfixo);S.form={mode:'fixo',id:s.id,nome:s.nome,fone:s.fone,serv:s.serv,dia:proximos(s,1)[0]||s.inicio,hora:s.hora,cada:s.cada,meses:12};S.tab='novo';render()}
 else if(d.encerrar){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque de novo para encerrar';return}const f=db.fixos.find(x=>x.id===+d.encerrar);f.ate=addD(today,-1);save();render()}
 else if(t.id==='padd'){db.config.serv.push({id:'s'+Date.now(),n:'Novo serviço',p:0,d:30});save();vPrecos()}
 else if(d.prm){const L=db.config.serv;if(L.length<2)return;if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='?';t.setAttribute('aria-label','Toque de novo para remover');return}L.splice(+d.prm,1);save();S.msg='Serviço removido.';vPrecos()}
