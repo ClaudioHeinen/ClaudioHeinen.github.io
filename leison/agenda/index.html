@@ -92,7 +92,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 <body>
 <header><div class="hin" style="padding:18px 20px">
 <div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Agenda do Leison</b><span>Seus fixos e os agendamentos do site</span></div></div>
-<div class="tabs" id="tabs" hidden><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
+<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
 </div></header>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
@@ -103,7 +103,7 @@ let S={auth:false,tab:'dia',dia:today,form:null,msg:''};
 const wa=waLembrete;
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
 function render(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
-if(!S.auth){app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><p class="err" id="err"></p><button class="cta" type="submit">Entrar</button><p class="note">Demonstração: senha 1234.</p></form>`;return}
+if(!S.auth){app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><p class="err" id="err"></p><button class="cta" type="submit">Entrar</button></form>`;return}
 if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=FECHADO.includes(parse(S.dia).getDay());const liv=fech?[]:livres(S.dia);
@@ -134,13 +134,13 @@ ${l.map(f=>`<div class="bk"><div class="t" style="font-size:22px">${WDs[parse(f.
 <div class="acts"><a class="wa" href="https://wa.me/${f.fone.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="danger" data-encerrar="${f.id}">Encerrar fixo</button></div></div>`).join('')}`}
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
 app.addEventListener('submit',e=>{e.preventDefault();
-if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;render()}else document.getElementById('err').textContent='Senha errada.';return}
+if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;S.tab='novo';S.form=null;render()}else document.getElementById('err').textContent='Senha errada.';return}
 if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;const id=Date.now();
 if(f.id){const o=db.avulsos.find(a=>a.id===f.id);if(o){o.dia=f.dia;o.hora=f.hora;o.serv=f.serv;o.nome=f.nome.trim();o.fone=f.fone}}
 else if(+f.cada)db.fixos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,inicio:f.dia,hora:f.hora,cada:+f.cada,ate:addD(f.dia,f.meses*30),excl:[]});
 else db.avulsos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,dia:f.dia,hora:f.hora});
 save();S.dia=f.dia;S.msg=f.id?'Horário trocado.':(+f.cada?'Cliente fixo marcado para os próximos '+f.meses+' meses.':'Horário marcado.');S.form=null;S.tab='dia';render()}});
-app.addEventListener('change',e=>{if(e.target.closest('#nf')){ler();vNovo()}});
+app.addEventListener('change',e=>{if(e.target.closest('#nf')){ler();if(e.target.id!=='nome'&&e.target.id!=='fone')vNovo()}});
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.sem){S.dia=addD(S.dia,+d.sem);render()}
 else if(d.dia){S.dia=d.dia;render()}
@@ -150,7 +150,7 @@ else if(d.mover){const id=+d.mover;let o=db.avulsos.find(a=>a.id===id);if(!o){co
 else if(d.encerrar){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque de novo para encerrar';return}const f=db.fixos.find(x=>x.id===+d.encerrar);f.ate=addD(today,-1);save();render()}
 else if(t.id==='cancel'){S.form=null;S.tab='dia';render()}
 else if(t.id==='ok'){}});
-tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.tab==='sair'){S.auth=false;S.tab='dia'}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
+tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.tab==='sair'){S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
 render();
 </script>
 </body>
