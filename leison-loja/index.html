@@ -163,9 +163,10 @@ td input{min-height:38px;width:80px}
   </div>
 </main>
 <footer><div class="wrap">
-  <p><b>LB.CO</b> · Santo Cristo-RS · <button class="rm" id="footLoja" style="color:var(--on-dark-2);font-size:14px">Área do lojista</button></p>
+  <p><b>LB.CO</b> · Santo Cristo-RS</p>
   <p>Atendimento pelo WhatsApp, de segunda a sábado, das 8h às 20h.</p>
   <p><a id="insta" target="_blank" rel="noopener">Siga no Instagram</a> para ver os lançamentos primeiro.</p>
+  <p style="margin:18px 0 0"><button class="rm" id="footLoja" style="color:#6f6b64;font-size:12px;text-decoration:none;min-height:24px">Acesso restrito</button></p>
 </div></footer>
 </div>
 
@@ -432,7 +433,8 @@ async function criarConta(d,pw){const c={...d,email:d.email.trim().toLowerCase()
 function prefill(){const c=me();if(!c||ck.nome)return;Object.assign(ck,{nome:c.nome,cpf:c.cpf||"",email:c.email,tel:c.tel||"",cep:c.cep||"",end:c.end||null,num:c.num||""})}
 function contaBtn(){const c=me();$("#openConta").textContent=c?"Minha conta":"Entrar";$("#openPainel").hidden=localStorage.getItem("lbco_ok")!=="1"}
 const meusPed=()=>{const c=me();return c?S.ped.filter(o=>o.cli.email.toLowerCase()===c.email):[]};
-let cmode="login";
+let cmode="login",resetEmail="";
+/* "Esqueci minha senha": na versão real, o Supabase Auth manda o e-mail com o link (resetPasswordForEmail). */
 function openConta(m){cmode=me()?"conta":(m||"login");drawConta();if(!$("#dConta").open)$("#dConta").showModal()}
 $("#openConta").addEventListener("click",()=>openConta());
 $("#openPainel").addEventListener("click",()=>{location.hash="#painel"});
@@ -443,11 +445,28 @@ function drawConta(err){
  if(cmode==="login")h=top("Entrar")+`<form class="db" id="fLogin" novalidate>
   <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="email" required>
   <label for="lPw">Senha</label><input id="lPw" type="password" autocomplete="current-password" required>
+  <p style="text-align:right;margin:6px 0 0"><button type="button" class="rm" data-m="esq" style="font-size:14px;color:var(--ink)">Esqueci minha senha</button></p>
   ${err?`<p class="err" role="alert">${esc(err)}</p>`:""}
   <button class="full">Entrar</button>
   <p class="help">Primeira vez aqui? <button type="button" class="rm" data-m="cad" style="font-size:14px;color:var(--ink)">Criar conta</button></p>
-  <p class="help">É o lojista? <button type="button" class="rm" data-m="loja" style="font-size:14px;color:var(--ink)">Entrar no painel da loja</button></p>
-  <p class="help muted">Esqueceu a senha? <a href="${waLink("Oi! Esqueci a senha da minha conta na loja.")}" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p></form>`;
+  <p style="text-align:center;margin:28px 0 0"><button type="button" class="rm" data-m="loja" style="font-size:12px;color:#9a968f;text-decoration:none">Acesso restrito</button></p></form>`;
+ if(cmode==="esq")h=top("Recuperar senha")+`<form class="db" id="fEsq" novalidate>
+  <p style="margin-top:0">Digite o e-mail da sua conta. Vamos mandar um link para você criar uma senha nova.</p>
+  <label for="eEmail">E-mail</label><input id="eEmail" type="email" autocomplete="email" value="${esc(resetEmail)}" required>
+  ${err?`<p class="err" role="alert">${esc(err)}</p>`:""}
+  <button class="full">Enviar link</button>
+  <p class="help"><button type="button" class="rm" data-m="login" style="font-size:14px;color:var(--ink)">Voltar para Entrar</button></p></form>`;
+ if(cmode==="enviado")h=top("Confira seu e-mail")+`<div class="db">
+  <p style="margin-top:0">Se existir uma conta com <b>${esc(resetEmail)}</b>, o link para criar uma senha nova chega em alguns minutos. Olhe também a caixa de spam.</p>
+  <p class="help">Não chegou? <button type="button" class="rm" data-m="esq" style="font-size:14px;color:var(--ink)">Enviar de novo</button></p>
+  <button class="full" data-m="login">Voltar para Entrar</button>
+  ${S.cli.find(c=>c.email===resetEmail)?`<p class="note">Demonstração: aqui não sai e-mail de verdade. <button type="button" class="rm" data-m="nova" style="font-size:14px;color:var(--ink)">Abrir o link do e-mail</button></p>`:""}</div>`;
+ if(cmode==="nova")h=top("Nova senha")+`<form class="db" id="fNova" novalidate>
+  <p style="margin-top:0">Crie uma senha nova para <b>${esc(resetEmail)}</b>.</p>
+  <label for="nPw">Nova senha (mín. 6 caracteres)</label><input id="nPw" type="password" autocomplete="new-password" required>
+  <label for="nPw2">Repita a senha</label><input id="nPw2" type="password" autocomplete="new-password" required>
+  ${err?`<p class="err" role="alert">${esc(err)}</p>`:""}
+  <button class="full">Salvar e entrar</button></form>`;
  if(cmode==="cad")h=top("Criar conta")+`<form class="db" id="fCad" novalidate>
   <label for="kNome">Nome completo</label><input id="kNome" autocomplete="name" required>
   <label for="kEmail">E-mail</label><input id="kEmail" type="email" autocomplete="email" required>
@@ -476,6 +495,11 @@ function drawConta(err){
  if(cmode==="login")$("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const em=$("#lEmail").value.trim().toLowerCase(),c=S.cli.find(x=>x.email===em);
   if(!c||c.pw!==await hash($("#lPw").value))return drawConta("E-mail ou senha incorretos.");
   localStorage.setItem("lbco_me",c.email);contaBtn();cmode="conta";drawConta()});
+ if(cmode==="esq")$("#fEsq").addEventListener("submit",e=>{e.preventDefault();const em=$("#eEmail").value.trim().toLowerCase();
+  if(!/.+@.+\..+/.test(em))return drawConta("Digite um e-mail válido.");resetEmail=em;cmode="enviado";drawConta()});
+ if(cmode==="nova")$("#fNova").addEventListener("submit",async e=>{e.preventDefault();const a=$("#nPw").value;
+  if(a.length<6)return drawConta("A senha precisa de pelo menos 6 caracteres.");if(a!==$("#nPw2").value)return drawConta("As duas senhas não são iguais.");
+  const c=S.cli.find(x=>x.email===resetEmail);c.pw=await hash(a);save();localStorage.setItem("lbco_me",c.email);contaBtn();cmode="conta";drawConta()});
  if(cmode==="loja")$("#fLoja").addEventListener("submit",e=>{e.preventDefault();if($("#jPw").value!==SHOP.senha)return drawConta("Senha errada.");
   localStorage.setItem("lbco_ok","1");contaBtn();$("#dConta").close();location.hash="#painel"});
  if(cmode==="cad")$("#fCad").addEventListener("submit",async e=>{e.preventDefault();const d={nome:$("#kNome").value.trim(),email:$("#kEmail").value.trim().toLowerCase(),tel:$("#kTel").value.trim()},pw=$("#kPw").value;
@@ -486,7 +510,7 @@ function drawConta(err){
 }
 $("#dConta").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.x!==undefined)return $("#dConta").close();
- if(b.dataset.m){cmode=b.dataset.m;drawConta()}
+ if(b.dataset.m){if(b.dataset.m==="esq"&&$("#lEmail"))resetEmail=$("#lEmail").value.trim().toLowerCase();cmode=b.dataset.m;drawConta()}
  if(b.dataset.sair!==undefined){localStorage.removeItem("lbco_me");ck={...ck,nome:"",cpf:"",email:"",tel:"",cep:"",end:null,num:"",fretes:[],frete:null};contaBtn();cmode="login";drawConta()}
  if(b.dataset.de){const o=S.ped.find(x=>x.id===b.dataset.de);let falt=0;
   o.itens.forEach(i=>{const p=P(i.id),m=p?p.est[i.tam]||0:0,k=i.id+"|"+i.cor+"|"+i.tam,ex=S.cart.find(x=>x.k===k),q=Math.min(i.q,m-(ex?ex.q:0));if(q<=0){falt++;return}if(ex)ex.q+=q;else S.cart.push({k,id:i.id,cor:i.cor,tam:i.tam,q})});
