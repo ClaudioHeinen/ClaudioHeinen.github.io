@@ -1,7 +1,7 @@
 // Dados da agenda do Leison, usados pela agenda privada e pelo site de agendamento.
-// Nesta demonstração ficam no navegador (localStorage).
+// Ficam salvos na nuvem (Supabase, ver nuvem.js); o navegador guarda uma cópia para abrir rápido.
 window.AG=(()=>{
-const KEY='leison-agenda-v1';
+const KEY=window.AG_PUB?'leison-agenda-pub':'leison-agenda-v1';
 const CFG0=()=>({serv:[{id:'c',n:'Corte de cabelo',p:50,d:30},{id:'b',n:'Barba',p:30,d:30},{id:'cb',n:'Corte e barba',p:80,d:60},{id:'s',n:'Sobrancelha',p:10,d:10}],
  dias:[null,{a:'08:00',f:'20:00'},{a:'08:00',f:'20:00'},{a:'08:00',f:'20:00'},{a:'08:00',f:'20:00'},{a:'08:00',f:'20:00'},{a:'08:00',f:'20:00'}],// 0=domingo
  folgas:[]});
@@ -17,14 +17,10 @@ const hm=h=>{const[a,b]=h.split(':').map(Number);return a*60+b};
 const hora=h=>h.replace(':','h');
 const today=ymd(new Date());
 function nextWd(wd){let s=today;while(parse(s).getDay()!==wd)s=addD(s,1);return s}
-function seed(){const t=today;return{fixos:[
-{id:1,nome:'Marcos Schneider',fone:'55999110001',serv:'cb',inicio:nextWd(4),hora:'11:15',cada:3,ate:addD(nextWd(4),364),excl:[]},
-{id:2,nome:'Jonas Weber',fone:'55999110002',serv:'c',inicio:nextWd(2),hora:'18:00',cada:2,ate:addD(nextWd(2),364),excl:[]},
-{id:3,nome:'Ricardo Lang',fone:'55999110003',serv:'b',inicio:nextWd(6),hora:'09:00',cada:1,ate:addD(nextWd(6),364),excl:[]}],
-avulsos:[{id:4,nome:'Pedro Klein',fone:'55999110004',serv:'c',dia:t,hora:'14:30'}]}}
+function seed(){return{fixos:[],avulsos:[]}}
 let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db)db=seed();if(!db.config)db.config=CFG0();
 const SERV=db.config.serv;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}if(window.AG_aposSalvar)window.AG_aposSalvar()};
 // todos os horários de um dia: avulsos + ocorrências dos fixos
 function doDia(dia){const r=[];
 for(const f of db.fixos){if(dia<f.inicio||dia>f.ate||f.excl.includes(dia))continue;const diff=Math.round((parse(dia)-parse(f.inicio))/864e5);if(diff%(f.cada*7)===0)r.push({...f,dia,fixo:true})}

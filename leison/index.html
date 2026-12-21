@@ -89,7 +89,10 @@ input:focus{border-color:var(--enamel)}
 </div></header>
 <nav class="vtabs" aria-label="Seções"><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="cortes" aria-pressed="false">Cortes recentes</button></nav>
 <main id="app" aria-live="polite"></main>
+<script>window.AG_PUB=true</script>
 <script src="agenda/dados.js"></script>
+<script src="../lib/supabase-2.120.1.js"></script>
+<script src="agenda/nuvem.js"></script>
 <script src="cortes.js"></script>
 <script>
 {
@@ -103,7 +106,7 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const days=[];{const d=new Date();for(let i=0;days.length<8&&i<60;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);const k=ymd(x);if(AG.slots(k).length&&!(i===0&&AG.hm(AG.slots(k).slice(-1)[0])<=d.getHours()*60+d.getMinutes()))days.push(x)}}
+const days=[];function calcDays(){days.length=0;const d=new Date();for(let i=0;days.length<8&&i<60;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);const k=ymd(x);if(AG.slots(k).length&&!(i===0&&AG.hm(AG.slots(k).slice(-1)[0])<=d.getHours()*60+d.getMinutes()))days.push(x)}}calcDays();
 const KEY='leison-demo-v1';
 let mem=null;
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
@@ -114,7 +117,7 @@ const seed=()=>{const t=ymd(days[0]);return[
 {id:3,dia:t,hora:'14:00',serv:'b',barb:'z',nome:'Rafael Lima',fone:'55993334455',pag:'pix',pago:true,st:'ok'},
 {id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'z',nome:'Pedro Santos',fone:'55994445566',pag:'cartao',pago:true,st:'ok'}]};
 let bks=load()||seed();save(bks);
-let S={step:'escolha',serv:null,barb:'z',dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};
+let S={step:'escolha',serv:null,barb:'z',dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'local',last:null,auth:false,pdia:ymd(days[0])};
 const hot=window.claude?.hot;
 const snap=()=>hot?.snapshot?.(()=>({...S,auth:false}));
 const app=document.getElementById('app');
@@ -151,7 +154,7 @@ app.innerHTML=`
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="(55) 99999-9999" maxlength="15" value="${esc(s.fone)}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
 <h2>Como quer pagar?</h2>
 <div class="grid">
-${[['pix','Pix agora','Confirmação na hora'],['cartao','Cartão agora','Crédito ou débito'],['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" aria-pressed="${s.pag===k?'true':'false'}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
+${[['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" aria-pressed="${s.pag===k?'true':'false'}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
 </div>
 <div class="sum"><div><span>${x.n} com ${bb(s.barb).n}</span><span>${money(x.p)}</span></div><div><span>${dLabel(s.dia)} às ${s.hora}</span><span></span></div><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
 <button class="cta" type="submit">${s.pag==='local'?'Confirmar agendamento':'Ir para pagamento'}</button>
@@ -170,6 +173,9 @@ app.innerHTML=s.pag==='pix'?`
 <h2>Pague com cartão</h2>
 <div class="sum"><p style="margin:0">Na versão real aqui abre o checkout seguro do Mercado Pago. Nesta demonstração, nenhum dado de cartão é pedido.</p><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
 <button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>`;
+}else if(s.step==='falha'){
+app.innerHTML=`<div class="done"><h2 style="margin:0 0 6px">Não conseguimos confirmar</h2><p>Confira sua internet e tente de novo. Se continuar, chame no WhatsApp.</p>
+<button class="cta" type="button" id="retry">Tentar de novo</button> <a class="ghost" style="display:block;text-align:center;margin-top:10px" href="https://wa.me/${SHOP.whats}">Chamar no WhatsApp</a></div>`;
 }else if(s.step==='ok'){
 const b=bks.find(z=>z.id===s.last)||{};const x=sv(b.serv)||SERV[0];
 app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -180,7 +186,7 @@ app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-
 <button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
 }
 }
-function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
+async function finish(pago){if(S.envia)return;S.envia=true;S.pagoPend=pago;const ok=await NUVEM.reservar({dia:S.dia,hora:S.hora,serv:S.serv,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pago});S.envia=false;if(!ok){S.step='falha';render();return}const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
 if(!S.auth){location.replace('agenda/');return}
@@ -215,12 +221,13 @@ function cortes(){app.innerHTML=`<h2>Cortes recentes</h2><div class="feed">${COR
 if(window.instgrm)instgrm.Embeds.process();else if(!document.getElementById('igjs')){const sc=document.createElement('script');sc.id='igjs';sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc)}}
 document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});
 document.getElementById('horas').textContent=AG.resumoHoras();
+window.AG_aoMudar=()=>{calcDays();document.getElementById('horas').textContent=AG.resumoHoras();render()};
 function render(){if(location.hash==='#painel'){location.replace('agenda/');return}if(VIEW==='cortes'){cortes();return}const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
 else if(t.id==='next'){S.step='dados'}else if(t.id==='back'){S.step='escolha'}
-else if(t.id==='paid'){finish(true);return}else if(t.id==='again'){S={...S,step:'escolha',serv:null,barb:'z',hora:null,nome:'',fone:''}}
+else if(t.id==='paid'){finish(true);return}else if(t.id==='retry'){finish(S.pagoPend);return}else if(t.id==='again'){S={...S,step:'escolha',serv:null,barb:'z',hora:null,nome:'',fone:''}}
 else if(t.id==='sair'){S.auth=false;S.step='escolha';history.replaceState(null,'',location.pathname);}
 else if(d.pdia){S.pdia=d.pdia}
 else if(d.pay){bks.find(b=>b.id==d.pay).pago=true;save(bks)}
@@ -234,7 +241,7 @@ app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f'){if(!S
 if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
 });
 addEventListener('hashchange',render);
-const start=d=>{if(d&&d.step)S={...S,...d,auth:false};render()};
+const start=d=>{if(d&&d.step)S={...S,...d,auth:false};S.pag='local';render();NUVEM.publico()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
