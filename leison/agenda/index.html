@@ -101,7 +101,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 <script src="dados.js"></script>
 <script>
 const PIN='1234';
-const {SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
+const {foneOk,foneMask,FONE_MSG,SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
 let S={auth:false,tab:'dia',dia:today,form:null,msg:''};
 const wa=waLembrete;
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
@@ -123,7 +123,7 @@ function vNovo(){const f=S.form||(S.form={mode:'novo',id:null,nome:'',fone:'',se
 const c=f.dia&&f.hora?conflito(f.dia,f.hora,f.serv,f.id):null;
 app.innerHTML=`<h2>${{novo:'Marcar horário',avulso:'Editar horário',dia:'Editar só este dia',fixo:'Editar cliente fixo'}[M]}</h2>${M==='dia'?`<p class="note" style="margin-top:0">Muda só ${br(f.orig)}. O fixo continua igual nas outras datas.</p>`:''}${M==='fixo'?`<p class="note" style="margin-top:0">Muda este cliente fixo a partir da data escolhida.</p>`:''}<form id="nf">
 <label for="nome">Cliente</label><input id="nome" required autocomplete="off" value="${esc(f.nome)}">
-<label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" placeholder="55 99999-9999" value="${esc(f.fone)}">
+<label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" placeholder="(55) 99999-9999" maxlength="15" value="${esc(foneMask(f.fone))}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
 <label for="serv">Serviço</label><select id="serv">${SERV.map(s=>`<option value="${s.id}" ${s.id===f.serv?'selected':''}>${s.n} · R$ ${s.p}</option>`).join('')}</select>
 <div class="two"><div><label for="dia">${M==='fixo'?'A partir de':'Dia'}</label><input id="dia" type="date" required value="${f.dia}"></div><div><label for="hora">Hora</label><input id="hora" type="time" step="300" required value="${f.hora}"></div></div>
 ${M==='novo'||M==='fixo'?`<label for="cada">Repetir</label><select id="cada">${[...(M==='fixo'?[]:[[0,'Não, só este dia']]),[1,'Toda semana'],[2,'A cada 2 semanas'],[3,'A cada 3 semanas'],[4,'A cada 4 semanas'],[5,'A cada 5 semanas'],[6,'A cada 6 semanas']].map(([v,t])=>`<option value="${v}" ${+f.cada===v?'selected':''}>${t}</option>`).join('')}</select>
@@ -153,7 +153,7 @@ ${ord.map(w=>{const e=D[w];return`<div class="hrow"><label><input type="checkbox
 <button class="cta" type="submit">Bloquear</button></form>
 ${db.config.folgas.filter(f=>f.dia>=today).sort((a,b)=>a.dia<b.dia?-1:1).map(f=>`<div class="free"><span><b>${br(f.dia)}</b> · ${f.de?f.de+' às '+(f.ate||'fim do dia'):'dia todo'}</span><button type="button" data-frm="${f.id}">Liberar</button></div>`).join('')}
 ${S.msg?`<p class="warn" style="background:#d6f0e1;color:#0d5b33">${esc(S.msg)}</p>`:''}`;S.msg=''}
-app.addEventListener('input',e=>{const d=e.target.dataset,L=db.config.serv;
+app.addEventListener('input',e=>{if(e.target.id==='fone'){e.target.value=foneMask(e.target.value);const r=document.getElementById('ferr');if(r)r.textContent='';if(S.form)S.form.fone=e.target.value;return}const d=e.target.dataset,L=db.config.serv;
 if(d.pn!==undefined){L[+d.pn].n=e.target.value;save()}
 else if(d.pp!==undefined){const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)){L[+d.pp].p=v;save()}}});
 app.addEventListener('change',e=>{const d=e.target.dataset,D=db.config.dias;
@@ -165,7 +165,7 @@ function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','
 app.addEventListener('submit',e=>{e.preventDefault();
 if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;S.tab='novo';S.form=null;render()}else document.getElementById('err').textContent='Senha errada.';return}
 if(e.target.id==='ff'){const dia=document.getElementById('fd').value,de=document.getElementById('fde').value,ate=document.getElementById('fat').value;if(!dia)return;db.config.folgas.push({id:Date.now(),dia,de,ate:de?ate:''});save();S.msg=de?'Horário bloqueado.':'Dia de folga marcado.';vHoras();return}
-if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;const id=Date.now();
+if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;if(f.fone.trim()&&!foneOk(f.fone)){const el=document.getElementById('fone');document.getElementById('ferr').textContent=FONE_MSG;el.focus();return}f.fone=f.fone.trim()?foneOk(f.fone):'';const id=Date.now();
 const M=f.mode||'novo';
 if(M==='avulso'){const o=db.avulsos.find(a=>a.id===f.id);if(o){o.dia=f.dia;o.hora=f.hora;o.serv=f.serv;o.nome=f.nome.trim();o.fone=f.fone}}
 else if(M==='dia'){const s=db.fixos.find(x=>x.id===f.id);s.excl.push(f.orig);db.avulsos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,dia:f.dia,hora:f.hora})}

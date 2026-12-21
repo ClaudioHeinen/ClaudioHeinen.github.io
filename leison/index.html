@@ -144,7 +144,7 @@ app.innerHTML=`
 <h2>Seus dados</h2>
 <form id="f">
 <label for="nome">Nome</label><input id="nome" autocomplete="name" required value="${esc(s.nome)}">
-<label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="55 99999-9999" value="${esc(s.fone)}">
+<label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="(55) 99999-9999" maxlength="15" value="${esc(s.fone)}"><p class="err" id="ferr" style="margin:6px 0 0;min-height:0"></p>
 <h2>Como quer pagar?</h2>
 <div class="grid">
 ${[['pix','Pix agora','Confirmação na hora'],['cartao','Cartão agora','Crédito ou débito'],['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" aria-pressed="${s.pag===k?'true':'false'}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
@@ -176,7 +176,7 @@ app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-
 <button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
 }
 }
-function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
+function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',pag:S.pag,pago,st:'ok'});save(bks);AG.db.avulsos.push({id,nome:S.nome.trim(),fone:AG.foneOk(S.fone)||'',serv:S.serv,dia:S.dia,hora:S.hora,site:true,pago});AG.save();S.last=id;S.step='ok';render()}
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
 if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada.</p>
@@ -225,8 +225,8 @@ else if(d.fin){bks.find(b=>b.id==d.fin).st='fin';save(bks)}
 else if(d.cancel){bks.find(b=>b.id==d.cancel).st='cancel';save(bks)}
 else return;
 render()});
-app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='fone')S.fone=e.target.value;snap()});
-app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f'){if(!S.nome.trim()||S.fone.replace(/\D/g,'').length<10){const f=document.getElementById(S.nome.trim()?'fone':'nome');f.focus();f.setCustomValidity('Preencha este campo');f.reportValidity();setTimeout(()=>f.setCustomValidity(''),1500);return}
+app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='fone'){e.target.value=AG.foneMask(e.target.value);S.fone=e.target.value;e.target.setCustomValidity('');const r=document.getElementById('ferr');if(r)r.textContent=''}snap()});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f'){if(!S.nome.trim()||!AG.foneOk(S.fone)){const f=document.getElementById(S.nome.trim()?'fone':'nome');f.focus();f.setCustomValidity(S.nome.trim()?AG.FONE_MSG:'Preencha seu nome');if(S.nome.trim())document.getElementById('ferr').textContent=AG.FONE_MSG;f.reportValidity();setTimeout(()=>f.setCustomValidity(''),1500);return}
 if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
 else if(e.target.id==='lf'){if(document.getElementById('pin').value===SHOP.pin){S.auth=true;render()}else document.getElementById('err').textContent='Senha errada.'}});
 addEventListener('hashchange',render);
