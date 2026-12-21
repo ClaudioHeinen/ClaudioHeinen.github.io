@@ -167,13 +167,13 @@ const {foneOk,foneMask,FONE_MSG,SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pa
 let S={auth:false,tab:'dia',dia:today,form:null,msg:''};
 const wa=waLembrete;
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
-async function tentar(v){if(bloqMin()){render();return}
+async function tentar(em,v){if(bloqMin()){render();return}
 if(!navigator.onLine){S.lmsg='Sem internet. Conecte e tente de novo.';render();return}
 S.lmsg='Entrando…';render();
-const R=await NUVEM.entrar(v);
+const R=await NUVEM.entrar(em,v);
 if(R.ok){lkSv({n:0,ate:0});S.lmsg='';S.auth=true;S.tab='novo';S.form=null;render();return}
 if(R.bloq_min){lkSv({n:0,ate:Date.now()+R.bloq_min*60000});S.lmsg='';render();setTimeout(render,R.bloq_min*60000+500);return}
-S.lmsg=R.erro?'Não deu para conectar. Tente de novo.':R.restam?`Senha errada. ${R.restam===1?'Resta 1 tentativa.':'Restam '+R.restam+' tentativas.'}`:'Senha errada.';render()}
+S.lmsg=R.erro?'Não deu para conectar. Tente de novo.':R.restam?`E-mail ou senha errados. ${R.restam===1?'Resta 1 tentativa.':'Restam '+R.restam+' tentativas.'}`:'E-mail ou senha errados.';render()}
 const IC=(()=>{const g=(d,w=20)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 return{prev:g('<path d="M15 5l-7 7 7 7"/>'),next:g('<path d="M9 5l7 7-7 7"/>'),x:g('<path d="M6 6l12 12M18 6L6 18"/>',18),mic:g('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',22),stop:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>'}})();
 // visual: a tela entra com um leve fade só quando muda de aba; o indicador da aba desliza
@@ -183,7 +183,9 @@ function ind(go){if(tabs.hidden)return;const b=tabs.querySelector('button[aria-p
 const x=b.offsetLeft-(sg.clientWidth-b.offsetWidth)/2;if(go===1&&Math.abs(sg.scrollLeft-x)>2)sg.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 addEventListener('resize',()=>ind());
 function render0(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
-if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button></form>`;return}
+if(S.rec){app.innerHTML=`<form class="lock" id="rsn"><h2>Senha nova</h2><label for="nn1">Nova senha (mínimo 6)</label><input id="nn1" type="password" minlength="6" maxlength="72" autocomplete="new-password" autocapitalize="none" required><label for="nn2">Repita a senha</label><input id="nn2" type="password" minlength="6" maxlength="72" autocomplete="new-password" autocapitalize="none" required><p class="err" role="alert">${esc(S.lmsg||'')}</p><button class="cta" type="submit">Salvar senha nova</button></form>`;return}
+if(!S.auth&&S.esq){app.innerHTML=`<form class="lock" id="rf"><h2>Esqueci a senha</h2><p class="note" style="margin-top:0">Digite seu e-mail. Mandamos um link para criar uma senha nova.</p><label for="remail">E-mail</label><input id="remail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(S.lemail||'')}"><p class="err" role="alert">${esc(S.lmsg||'')}</p><button class="cta" type="submit">Mandar link</button><button class="ghost" type="button" id="volta" style="width:100%;margin-top:10px">Voltar</button></form>`;return}
+if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="lemail">E-mail</label><input id="lemail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(S.lemail||'')}"${bm?' disabled':''}><label for="pin">Senha</label><input id="pin" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button><button class="ghost" type="button" id="esq" style="width:100%;margin-top:10px">Esqueci a senha</button></form>`;return}
 if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
@@ -311,9 +313,11 @@ const tiraA=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLower
 app.addEventListener('change',e=>{if(e.target.id==='irdia'&&e.target.value){S.dia=e.target.value;render()}});
 app.addEventListener('change',e=>{if(e.target.id!=='vcf'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{const novos=lerVcf(String(fr.result));const L=db.contatos||(db.contatos=[]);const tem=new Set(L.map(c=>c.f));let add=0;for(const c of novos)if(!tem.has(c.f)){L.push(c);tem.add(c.f);add++}L.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));save();S.msg=novos.length?`${add} contato${add===1?'':'s'} novo${add===1?'':'s'} importado${add===1?'':'s'}${novos.length>add?` (${novos.length-add} já estavam aqui)`:''}. Só entram contatos com celular brasileiro válido.`:'Não achei contatos com celular nesse arquivo. Confira se é um arquivo .vcf.';vContatos()};fr.readAsText(e.target.files[0])});
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
-app.addEventListener('submit',e=>{e.preventDefault();
+app.addEventListener('submit',async e=>{e.preventDefault();
 if(e.target.id==='ts'){const a=document.getElementById('ns1').value,b=document.getElementById('ns2').value;if(a.length<6){S.tsmsg='A senha precisa ter 6 letras ou números.';vCopia();return}if(a!==b){S.tsmsg='As duas senhas não são iguais.';vCopia();return}S.tsmsg='Salvando…';vCopia();NUVEM.trocarSenha(a).then(m=>{S.tsmsg=m?'Não deu certo: '+m:'Senha trocada.';vCopia()});return}
-if(e.target.id==='lf'){tentar(document.getElementById('pin').value);return}
+if(e.target.id==='lf'){S.lemail=document.getElementById('lemail').value;tentar(S.lemail,document.getElementById('pin').value);return}
+if(e.target.id==='rf'){S.lemail=document.getElementById('remail').value;S.lmsg='Mandando…';render();const r=await NUVEM.esqueci(S.lemail);S.lmsg=r==='limite'?'Muitos pedidos agora. Tente de novo em 1 hora.':r?'Não deu para mandar. Tente de novo.':'Pronto. Se o e-mail estiver certo, o link chega em alguns minutos. Olhe também o lixo eletrônico.';render();return}
+if(e.target.id==="rsn"){const a=document.getElementById("nn1").value,b=document.getElementById('nn2').value;if(a.length<6){S.lmsg='A senha precisa ter pelo menos 6 letras ou números.';render();return}if(a!==b){S.lmsg='As duas senhas não são iguais.';render();return}S.lmsg='Salvando…';render();const er=await NUVEM.trocarSenha(a);if(er){S.lmsg='Não deu para salvar. Abra o link do e-mail de novo.';render();return}NUVEM.fimRecuperacao();history.replaceState(null,'',location.pathname);S.rec=false;S.lmsg='';S.auth=true;S.tab='novo';render();NUVEM.puxar();return}
 if(e.target.id==='ff'){const dia=document.getElementById('fd').value,de=document.getElementById('fde').value,ate=document.getElementById('fat').value;if(!dia)return;db.config.folgas.push({id:Date.now(),dia,de,ate:de?ate:''});save();S.msg=de?'Horário bloqueado.':'Dia de folga marcado.';vHoras();return}
 if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;if(f.fone.trim()&&!foneOk(f.fone)){const el=document.getElementById('fone');document.getElementById('ferr').textContent=FONE_MSG;el.focus();return}f.fone=f.fone.trim()?foneOk(f.fone):'';const id=Date.now();
 const M=f.mode||'novo';
@@ -345,7 +349,9 @@ else if(t.id==='cancel'){S.form=null;S.tab='dia';render()}
 else if(t.id==='ok'){}});
 tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.vtxt='';S.vmsg='';S.cq='';if(t.dataset.tab==='sair'){NUVEM.sair();S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
 render();
-NUVEM.sessao().then(ok=>{if(ok){S.auth=true;S.tab='novo';render();NUVEM.puxar()}});
+window.AG_recuperar=()=>{S.rec=true;S.lmsg='';render()};
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='esq'){const m=document.getElementById('lemail');if(m)S.lemail=m.value;S.esq=true;S.lmsg='';render()}else if(t.id==='volta'){S.esq=false;S.lmsg='';render()}});
+NUVEM.sessao().then(ok=>{if(NUVEM.emRecuperacao()){S.rec=true;render();return}if(ok){S.auth=true;S.tab='novo';render();NUVEM.puxar()}});
 NUVEM.ouvir(e=>{const nuv=document.getElementById('nuv');if(!nuv)return;nuv.hidden=!S.auth;nuv.className='nuv '+e;nuv.textContent={salvando:'Salvando na nuvem…',salvo:'✓ Salvo na nuvem',offline:'Sem internet: salvo no aparelho, envio quando voltar'}[e]||''});
 </script>
 <div id="nuv" class="nuv" role="status" aria-live="polite" hidden></div>

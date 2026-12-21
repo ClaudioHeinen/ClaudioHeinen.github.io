@@ -3,7 +3,7 @@
 // Site público: lê só os horários ocupados (sem nome nem telefone) e manda reservas.
 window.NUVEM=(()=>{
 const URL='https://toikmybvgeovxrmzhbgf.supabase.co',CHAVE='sb_publishable_pXb41W4AlE0A-tSskAWNeg_PfsyG3lh';
-const ID='leison',EMAIL='leison@agenda-leison.invalid';
+const ID='leison';
 // site do cliente e área do barbeiro guardam a sessão em lugares diferentes
 const sb=supabase.createClient(URL,CHAVE,window.AG_PUB?{auth:{storageKey:'leison-cliente-auth'}}:{});
 const K=AG.KEY,SUJO=K+'-sujo',REV=K+'-rev',RAW=K+'-raw';
@@ -20,8 +20,12 @@ if(window.AG_aoMudar)window.AG_aoMudar();else if(window.render)window.render()}
 // ---- área do barbeiro
 // A senha é conferida no servidor (função entrar): 4 erros travam a conta por 15 min, em qualquer aparelho ou aba.
 // Só com a senha certa o servidor devolve o segredo que abre a sessão.
-async function entrar(senha){const{data,error}=await sb.rpc('entrar',{p_email:EMAIL,p_senha:senha});if(error||!data)return{ok:false,erro:true};
-if(!data.ok)return data;const r=await sb.auth.signInWithPassword({email:EMAIL,password:data.segredo});if(r.error)return{ok:false,erro:true};logado=true;await puxar();return{ok:true}}
+async function entrar(email,senha){email=String(email||'').trim().toLowerCase();if(!email)return{ok:false};const{data,error}=await sb.rpc('entrar',{p_email:email,p_senha:senha});if(error||!data)return{ok:false,erro:true};
+if(!data.ok)return data;const r=await sb.auth.signInWithPassword({email,password:data.segredo});if(r.error)return{ok:false,erro:true};logado=true;await puxar();return{ok:true}}
+// Esqueci a senha: o Supabase manda um link para o e-mail; ao voltar por ele, a página pede a senha nova.
+async function esqueci(email){email=String(email||'').trim().toLowerCase();if(!email)return'email';const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});return error?(/rate|limit/i.test(error.message)?'limite':'erro'):''}
+let rec=/type=recovery/.test(location.hash);
+if(!window.AG_PUB)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){rec=true;window.AG_recuperar&&window.AG_recuperar()}});
 async function sair(){logado=false;await sb.auth.signOut()}
 async function sessao(){const{data}=await sb.auth.getSession();logado=!!(data&&data.session);return logado}
 async function trocarSenha(nova){const{error}=await sb.rpc('trocar_senha',{p_nova:nova});return error?'tente de novo':''}
@@ -78,5 +82,5 @@ async function cliSair(){await sb.auth.signOut()}
 async function pagar(item){try{const{data,error}=await sb.functions.invoke('pagar',{body:{agenda:ID,item}});if(data&&data.url)return{url:data.url};
 let e='erro';try{const j=error&&error.context&&await error.context.json();if(j&&j.erro)e=j.erro}catch(x){}return{erro:e}}catch(e){return{erro:'erro'}}}
 
-return{pagar,cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
+return{pagar,cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,esqueci,emRecuperacao:()=>rec,fimRecuperacao:()=>{rec=false},sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
 })();
