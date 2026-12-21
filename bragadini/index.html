@@ -330,10 +330,10 @@ let mem=null;
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
 const save=b=>{mem=b;try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}};
 const seed=()=>{const t=ymd(days[0]);return[
-{id:1,dia:t,hora:'09:30',serv:'cb',barb:'z',nome:'Carlos Souza',fone:'55991112233',pag:'pix',pago:true,st:'ok'},
-{id:2,dia:t,hora:'10:30',serv:'c',barb:'z',nome:'Lucas Oliveira',fone:'55992223344',pag:'local',pago:false,st:'ok'},
-{id:3,dia:t,hora:'14:00',serv:'b',barb:'z',nome:'Rafael Lima',fone:'55993334455',pag:'pix',pago:true,st:'ok'},
-{id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'z',nome:'Pedro Santos',fone:'55994445566',pag:'cartao',pago:true,st:'ok'}]};
+{id:1,dia:t,hora:'09:30',serv:'cb',barb:'z',nome:'Carlos Souza',fone:'18991112233',pag:'pix',pago:true,st:'ok'},
+{id:2,dia:t,hora:'10:30',serv:'c',barb:'z',nome:'Lucas Oliveira',fone:'18992223344',pag:'local',pago:false,st:'ok'},
+{id:3,dia:t,hora:'14:00',serv:'b',barb:'z',nome:'Rafael Lima',fone:'18993334455',pag:'pix',pago:true,st:'ok'},
+{id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'z',nome:'Pedro Santos',fone:'18994445566',pag:'cartao',pago:true,st:'ok'}]};
 let bks=load()||seed();save(bks);
 let S={step:'escolha',serv:null,barb:'z',dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'local',last:null,auth:false,pdia:ymd(days[0])};
 const hot=window.claude?.hot;
