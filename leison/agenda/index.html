@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agenda · Leison Barber Shop</title>
+<title>Área do barbeiro · Leison Barber Shop</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -86,27 +86,30 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 .warn{background:#fdebc8;color:#7a4700;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:600}
 .free{display:flex;justify-content:space-between;align-items:center;border:2px dashed var(--line);border-radius:var(--r);padding:10px 16px;margin-bottom:10px;color:var(--ink-2)}
 .free button{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px;min-height:38px;font-size:14px}
+.sitebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #555;color:#fff;text-decoration:none;font-weight:700}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 40px;gap:8px;align-items:center;margin-bottom:8px}.prow input,.prow select{padding:10px;font-size:16px}.prow .x{min-height:44px;padding:0;background:transparent;border:2px solid var(--pole);color:var(--pole)}
+.hrow{display:grid;grid-template-columns:104px 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}.hrow label{margin:0;display:flex;gap:8px;align-items:center}.hrow input[type=time]{padding:8px;font-size:16px}.hrow input:disabled{opacity:.4}
 .danger{background:transparent;border:2px solid var(--pole)!important;color:var(--pole)}
 </style>
 </head>
 <body>
 <header><div class="hin" style="padding:18px 20px">
-<div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Agenda do Leison</b><span>Seus fixos e os agendamentos do site</span></div></div>
-<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
+<div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes fixos, preços e horários</span></div></div>
+<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
 </div></header>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
 <script>
 const PIN='1234';
-const {SERV,ABRE,FECHA,FECHADO,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
+const {SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
 let S={auth:false,tab:'dia',dia:today,form:null,msg:''};
 const wa=waLembrete;
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
 function render(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
 if(!S.auth){app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><p class="err" id="err"></p><button class="cta" type="submit">Entrar</button></form>`;return}
-if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos()}
+if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='horas')return vHoras()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
-const lista=doDia(S.dia),fech=FECHADO.includes(parse(S.dia).getDay());const liv=fech?[]:livres(S.dia);
+const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
 app.innerHTML=`<div class="nav"><button type="button" data-sem="-7" aria-label="Semana anterior">‹</button><strong>${br(dias[0])} a ${br(dias[6])}</strong><button type="button" data-sem="7" aria-label="Próxima semana">›</button></div>
 <div class="row">${dias.map(d=>{const n=doDia(d).length;return`<button type="button" class="opt ${d===S.dia?'sel':''}" aria-pressed="${d===S.dia}" data-dia="${d}"><span>${WDs[parse(d).getDay()]}</span><b>${pad(parse(d).getDate())}/${pad(parse(d).getMonth()+1)}</b><small>${n?n+' marc.':'—'}</small></button>`}).join('')}</div>
 ${S.dia!==today?`<button type="button" class="ghost" data-dia="${today}" style="margin-top:4px">Voltar para hoje</button>`:''}
@@ -132,9 +135,36 @@ function vFixos(){const l=[...db.fixos].filter(f=>f.ate>=today).sort((a,b)=>pars
 app.innerHTML=`<h2>Clientes fixos</h2>${l.length?'':'<div class="empty">Nenhum cliente fixo ainda. Use “+ Marcar” e escolha repetir.</div>'}
 ${l.map(f=>`<div class="bk"><div class="t" style="font-size:22px">${WDs[parse(f.inicio).getDay()]}<br>${f.hora}</div><div><b>${esc(f.nome)}</b><br><span>${sv(f.serv).n} · ${f.cada===1?'toda semana':'a cada '+f.cada+' semanas'}</span><br><span>Próximos: ${proximos(f,2).map(br).join(' e ')||'—'}</span></div>
 <div class="acts"><a class="wa" href="https://wa.me/${f.fone.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="danger" data-encerrar="${f.id}">Encerrar fixo</button></div></div>`).join('')}`}
+
+const DUR=[10,15,20,30,40,45,60,75,90,120];
+function vPrecos(){const L=db.config.serv;
+app.innerHTML=`<h2>Preços e serviços</h2><p class="note" style="margin-top:0">O que mudar aqui aparece no site na hora.</p>
+<div class="prow" style="font-weight:700;font-size:13px;color:var(--ink-2)"><span>Serviço</span><span>Preço R$</span><span>Duração</span><span></span></div>
+${L.map((s,i)=>`<div class="prow"><input aria-label="Nome do serviço" data-pn="${i}" value="${esc(s.n)}"><input aria-label="Preço" data-pp="${i}" inputmode="decimal" value="${s.p}"><select aria-label="Duração" data-pd="${i}">${DUR.map(m=>`<option value="${m}" ${+s.d===m?'selected':''}>${m} min</option>`).join('')}</select><button type="button" class="x" data-prm="${i}" aria-label="Remover ${esc(s.n)}">✕</button></div>`).join('')}
+<button type="button" class="ghost" id="padd" style="width:100%;margin-top:6px">+ Adicionar serviço</button>
+${S.msg?`<p class="warn" style="background:#d6f0e1;color:#0d5b33">${esc(S.msg)}</p>`:''}`;S.msg=''}
+function vHoras(){const D=db.config.dias;const ord=[1,2,3,4,5,6,0];
+app.innerHTML=`<h2>Dias e horários</h2><p class="note" style="margin-top:0">Dias que a barbearia abre. O site só mostra horários dentro do expediente.</p>
+<div class="hrow" style="background:none;border:0;padding:0 12px;font-weight:700;font-size:13px;color:var(--ink-2)"><span>Aberto</span><span>Abre</span><span>Fecha</span></div>
+${ord.map(w=>{const e=D[w];return`<div class="hrow"><label><input type="checkbox" data-hw="${w}" ${e?'checked':''} style="width:auto"> ${WD[w]}</label><input type="time" aria-label="Abre ${WD[w]}" data-ha="${w}" value="${e?e.a:'08:00'}" ${e?'':'disabled'}><input type="time" aria-label="Fecha ${WD[w]}" data-hf="${w}" value="${e?e.f:'20:00'}" ${e?'':'disabled'}></div>`}).join('')}
+<h2>Folgas e horários bloqueados</h2><p class="note" style="margin-top:0">Para um dia de folga, deixe as horas em branco. Para bloquear só um pedaço do dia, preencha de e até.</p>
+<form id="ff"><div class="two"><div><label for="fd">Dia</label><input id="fd" type="date" required value="${S.dia}"></div><div></div></div>
+<div class="two"><div><label for="fde">De (opcional)</label><input id="fde" type="time"></div><div><label for="fat">Até (opcional)</label><input id="fat" type="time"></div></div>
+<button class="cta" type="submit">Bloquear</button></form>
+${db.config.folgas.filter(f=>f.dia>=today).sort((a,b)=>a.dia<b.dia?-1:1).map(f=>`<div class="free"><span><b>${br(f.dia)}</b> · ${f.de?f.de+' às '+(f.ate||'fim do dia'):'dia todo'}</span><button type="button" data-frm="${f.id}">Liberar</button></div>`).join('')}
+${S.msg?`<p class="warn" style="background:#d6f0e1;color:#0d5b33">${esc(S.msg)}</p>`:''}`;S.msg=''}
+app.addEventListener('input',e=>{const d=e.target.dataset,L=db.config.serv;
+if(d.pn!==undefined){L[+d.pn].n=e.target.value;save()}
+else if(d.pp!==undefined){const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)){L[+d.pp].p=v;save()}}});
+app.addEventListener('change',e=>{const d=e.target.dataset,D=db.config.dias;
+if(d.pd!==undefined){db.config.serv[+d.pd].d=+e.target.value;save()}
+else if(d.hw!==undefined){const w=+d.hw;D[w]=e.target.checked?{a:'08:00',f:'20:00'}:null;save();vHoras()}
+else if(d.ha!==undefined){D[+d.ha].a=e.target.value;save()}
+else if(d.hf!==undefined){D[+d.hf].f=e.target.value;save()}});
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
 app.addEventListener('submit',e=>{e.preventDefault();
 if(e.target.id==='lf'){if(document.getElementById('pin').value===PIN){S.auth=true;S.tab='novo';S.form=null;render()}else document.getElementById('err').textContent='Senha errada.';return}
+if(e.target.id==='ff'){const dia=document.getElementById('fd').value,de=document.getElementById('fde').value,ate=document.getElementById('fat').value;if(!dia)return;db.config.folgas.push({id:Date.now(),dia,de,ate:de?ate:''});save();S.msg=de?'Horário bloqueado.':'Dia de folga marcado.';vHoras();return}
 if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;const id=Date.now();
 if(f.id){const o=db.avulsos.find(a=>a.id===f.id);if(o){o.dia=f.dia;o.hora=f.hora;o.serv=f.serv;o.nome=f.nome.trim();o.fone=f.fone}}
 else if(+f.cada)db.fixos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,inicio:f.dia,hora:f.hora,cada:+f.cada,ate:addD(f.dia,f.meses*30),excl:[]});
@@ -148,6 +178,9 @@ else if(d.marcar){S.form={id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:d.marc
 else if(d.tirar){const id=+d.tirar;if(d.fixo==='true'){const f=db.fixos.find(x=>x.id===id);f.excl.push(d.d);S.msg='Desmarcado só neste dia. O fixo continua nas próximas datas.'}else{db.avulsos=db.avulsos.filter(a=>a.id!==id);S.msg='Horário desmarcado.'}save();render()}
 else if(d.mover){const id=+d.mover;let o=db.avulsos.find(a=>a.id===id);if(!o){const f=db.fixos.find(x=>x.id===id);f.excl.push(d.d);o={id:Date.now(),nome:f.nome,fone:f.fone,serv:f.serv,dia:d.d,hora:f.hora};db.avulsos.push(o);save()}S.form={id:o.id,nome:o.nome,fone:o.fone,serv:o.serv,dia:o.dia,hora:o.hora,cada:0,meses:12};S.tab='novo';render()}
 else if(d.encerrar){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque de novo para encerrar';return}const f=db.fixos.find(x=>x.id===+d.encerrar);f.ate=addD(today,-1);save();render()}
+else if(t.id==='padd'){db.config.serv.push({id:'s'+Date.now(),n:'Novo serviço',p:0,d:30});save();vPrecos()}
+else if(d.prm){const L=db.config.serv;if(L.length<2)return;if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='?';t.setAttribute('aria-label','Toque de novo para remover');return}L.splice(+d.prm,1);save();S.msg='Serviço removido.';vPrecos()}
+else if(d.frm){db.config.folgas=db.config.folgas.filter(f=>f.id!==+d.frm);save();S.msg='Liberado.';vHoras()}
 else if(t.id==='cancel'){S.form=null;S.tab='dia';render()}
 else if(t.id==='ok'){}});
 tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.tab==='sair'){S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
