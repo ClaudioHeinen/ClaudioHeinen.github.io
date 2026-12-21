@@ -97,22 +97,25 @@ select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px
 <body>
 <header><div class="hin" style="padding:18px 20px">
 <div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes fixos, preços e horários</span></div></div>
-<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><button type="button" data-tab="copia" aria-pressed="false">Cópia</button><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
+<div class="tabs" id="tabs" hidden><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><button type="button" data-tab="copia" aria-pressed="false">Cópia e senha</button><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div>
 </div></header>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
+<script src="../../lib/supabase-2.120.1.js"></script>
+<script src="nuvem.js"></script>
 <script src="voz.js"></script>
 <script>
-const PIN_H='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',LK='leison-login',MAXT=4,BLOQ=15*60000;
+const LK='leison-login',MAXT=4,BLOQ=15*60000;
 const lk=()=>{try{return JSON.parse(localStorage.getItem(LK))||{n:0,ate:0}}catch(e){return{n:0,ate:0}}},lkSv=o=>localStorage.setItem(LK,JSON.stringify(o));
 const bloqMin=()=>{const o=lk();return o.ate>Date.now()?Math.ceil((o.ate-Date.now())/60000):0};
-async function hashPin(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const {foneOk,foneMask,FONE_MSG,SERV,CFG0,expediente,slots,resumoHoras,WD,WDs,pad,ymd,parse,addD,br,esc,sv,hm,hora,today,db,save,doDia,proximos,livres,conflito,waLembrete}=AG;
 let S={auth:false,tab:'dia',dia:today,form:null,msg:''};
 const wa=waLembrete;
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
 async function tentar(v){if(bloqMin()){render();return}
-if(await hashPin(v)===PIN_H){lkSv({n:0,ate:0});S.lmsg='';S.auth=true;S.tab='novo';S.form=null;render();return}
+if(!navigator.onLine){S.lmsg='Sem internet. Conecte e tente de novo.';render();return}
+S.lmsg='Entrando…';render();
+if(await NUVEM.entrar(v)){lkSv({n:0,ate:0});S.lmsg='';S.auth=true;S.tab='novo';S.form=null;render();return}
 const o=lk();o.n=(o.n||0)+1;const r=MAXT-o.n;
 if(r<=0){o.n=0;o.ate=Date.now()+BLOQ;S.lmsg=''}else S.lmsg=`Senha errada. ${r===1?'Resta 1 tentativa.':'Restam '+r+' tentativas.'}`;
 lkSv(o);render();if(!r||r<0)setTimeout(render,BLOQ+500)}
@@ -201,11 +204,12 @@ const BK='leison-backup-data';
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function vCopia(){const ult=localStorage.getItem(BK);const n=(db.fixos||[]).length,a=(db.avulsos||[]).length;
 app.innerHTML=`<div class="card"><h2>Cópia de segurança</h2>
-<p>Sua agenda fica salva só neste aparelho. Baixe uma cópia toda semana e guarde no iCloud, WhatsApp ou e-mail.</p>
+<p>Sua agenda fica salva na nuvem e aparece em qualquer aparelho em que você entrar. A cópia em arquivo é uma garantia extra.</p>
 <p><b>${n}</b> clientes fixos, <b>${a}</b> horários avulsos.<br>Última cópia: <b>${ult?new Date(+ult).toLocaleString('pt-BR'):'nunca'}</b></p>
 <button class="cta" type="button" id="bkbaixa">Baixar cópia</button>
 <label class="ghost" for="bkarq" style="display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:10px">Restaurar cópia</label><input id="bkarq" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px">
-<p class="err" role="alert">${esc(S.bkmsg||'')}</p></div>`}
+<p class="err" role="alert">${esc(S.bkmsg||'')}</p></div>
+<form class="card" id="ts" style="margin-top:14px"><h2>Trocar senha</h2><label for="ns1">Nova senha (mínimo 6)</label><input id="ns1" type="password" autocomplete="new-password" minlength="6" required><label for="ns2">Repita a nova senha</label><input id="ns2" type="password" autocomplete="new-password" minlength="6" required><p class="err" role="alert">${esc(S.tsmsg||'')}</p><button class="cta" type="submit">Salvar nova senha</button></form>`}
 app.addEventListener('click',e=>{if(!e.target.closest('#bkbaixa'))return;
 const blob=new Blob([JSON.stringify({app:'leison-agenda',v:1,em:new Date().toISOString(),db})],{type:'application/json'});
 const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='agenda-leison-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
@@ -241,6 +245,7 @@ app.addEventListener('change',e=>{if(e.target.id==='irdia'&&e.target.value){S.di
 app.addEventListener('change',e=>{if(e.target.id!=='vcf'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{const novos=lerVcf(String(fr.result));const L=db.contatos||(db.contatos=[]);const tem=new Set(L.map(c=>c.f));let add=0;for(const c of novos)if(!tem.has(c.f)){L.push(c);tem.add(c.f);add++}L.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));save();S.msg=novos.length?`${add} contato${add===1?'':'s'} novo${add===1?'':'s'} importado${add===1?'':'s'}${novos.length>add?` (${novos.length-add} já estavam aqui)`:''}. Só entram contatos com celular brasileiro válido.`:'Não achei contatos com celular nesse arquivo. Confira se é um arquivo .vcf.';vContatos()};fr.readAsText(e.target.files[0])});
 function ler(){const f=S.form;for(const k of['nome','fone','serv','dia','hora','cada','meses']){const e=document.getElementById(k);if(e)f[k]=e.value}}
 app.addEventListener('submit',e=>{e.preventDefault();
+if(e.target.id==='ts'){const a=document.getElementById('ns1').value,b=document.getElementById('ns2').value;if(a.length<6){S.tsmsg='A senha precisa ter 6 letras ou números.';vCopia();return}if(a!==b){S.tsmsg='As duas senhas não são iguais.';vCopia();return}S.tsmsg='Salvando…';vCopia();NUVEM.trocarSenha(a).then(m=>{S.tsmsg=m?'Não deu certo: '+m:'Senha trocada.';vCopia()});return}
 if(e.target.id==='lf'){tentar(document.getElementById('pin').value);return}
 if(e.target.id==='ff'){const dia=document.getElementById('fd').value,de=document.getElementById('fde').value,ate=document.getElementById('fat').value;if(!dia)return;db.config.folgas.push({id:Date.now(),dia,de,ate:de?ate:''});save();S.msg=de?'Horário bloqueado.':'Dia de folga marcado.';vHoras();return}
 if(e.target.id==='nf'){ler();const f=S.form;if(!f.nome.trim())return;if(f.fone.trim()&&!foneOk(f.fone)){const el=document.getElementById('fone');document.getElementById('ferr').textContent=FONE_MSG;el.focus();return}f.fone=f.fone.trim()?foneOk(f.fone):'';const id=Date.now();
@@ -270,8 +275,12 @@ else if(d.cmarcar){const c=(db.contatos||[]).find(x=>x.f===d.cmarcar);S.form={mo
 else if(t.id==='czera'){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque de novo para apagar todos';return}db.contatos=[];save();S.msg='Contatos apagados.';vContatos()}
 else if(t.id==='cancel'){S.form=null;S.tab='dia';render()}
 else if(t.id==='ok'){}});
-tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.vtxt='';S.vmsg='';S.cq='';if(t.dataset.tab==='sair'){S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
+tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.vtxt='';S.vmsg='';S.cq='';if(t.dataset.tab==='sair'){NUVEM.sair();S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
 render();
+NUVEM.sessao().then(ok=>{if(ok){S.auth=true;S.tab='novo';render();NUVEM.puxar()}});
+NUVEM.ouvir(e=>{const nuv=document.getElementById('nuv');if(!nuv)return;nuv.hidden=!S.auth;nuv.className='nuv '+e;nuv.textContent={salvando:'Salvando na nuvem…',salvo:'✓ Salvo na nuvem',offline:'Sem internet: salvo no aparelho, envio quando voltar'}[e]||''});
 </script>
+<div id="nuv" class="nuv" role="status" aria-live="polite" hidden></div>
+<style>.nuv{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:#111;border:1px solid #333;color:#bbb;font:13px/1.2 system-ui,sans-serif;padding:7px 12px;border-radius:99px;z-index:50;pointer-events:none}.nuv.salvo{color:#8fd19e}.nuv.offline{color:#f0b35b;border-color:#5a4520}</style>
 </body>
 </html>
