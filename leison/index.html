@@ -106,7 +106,7 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const days=[];function calcDays(){days.length=0;const d=new Date();for(let i=0;days.length<8&&i<60;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);const k=ymd(x);if(AG.slots(k).length&&!(i===0&&AG.hm(AG.slots(k).slice(-1)[0])<=d.getHours()*60+d.getMinutes()))days.push(x)}}calcDays();
+const days=[];function calcDays(){days.length=0;const d=new Date();for(let i=0;days.length<8&&i<60;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);const k=ymd(x);const sl=AG.slots(k);if(AG.expediente(k)&&!(i===0&&(!sl.length||AG.hm(sl[sl.length-1])<=d.getHours()*60+d.getMinutes())))days.push(x)}}calcDays();
 const KEY='leison-demo-v1';
 let mem=null;
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
@@ -142,7 +142,7 @@ app.innerHTML=`
 ${days.some(d=>ymd(d)===s.dia)?'':`<p class="note" style="margin:8px 0 0">Data escolhida: <b>${dLabel(s.dia)}</b></p>`}
 <div class="outra"><label for="outra">Ou escolha outra data</label><input id="outra" type="date" min="${ymd(new Date())}" max="${AG.addD(ymd(new Date()),1826)}" value="${s.dia}"></div>
 <h2>3. Horário</h2>
-${s.barb&&!hrsDe(s.dia).length?`<div class="empty">A barbearia não abre em ${dLabel(s.dia)}. Escolha outra data.</div>`:''}
+${s.barb&&!hrsDe(s.dia).length?`<div class="empty">${AG.expediente(s.dia)?`Sem horários livres em ${dLabel(s.dia)}.`:`A barbearia não abre em ${dLabel(s.dia)}.`} Escolha outra data.</div>`:''}
 ${s.barb?`<div class="slots">${hrsDe(s.dia).map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
 <button type="button" class="cta" id="next" ${ok?'':'disabled'}>Continuar</button>`;
 }else if(s.step==='dados'){
