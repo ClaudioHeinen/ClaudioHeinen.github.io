@@ -139,6 +139,71 @@ details b{color:var(--ink)}
 .card p b{color:var(--ink)}
 label.ghost,label.cta{margin-top:10px;min-height:52px;font-weight:700;font-size:17px}
 label.cta{margin-top:12px;color:#111}
+/* loja: produtos e pedidos */
+.seg .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:7px;border-radius:999px;background:var(--pole);color:#fff;font-size:12px;font-weight:800;line-height:1;vertical-align:1px}
+.seg .cnt[hidden]{display:none}
+textarea{display:block;width:100%;min-height:92px;font:inherit;font-size:17px;line-height:1.45;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);resize:vertical;transition:border-color .2s,box-shadow .2s}
+textarea::placeholder{color:#8a847b}
+textarea:focus{border-color:#f2efe9;box-shadow:0 0 0 4px rgba(242,239,233,.1);outline:0}
+[aria-invalid=true]{border-color:var(--bad)!important}
+#ljf .err,.lj-err,.card .lj-err{color:var(--bad)}
+.lj-err{font-weight:600;font-size:14px;margin:6px 0 0;min-height:0}
+.lj-err:empty{display:none}
+.opc{font-weight:500;color:var(--ink-2)}
+.th{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#101010;border:1px solid #262626;display:grid;place-items:center;color:#6b665e;flex:none}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.pd{background:linear-gradient(180deg,#191919,#141414);border:1.5px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px 14px;align-items:center}
+.pd.off{background:#111;border-style:dashed}
+.pd b{display:block;color:var(--ink);font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.meta{display:block;margin-top:4px;font-size:15px;color:var(--ink-3)}
+.meta .zero{color:#f3c878;font-weight:700}
+.meta .fx{margin-left:4px}
+.pd .acts{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #232323}
+.pd .acts .ghost{min-height:44px;font-size:15px;padding:0 18px}
+.pd .lj-err{grid-column:1/-1;margin:0}
+.step{display:flex;align-items:center;border:1.5px solid var(--line-2);border-radius:999px}
+.step button{width:48px;min-height:44px;padding:0;background:none;border-radius:999px;display:grid;place-items:center;color:var(--ink);transition:background-color .2s,transform .2s var(--ease)}
+.step button:hover:not(:disabled){background:#242424}.step button:active:not(:disabled){transform:scale(.9)}
+.step button:disabled{color:#55514b;cursor:default}
+.step output{min-width:36px;text-align:center;font-weight:800;font-size:17px}
+.step[aria-busy=true] output{color:var(--ink-2)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 0;padding:12px 14px;min-height:64px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);cursor:pointer}
+.tg b{display:block;color:var(--ink)}
+.tg small{display:block;font-size:14px;font-weight:500;color:var(--ink-2);margin-top:2px}
+.tg input.sw{-webkit-appearance:none;appearance:none;position:relative;width:52px!important;height:32px;flex:none;border-radius:999px;background:#262626;border:1.5px solid #444;cursor:pointer;transition:background-color .25s,border-color .25s}
+.tg input.sw::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#a9a39a;transition:transform .35s var(--ease),background-color .25s}
+.tg input.sw:checked{background:#f2efe9;border-color:#f2efe9}
+.tg input.sw:checked::after{transform:translateX(20px);background:#111}
+.lbl{display:block;font-weight:700;font-size:15px;margin:18px 0 8px;color:#d9d4cb}
+.foto{display:flex;gap:14px;align-items:center}
+.foto .th{width:104px;height:104px;border-radius:16px}
+.fbt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.fbt .ghost{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;font-size:15px;font-weight:700;cursor:pointer}
+.ljtrash{width:100%;margin-top:26px}
+/* pedidos */
+.od{background:linear-gradient(180deg,#191919,#141414);border:1.5px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.od.novo{border-color:#4a3612}
+.odh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.odh b{font-size:18px;color:var(--ink);line-height:1.25;overflow-wrap:anywhere}
+.odt{display:block;color:var(--ink-2);font-size:14px;margin-top:2px}
+.tag{flex:none;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:#262626;color:#d9d4cb;text-transform:uppercase}
+.tag.novo{background:#2a1f0a;color:#f3c878}
+.tag.separado{background:#0f2a1c;color:#7ee2a8}
+.tag.cancelado{background:#2a1210;color:#ff9a8e}
+.its{list-style:none;margin:12px 0 0;padding:0;color:var(--ink-3)}
+.its li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.its li span:last-child{color:var(--ink-2);white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px dashed #2e2e2e;color:var(--ink-2)}
+.tot b{font-size:18px;color:var(--ink)}
+.od .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.od .acts button,.od .acts a{min-height:44px;font-size:15px;padding:0 16px;border-radius:999px}
+.pri{background:#f2efe9;color:#111;transition:transform .2s var(--ease)}
+.pri:active:not(:disabled){transform:scale(.97)}
+.od button:disabled{opacity:.5;cursor:wait}
+.fins{margin-top:22px;padding:0 12px 4px}
+.fins summary{font-size:16px}
+.fins .od{background:none;border:0;border-radius:0;margin:0;padding:14px 2px;border-top:1px solid #232323}
+.fins summary+.od{border-top:0}
 /* entrar */
 .lock{max-width:400px;margin:40px auto 0;padding:8px 22px 24px;text-align:center;background:linear-gradient(180deg,#191919,#141414);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
 .lock h2{font-size:44px;margin:22px 0 6px}
@@ -149,9 +214,9 @@ label.cta{margin-top:12px;color:#111}
 </head>
 <body>
 <header><div class="pole" aria-hidden="true"></div><div class="hin">
-<div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes fixos, preços e horários</span></div></div>
+<div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes, preços e produtos</span></div></div>
 </div></header>
-<div class="tabs" id="tabs" hidden><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><button type="button" data-tab="copia" aria-pressed="false">Cópia e senha</button><span class="sep" aria-hidden="true"></span><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div></div>
+<div class="tabs" id="tabs" hidden><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="produtos" aria-pressed="false">Produtos</button><button type="button" data-tab="pedidos" aria-pressed="false">Pedidos<span class="cnt" id="ljn" hidden></span></button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><button type="button" data-tab="copia" aria-pressed="false">Cópia e senha</button><span class="sep" aria-hidden="true"></span><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div></div>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
 <script src="../../lib/supabase-2.120.1.js"></script>
@@ -178,7 +243,7 @@ const IC=(()=>{const g=(d,w=20)=>`<svg viewBox="0 0 24 24" width="${w}" height="
 return{prev:g('<path d="M15 5l-7 7 7 7"/>'),next:g('<path d="M9 5l7 7-7 7"/>'),x:g('<path d="M6 6l12 12M18 6L6 18"/>',18),mic:g('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',22),stop:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>'}})();
 // visual: a tela entra com um leve fade só quando muda de aba; o indicador da aba desliza
 let VK='',VT=0;
-function render(){render0();const k=S.auth+'|'+S.tab;if(k!==VK){VK=k;clearTimeout(VT);app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');VT=setTimeout(()=>app.classList.remove('enter'),700);ind(1)}else ind()}
+function render(){ljVer();render0();const k=S.auth+'|'+S.tab;if(k!==VK){VK=k;clearTimeout(VT);app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');VT=setTimeout(()=>app.classList.remove('enter'),700);ind(1)}else ind()}
 function ind(go){if(tabs.hidden)return;const b=tabs.querySelector('button[aria-pressed=true]'),i=tabs.querySelector('.ind'),sg=tabs.querySelector('.seg');if(!b||!i)return;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`;
 const x=b.offsetLeft-(sg.clientWidth-b.offsetWidth)/2;if(go===1&&Math.abs(sg.scrollLeft-x)>2)sg.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 addEventListener('resize',()=>ind());
@@ -186,7 +251,7 @@ function render0(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b
 if(S.rec){app.innerHTML=`<form class="lock" id="rsn"><h2>Senha nova</h2><label for="nn1">Nova senha (mínimo 6)</label><input id="nn1" type="password" minlength="6" maxlength="72" autocomplete="new-password" autocapitalize="none" required><label for="nn2">Repita a senha</label><input id="nn2" type="password" minlength="6" maxlength="72" autocomplete="new-password" autocapitalize="none" required><p class="err" role="alert">${esc(S.lmsg||'')}</p><button class="cta" type="submit">Salvar senha nova</button></form>`;return}
 if(!S.auth&&S.esq){app.innerHTML=`<form class="lock" id="rf"><h2>Esqueci a senha</h2><p class="note" style="margin-top:0">Digite seu e-mail. Mandamos um link para criar uma senha nova.</p><label for="remail">E-mail</label><input id="remail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(S.lemail||'')}"><p class="err" role="alert">${esc(S.lmsg||'')}</p><button class="cta" type="submit">Mandar link</button><button class="ghost" type="button" id="volta" style="width:100%;margin-top:10px">Voltar</button></form>`;return}
 if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="lemail">E-mail</label><input id="lemail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(S.lemail||'')}"${bm?' disabled':''}><label for="pin">Senha</label><input id="pin" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button><button class="ghost" type="button" id="esq" style="width:100%;margin-top:10px">Esqueci a senha</button></form>`;return}
-if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia()}
+if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia();if(S.tab==='produtos')return vProdutos();if(S.tab==='pedidos')return vPedidos()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
 const AV=db.avisos||[];
@@ -348,6 +413,119 @@ else if(t.id==='czera'){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='T
 else if(t.id==='cancel'){S.form=null;S.tab='dia';render()}
 else if(t.id==='ok'){}});
 tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.vtxt='';S.vmsg='';S.cq='';if(t.dataset.tab==='sair'){NUVEM.sair();S.auth=false;S.tab='novo';S.form=null}else{S.tab=t.dataset.tab;if(t.dataset.tab==='novo')S.form=null}render()});
+// ---- Loja: produtos e pedidos. Os dados vêm da nuvem (NUVEM), não do AG.db.
+const LJ={p:null,perr:'',f:null,busy:new Set(),rerr:{},pmsg:'',o:null,oerr:'',obusy:new Set(),omsg:null,fa:false,on:false};
+const real=v=>'R$ '+(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const precoTxt=v=>(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function lerPreco(s){s=String(s||'').replace(/[^\d,.]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=parseFloat(s);return isNaN(v)?NaN:Math.round(v*100)/100}
+const LJI={jar:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="11" rx="3"/><path d="M7 9V6a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 17 6v3M9 14h6"/></svg>',
+menos:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>',
+mais:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>'};
+const ljFalha=(k,id)=>`<div class="empty" role="alert">${k==='off'?'Sem internet. Conecte e tente de novo.':'Não deu para carregar. Tente de novo.'}<br><button type="button" class="ghost" id="${id}" style="margin-top:12px">Tentar de novo</button></div>`;
+const ljAviso=(k,id)=>`<div class="warn" role="status" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>${k==='off'?'Sem internet. Mostrando a última lista.':'Não deu para atualizar a lista.'}</span><button type="button" class="ghost" id="${id}">Tentar de novo</button></div>`;
+// chamado a cada render: liga a contagem de pedidos ao entrar e limpa ao sair
+function ljVer(){if(S.auth&&!LJ.on){LJ.on=true;ljPedidos()}else if(!S.auth&&LJ.on){LJ.on=false;LJ.p=LJ.o=LJ.f=null;ljBadge(0)}}
+function ljBadge(n){const b=document.getElementById('ljn');if(!b)return;const was=b.hidden;b.hidden=!n;b.innerHTML=n?`${n}<span class="sr"> novo${n===1?'':'s'}</span>`:'';if(was!==b.hidden||n)ind()}
+async function ljProdutos(){if(!navigator.onLine){LJ.perr='off';if(S.tab==='produtos'&&!LJ.f)vProdutos();return}
+const r=await NUVEM.produtos();if(r){LJ.p=r;LJ.perr=''}else LJ.perr='load';if(S.auth&&S.tab==='produtos'&&!LJ.f&&!LJ.busy.size)vProdutos()}
+async function ljPedidos(){if(!navigator.onLine){LJ.oerr='off';if(S.tab==='pedidos')vPedidos();return}
+const r=await NUVEM.pedidosLoja();if(!S.auth)return;if(r){LJ.o=r;LJ.oerr='';ljBadge(r.filter(o=>o.status==='novo').length)}else LJ.oerr='load';
+if(S.tab==='pedidos'&&!LJ.obusy.size&&!app.querySelector('[data-ok="1"]'))vPedidos()}
+setInterval(()=>{if(S.auth&&!document.hidden)ljPedidos()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!S.auth)return;ljPedidos();if(S.tab==='produtos'&&!LJ.f)ljProdutos()});
+tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.tab==='produtos'){LJ.f=null;ljProdutos()}else if(t.dataset.tab==='pedidos')ljPedidos()});
+
+function vProdutos(){if(LJ.f)return vProduto();const L=LJ.p;let c;
+if(!L)c=LJ.perr?ljFalha(LJ.perr,'ljre'):'<div class="empty">Carregando produtos…</div>';
+else c=(LJ.perr?ljAviso(LJ.perr,'ljre'):'')+(L.length?L.map(ljCard).join(''):'<div class="empty">Nenhum produto ainda. Toque em Novo produto para começar.</div>');
+app.innerHTML=`<h2>Produtos</h2><p class="note" style="margin-top:0">Pomadas, balms e o que mais você vender. Os que estão visíveis aparecem no site.</p>
+<button type="button" class="cta" id="ljnovo" style="margin:14px 0 18px">Novo produto</button>${LJ.pmsg?`<p class="warn okmsg" role="status" style="margin:0 0 12px">${esc(LJ.pmsg)}</p>`:''}${c}`;LJ.pmsg=''}
+function ljCard(p){const b=LJ.busy.has(p.id),n=Math.max(0,+p.estoque||0),nm=esc(p.nome);
+return`<div class="pd${p.ativo===false?' off':''}"><div class="th">${p.foto?`<img src="${esc(NUVEM.fotoUrl(p.foto))}" alt="" loading="lazy" width="64" height="64">`:LJI.jar}</div>
+<div><b>${nm}</b><span class="meta">${real(p.preco)} · ${n?`${n} em estoque`:'<span class="zero">Esgotado</span>'}${p.ativo===false?'<span class="fx">OCULTO</span>':''}</span></div>
+<div class="acts"><div class="step" role="group" aria-label="Estoque de ${nm}"${b?' aria-busy="true"':''}><button type="button" data-ljq="-1" data-ljid="${p.id}" aria-label="Tirar 1 do estoque de ${nm}"${b||!n?' disabled':''}>${LJI.menos}</button><output>${n}</output><button type="button" data-ljq="1" data-ljid="${p.id}" aria-label="Pôr 1 no estoque de ${nm}"${b?' disabled':''}>${LJI.mais}</button></div><button type="button" class="ghost" data-ljed="${p.id}">Editar</button></div>
+${LJ.rerr[p.id]?`<p class="lj-err" role="alert">${esc(LJ.rerr[p.id])}</p>`:''}</div>`}
+function vProduto(){const f=LJ.f,e=f.e,src=f.prev||(f.foto&&!f.tira?NUVEM.fotoUrl(f.foto):''),inv=k=>e[k]?' aria-invalid="true" aria-describedby="lje'+k+'"':'',msg=k=>`<p class="lj-err" id="lje${k}">${esc(e[k]||'')}</p>`;
+app.innerHTML=`<h2>${f.id?'Editar produto':'Novo produto'}</h2><form id="ljf" class="card" novalidate style="padding-top:2px">
+<label for="ljnome">Nome</label><input id="ljnome" type="text" maxlength="80" autocomplete="off" autocapitalize="sentences" placeholder="Ex.: Pomada matte" value="${esc(f.nome)}"${inv('nome')}>${msg('nome')}
+<label for="ljdesc">Descrição <span class="opc">(opcional)</span></label><textarea id="ljdesc" maxlength="300" rows="3" autocapitalize="sentences" placeholder="Ex.: Fixação forte, efeito seco. 120 g.">${esc(f.descricao)}</textarea>
+<div class="two"><div><label for="ljpreco">Preço (R$)</label><input id="ljpreco" type="text" inputmode="decimal" autocomplete="off" placeholder="35,90" value="${esc(f.preco)}"${inv('preco')}>${msg('preco')}</div>
+<div><label for="ljest">Estoque</label><input id="ljest" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="${esc(f.estoque)}"${inv('est')}>${msg('est')}</div></div>
+<label class="tg" for="ljativo"><span><b>Mostrar no site</b><small id="ljativot">${f.ativo?'Os clientes veem e podem comprar.':'Fica escondido do site.'}</small></span><input id="ljativo" type="checkbox" class="sw" role="switch"${f.ativo?' checked':''}></label>
+<span class="lbl">Foto <span class="opc">(opcional)</span></span>
+<div class="foto"><div class="th">${src?`<img src="${esc(src)}" alt="Foto do produto">`:LJI.jar}</div><div class="fbt"><label class="ghost" for="ljfoto">${src?'Trocar foto':'Escolher foto'}</label><input id="ljfoto" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">${src?'<button type="button" class="ghost" id="ljtira">Tirar foto</button>':''}</div></div>
+<p class="err" id="ljerr" role="alert" style="margin-top:12px;min-height:0">${esc(f.msg||'')}</p>
+<button class="cta" type="submit" style="margin-top:6px"${f.salvando?' disabled':''}>${f.salvando?'Salvando…':'Salvar'}</button>
+<button class="ghost" type="button" id="ljcancel" style="width:100%;margin-top:10px"${f.salvando?' disabled':''}>Cancelar</button>
+${f.id?`<button type="button" class="danger ljtrash" id="ljapaga"${f.salvando?' disabled':''}>Apagar produto</button>`:''}</form>`}
+function ljAbre(p){LJ.f=p?{id:p.id,nome:p.nome||'',descricao:p.descricao||'',preco:precoTxt(p.preco),estoque:String(Math.max(0,+p.estoque||0)),ativo:p.ativo!==false,foto:p.foto||null,ordem:p.ordem,file:null,prev:'',tira:false,e:{},msg:''}
+:{id:null,nome:'',descricao:'',preco:'',estoque:'',ativo:true,foto:null,ordem:(LJ.p||[]).reduce((m,x)=>Math.max(m,+x.ordem||0),0)+1,file:null,prev:'',tira:false,e:{},msg:''};
+vProdutos();scrollTo({top:0});}
+function ljFecha(){if(LJ.f&&LJ.f.prev)URL.revokeObjectURL(LJ.f.prev);LJ.f=null;vProdutos();scrollTo({top:0})}
+async function ljSalva(){const f=LJ.f,e={};const nome=f.nome.trim(),preco=lerPreco(f.preco),est=f.estoque.trim();
+if(!nome)e.nome='Escreva o nome do produto.';
+if(!f.preco.trim())e.preco='Escreva o preço. Ex.: 35,90';else if(isNaN(preco)||preco<=0)e.preco='Preço inválido. Ex.: 35,90';
+if(!est)e.est='Escreva quantos tem. Ex.: 10';else if(!/^\d{1,5}$/.test(est))e.est='Só números. Ex.: 10';
+f.e=e;f.msg='';const k=Object.keys(e);if(k.length){vProduto();document.getElementById({nome:'ljnome',preco:'ljpreco',est:'ljest'}[k[0]]).focus();return}
+if(!navigator.onLine){f.msg='Sem internet. Conecte e tente de novo.';vProduto();return}
+f.salvando=true;vProduto();let nova=null;
+if(f.file){nova=await NUVEM.enviarFoto(f.file);if(!nova){f.salvando=false;f.msg='Não deu para enviar a foto. Tente de novo ou salve sem foto.';vProduto();return}}
+const velha=f.foto,foto=nova||(f.tira?null:velha);
+const r=await NUVEM.salvarProduto({id:f.id||undefined,nome,descricao:f.descricao,preco,estoque:+est,ativo:f.ativo,foto,ordem:f.ordem});
+if(!r){if(nova)NUVEM.apagarFoto(nova);f.salvando=false;f.msg='Não deu para salvar. Tente de novo.';vProduto();return}
+if(velha&&velha!==foto)NUVEM.apagarFoto(velha);
+const L=LJ.p||(LJ.p=[]),i=L.findIndex(x=>x.id===r.id);if(i<0)L.push(r);else L[i]=r;
+LJ.pmsg=f.id?'Produto salvo.':'Produto criado.';if(f.prev)URL.revokeObjectURL(f.prev);LJ.f=null;vProdutos();scrollTo({top:0})}
+async function ljEstoque(id,dq){const L=LJ.p||[],p=L.find(x=>String(x.id)===id);if(!p||LJ.busy.has(p.id))return;const n=Math.max(0,(+p.estoque||0)+dq);if(n===+p.estoque)return;
+const antes=p.estoque;p.estoque=n;LJ.busy.add(p.id);delete LJ.rerr[p.id];vProdutos();
+const r=await NUVEM.salvarProduto(p);LJ.busy.delete(p.id);const q=L.find(x=>x.id===p.id);
+if(r){if(q)Object.assign(q,r)}else{if(q)q.estoque=antes;LJ.rerr[p.id]=navigator.onLine?'Não salvou. Tente de novo.':'Sem internet. Não salvou.'}
+if(S.tab==='produtos'&&!LJ.f){vProdutos();const b=app.querySelector(`[data-ljq="${dq}"][data-ljid="${id}"]`);if(b&&!b.disabled)b.focus({preventScroll:true})}}
+async function ljApaga(t){const f=LJ.f;if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque de novo para apagar';setTimeout(()=>{if(t.isConnected){t.dataset.ok='';t.textContent='Apagar produto'}},4000);return}
+f.salvando=true;f.msg='';vProduto();const ok=await NUVEM.apagarProduto(f.id);
+if(!ok){f.salvando=false;f.msg='Não deu para apagar. Tente de novo.';vProduto();return}
+if(f.foto)NUVEM.apagarFoto(f.foto);LJ.p=(LJ.p||[]).filter(x=>x.id!==f.id);LJ.pmsg='Produto apagado.';ljFecha()}
+
+const LJS={novo:'Novo',separado:'Separado',entregue:'Entregue',cancelado:'Cancelado'};
+const ljQuando=iso=>{const d=new Date(iso);return isNaN(d)?'':`${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function ljWa(o){let d=String(o.fone||'').replace(/\D/g,'');if(!d)return'';if(d.length<=11)d='55'+d;const n=String(o.nome||'').trim().split(/\s+/)[0];
+const m=o.status==='separado'?`Olá ${n}! Seu pedido na Leison Barber Shop está separado. Pode retirar na barbearia.`:o.status==='novo'?`Olá ${n}! Recebi seu pedido na Leison Barber Shop. Aviso quando estiver separado.`:`Olá ${n}!`;
+return'https://wa.me/'+d+'?text='+encodeURIComponent(m)}
+function vPedidos(){const L=LJ.o;let c;
+if(!L)c=LJ.oerr?ljFalha(LJ.oerr,'ljpre'):'<div class="empty">Carregando pedidos…</div>';
+else{const ab=L.filter(o=>o.status==='novo'||o.status==='separado').sort((a,b)=>(a.status==='novo'?0:1)-(b.status==='novo'?0:1)||(a.criado<b.criado?-1:1)),fim=L.filter(o=>o.status!=='novo'&&o.status!=='separado');
+c=(LJ.oerr?ljAviso(LJ.oerr,'ljpre'):'')+(ab.length?ab.map(ljPed).join(''):'<div class="empty">Nenhum pedido aberto agora.</div>')
++(fim.length?`<details class="fins"${LJ.fa?' open':''}><summary>Finalizados (${fim.length})</summary>${fim.map(ljPed).join('')}</details>`:'')}
+const m=LJ.omsg;app.innerHTML=`<h2>Pedidos</h2><p class="note" style="margin-top:0">O cliente paga na barbearia quando vier retirar.</p>${m&&m.ate>Date.now()?`<p class="warn${m.ok?' okmsg':''}" role="status" style="margin:0 0 12px">${esc(m.t)}</p>`:''}${c}`}
+function ljPed(o){const ab=o.status==='novo'||o.status==='separado',b=LJ.obusy.has(String(o.id))?' disabled':'',id=esc(String(o.id)),w=ljWa(o);
+return`<div class="od ${esc(o.status)}"><div class="odh"><b>${esc(o.nome||'Cliente')}</b><span class="tag ${esc(o.status)}">${LJS[o.status]||esc(o.status)}</span></div><span class="odt">${ljQuando(o.criado)}</span>
+<ul class="its">${(o.itens||[]).map(i=>`<li><span>${+i.qtd||1}× ${esc(i.nome)}</span><span>${real((+i.preco||0)*(+i.qtd||1))}</span></li>`).join('')}</ul>
+<div class="tot"><span>Total</span><b>${real(o.total)}</b></div>
+${ab||w?`<div class="acts">${o.status==='novo'?`<button type="button" class="pri" data-ljst="separado" data-ljo="${id}"${b}>Separado</button>`:''}${ab?`<button type="button" class="${o.status==='separado'?'pri':'ghost'}" data-ljst="entregue" data-ljo="${id}"${b}>Entregue</button>`:''}${w?`<a class="wa" href="${w}" target="_blank" rel="noopener">WhatsApp</a>`:''}${ab?`<button type="button" class="danger" data-ljst="cancelado" data-ljo="${id}"${b}>Cancelar</button>`:''}</div>`:''}</div>`}
+async function ljMuda(t){const id=t.dataset.ljo,st=t.dataset.ljst;
+if(st==='cancelado'&&t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Toque de novo para cancelar';setTimeout(()=>{if(t.isConnected){t.dataset.ok='';t.textContent='Cancelar'}},4000);return}
+LJ.obusy.add(id);vPedidos();const ok=await NUVEM.mudarPedido(isNaN(+id)?id:+id,st);LJ.obusy.delete(id);
+if(ok){const o=(LJ.o||[]).find(x=>String(x.id)===id);if(o)o.status=st;LJ.omsg={ok:1,ate:Date.now()+8000,t:{separado:'Pedido separado. Avise o cliente no WhatsApp.',entregue:'Pedido entregue.',cancelado:'Pedido cancelado. O estoque voltou.'}[st]};ljBadge((LJ.o||[]).filter(x=>x.status==='novo').length)}
+else LJ.omsg={ate:Date.now()+8000,t:navigator.onLine?'Não deu para atualizar o pedido. Tente de novo.':'Sem internet. Conecte e tente de novo.'};
+vPedidos();ljPedidos()}
+
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(t.id==='ljnovo')ljAbre(null);
+else if(d.ljed){const p=(LJ.p||[]).find(x=>String(x.id)===d.ljed);if(p)ljAbre(p)}
+else if(d.ljq)ljEstoque(d.ljid,+d.ljq);
+else if(t.id==='ljcancel')ljFecha();
+else if(t.id==='ljtira'){const f=LJ.f;if(f.prev)URL.revokeObjectURL(f.prev);f.prev='';f.file=null;f.tira=true;vProduto()}
+else if(t.id==='ljapaga')ljApaga(t);
+else if(t.id==='ljre'){LJ.perr='';vProdutos();ljProdutos()}
+else if(t.id==='ljpre'){LJ.oerr='';vPedidos();ljPedidos()}
+else if(d.ljst)ljMuda(t)});
+app.addEventListener('input',e=>{const f=LJ.f;if(!f||!e.target.closest('#ljf'))return;const id=e.target.id,k={ljnome:'nome',ljdesc:'descricao',ljpreco:'preco',ljest:'estoque'}[id];if(!k)return;f[k]=e.target.value;
+const ek={nome:'nome',preco:'preco',estoque:'est'}[k];if(ek&&f.e[ek]){delete f.e[ek];e.target.removeAttribute('aria-invalid');const m=document.getElementById('lje'+ek);if(m)m.textContent=''}});
+app.addEventListener('change',e=>{const f=LJ.f;if(!f)return;
+if(e.target.id==='ljativo'){f.ativo=e.target.checked;const s=document.getElementById('ljativot');if(s)s.textContent=f.ativo?'Os clientes veem e podem comprar.':'Fica escondido do site.'}
+else if(e.target.id==='ljfoto'&&e.target.files[0]){const fl=e.target.files[0];if(fl.type&&!/^image\//.test(fl.type)){f.msg='Escolha uma imagem.';vProduto();return}if(f.prev)URL.revokeObjectURL(f.prev);f.file=fl;f.prev=URL.createObjectURL(fl);f.tira=false;f.msg='';vProduto()}});
+app.addEventListener('submit',e=>{if(e.target.id!=='ljf')return;e.preventDefault();if(LJ.f&&!LJ.f.salvando)ljSalva()});
+app.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('fins'))LJ.fa=e.target.open},true);
 render();
 window.AG_recuperar=()=>{S.rec=true;S.lmsg='';render()};
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='esq'){const m=document.getElementById('lemail');if(m)S.lemail=m.value;S.esq=true;S.lmsg='';render()}else if(t.id==='volta'){S.esq=false;S.lmsg='';render()}});

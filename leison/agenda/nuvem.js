@@ -82,5 +82,23 @@ async function cliSair(){await sb.auth.signOut()}
 async function pagar(item){try{const{data,error}=await sb.functions.invoke('pagar',{body:{agenda:ID,item}});if(data&&data.url)return{url:data.url};
 let e='erro';try{const j=error&&error.context&&await error.context.json();if(j&&j.erro)e=j.erro}catch(x){}return{erro:e}}catch(e){return{erro:'erro'}}}
 
-return{pagar,cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,esqueci,emRecuperacao:()=>rec,fimRecuperacao:()=>{rec=false},sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
+// ---- loja (produtos e pedidos). Preço e estoque são conferidos no servidor (fazer_pedido).
+const BK='produtos';
+const fotoUrl=f=>f?sb.storage.from(BK).getPublicUrl(f).data.publicUrl:'';
+async function produtos(){const{data,error}=await sb.from('produtos').select('*').eq('agenda',ID).order('ordem').order('id');return error?null:data}
+async function salvarProduto(p){const v={nome:String(p.nome||'').trim().slice(0,80),descricao:String(p.descricao||'').trim().slice(0,300),preco:Math.max(0,+p.preco||0),estoque:Math.max(0,Math.floor(+p.estoque||0)),ativo:p.ativo!==false,foto:p.foto||null,ordem:+p.ordem||0};
+const q=p.id?sb.from('produtos').update(v).eq('id',p.id):sb.from('produtos').insert({...v,agenda:ID});const{data,error}=await q.select().single();return error?null:data}
+async function apagarProduto(id){const{error}=await sb.from('produtos').delete().eq('id',id);return!error}
+// diminui a foto no aparelho (até 900px, JPEG) antes de enviar
+function encolher(file){return new Promise((ok,no)=>{const img=new Image(),u=URL_.createObjectURL(file);img.onload=()=>{const m=900,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL_.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82)};img.onerror=()=>{URL_.revokeObjectURL(u);no()};img.src=u})}
+const URL_=window.URL;
+async function enviarFoto(file){try{const b=await encolher(file);const nome=ID+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';const{error}=await sb.storage.from(BK).upload(nome,b,{contentType:'image/jpeg',cacheControl:'31536000'});return error?null:nome}catch(e){return null}}
+async function apagarFoto(f){if(f)await sb.storage.from(BK).remove([f])}
+async function pedidosLoja(){const{data,error}=await sb.from('pedidos').select('*').eq('agenda',ID).order('criado',{ascending:false}).limit(60);return error?null:data}
+async function mudarPedido(id,st){const{data,error}=await sb.rpc('mudar_pedido',{p_id:id,p_status:st});return!error&&data===true}
+async function fazerPedido(itens){try{const{data,error}=await sb.rpc('fazer_pedido',{p_agenda:ID,p_itens:itens});return error?{erro:'rede'}:data}catch(e){return{erro:'rede'}}}
+async function meusPedidos(){const{data:s}=await sb.auth.getSession();const u=s&&s.session&&s.session.user;if(!u)return[];const{data,error}=await sb.from('pedidos').select('*').eq('cliente',u.id).order('criado',{ascending:false}).limit(20);return error?[]:data}
+async function cancelarPedido(id){const{data,error}=await sb.rpc('cancelar_pedido',{p_id:id});return!error&&data===true}
+
+return{fotoUrl,produtos,salvarProduto,apagarProduto,enviarFoto,apagarFoto,pedidosLoja,mudarPedido,fazerPedido,meusPedidos,cancelarPedido,pagar,cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,esqueci,emRecuperacao:()=>rec,fimRecuperacao:()=>{rec=false},sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
 })();
