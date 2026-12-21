@@ -455,7 +455,7 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
 let VIEW='agendar';
-function cortes(){const g=L=>`<div class="gal">${L.map(x=>`<a href="${esc(x.link||'https://www.instagram.com/nobrestudiob_/')}" target="_blank" rel="noopener"><img src="fotos/${esc(x.f)}" alt="${esc(x.t)}" loading="lazy" width="388" height="407"><span>${esc(x.t)}</span></a>`).join('')}</div>`;
+function cortes(){const g=L=>`<div class="gal">${L.map(x=>`<a href="${esc(x.link||'https://www.instagram.com/nobrestudiob_/')}" target="_blank" rel="noopener"><img src="fotos/${esc(x.f)}" alt="${esc(x.t)}" loading="lazy" width="720" height="900"><span>${esc(x.t)}</span></a>`).join('')}</div>`;
 app.innerHTML=`<h2>Cortes recentes</h2>${g(CORTES)}<h2>O espaço</h2><p class="note" style="margin-top:0">R. Padre Augusto, 1, Centro, Santo Cristo-RS.</p>${g(ESPACO)}
 <p style="margin-top:18px"><a class="btn btn-line" href="https://www.instagram.com/nobrestudiob_/" target="_blank" rel="noopener">Ver mais no @nobrestudiob_</a></p>`}
 document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;if(VIEW==='loja'&&LST==='ok')LST='lista';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});

@@ -306,95 +306,106 @@ header{background:linear-gradient(100deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.86) 50%,
 .pz-add,h2 em{background:#c9a24b;color:#0b0b0b}
 .big{color:#faf8f3!important}.big span:nth-child(3){color:#c9a24b}.big span:nth-child(3) em,.big em{color:#c9a24b}
 .marq .sep{background:#c9a24b}.marq b{color:#e3c27a}
-/* ===== PRÉVIA: identidade Nobre's — espelho com luz, ripado, prata com filete dourado ===== */
-:root{--ouro:#c9a24b;--led:#f1d38a;--prata:linear-gradient(176deg,#ffffff 0%,#d9dbdc 38%,#9fa3a6 52%,#eceeee 70%,#b8bbbd 100%);--tile:#050505;--paper:#0f0f10;--line:#232325}
-html,body{background:#050505}
-body{background:radial-gradient(900px 420px at 80% -120px,rgba(241,211,138,.10),transparent 70%),#050505}
+/* ===== PRÉVIA "VITRINE": a esquina de vidro mostrando o trabalho ===== */
+:root{--ouro:#c9a24b;--led:#f1d38a;--tile:#050505;--paper:#0f0f10;--line:#232325}
+html,body{background:#050505}body{background:#050505}
 ::selection{background:var(--ouro);color:#000}
-/* topo: parede ripada com luz de teto */
-header{background:#070707!important;overflow:hidden}
-header::before{display:none}
-.ripado{position:absolute;inset:0;z-index:-1;background:
- linear-gradient(180deg,rgba(241,211,138,.18),transparent 34%),
- linear-gradient(90deg,#050505 0%,rgba(5,5,5,.92) 46%,rgba(5,5,5,.55) 100%),
- repeating-linear-gradient(90deg,#141414 0 22px,#0b0b0b 22px 24px,#101010 24px 26px,#060606 26px 30px)}
-.ripado::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--led),transparent);box-shadow:0 0 24px 4px rgba(241,211,138,.45);animation:ligar 1.6s .2s steps(1) both}
-@keyframes ligar{0%{opacity:0}12%{opacity:1}18%{opacity:.2}26%{opacity:1}32%{opacity:.4}40%,100%{opacity:1}}
-.barb-btn{right:16px!important;border-color:#2c2c2e!important;background:rgba(5,5,5,.7)!important}
-.hin{padding-right:20px!important}
-.kick{display:flex;align-items:center;gap:10px;margin:0 0 14px!important;font:700 12px/1 var(--text);letter-spacing:.28em;text-transform:uppercase;color:var(--ouro)!important}
-.kick i{width:6px;height:6px;background:var(--ouro);transform:rotate(45deg)}
-.hl{position:relative}
-.big{font-size:clamp(82px,25vw,168px)!important;line-height:.8!important;letter-spacing:-.01em!important}
-.big span{background:var(--prata);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-stroke:1.2px rgba(201,162,75,.95);filter:drop-shadow(0 6px 22px rgba(0,0,0,.6))}
-.big span:nth-child(2){animation-delay:.12s}
-.big em{color:var(--ouro)!important;-webkit-text-stroke:0;font-style:normal}
-.big span:nth-child(2) em{-webkit-text-fill-color:var(--ouro)}
-.lema{position:relative;margin:6px 0 0!important;font:400 clamp(34px,9vw,52px)/1 'Great Vibes',cursive;color:var(--led)!important;text-shadow:0 0 18px rgba(241,211,138,.35);transform:rotate(-4deg);transform-origin:left;animation:up .9s .35s var(--ease) both}
-#sub{margin-top:18px!important}
-.info{color:#9a9a9c!important}
-.links a{border-color:#2c2c2e!important;background:rgba(255,255,255,.03)!important}
-/* espelho com fita de LED */
-.espelho{margin:26px 0 0;position:relative;animation:up 1s .3s var(--ease) both}
-.vidro{position:relative;aspect-ratio:4/3.2;border-radius:22px;overflow:hidden;background:#0b0b0b;border:9px solid #0d0d0d;outline:1px solid #262628;box-shadow:0 30px 70px -30px #000}
-.vidro::after{content:"";position:absolute;inset:10px;border-radius:13px;pointer-events:none;box-shadow:0 0 0 2px var(--led),0 0 14px 2px rgba(241,211,138,.75),inset 0 0 26px rgba(241,211,138,.35);animation:ligar 1.6s .5s steps(1) both}
-.vidro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease,transform 6s ease}
-.vidro img.off{opacity:0;transform:scale(1.06)}
-.espelho figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;font-size:13px;color:#8a8a8c;letter-spacing:.18em;text-transform:uppercase}
-.espelho figcaption b{font:800 20px/1 var(--display);letter-spacing:.02em;color:#f2efe8}
-/* faixa */
-.marq{background:#0a0a0a!important;border-color:#1a1a1b!important}
-.marq b{color:#f2efe8!important}.marq .sep{background:var(--ouro)!important}
+header.vit{position:relative;min-height:94svh;display:flex;align-items:flex-end;background:#050505!important;overflow:hidden;isolation:isolate}
+header.vit::before,header.vit::after{display:none!important}
+.mosaico{position:absolute;inset:-4% -2%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;z-index:-3;transform:rotate(-6deg) scale(1.12);opacity:.95}
+.mosaico .col{overflow:hidden}
+.mosaico .col>div{display:flex;flex-direction:column;gap:8px;animation:sobe 46s linear infinite}
+.mosaico .col.rev>div{animation-direction:reverse;animation-duration:54s}
+.mosaico img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;filter:saturate(1.05) contrast(1.05)}
+.mosaico .col:nth-child(4){display:none}
+@keyframes sobe{to{transform:translateY(-50%)}}
+header.vit .vidro{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,.55) 40%,rgba(5,5,5,.93) 72%,#050505 100%)}
+header.vit .vidro::after{content:"";position:absolute;inset:-50% -100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 47%,rgba(255,255,255,.04) 50%,transparent 53%,rgba(255,255,255,.07) 58%,transparent 61%);animation:reflexo 7s 1s ease-in-out infinite}
+@keyframes reflexo{0%{transform:translateX(-35%)}55%,100%{transform:translateX(35%)}}
+.barb-btn{right:16px!important;top:16px!important;border-color:rgba(255,255,255,.25)!important;background:rgba(5,5,5,.55)!important}
+.hin{position:relative;width:100%;max-width:1240px!important;margin:auto;padding:110px 20px 34px!important;display:block!important}
+.decal{position:absolute;top:16px;left:20px;display:flex;align-items:center;gap:10px;animation:up .8s var(--ease) both}
+.decal img{width:54px;height:54px;mix-blend-mode:screen}
+.decal span{font:800 22px/1 var(--display);letter-spacing:.1em;color:#fff}
+.decal small{display:block;font:600 9.5px/1 var(--text);letter-spacing:.24em;text-transform:uppercase;color:#d7d7d7;margin-top:5px}
+.chip{margin:0 0 14px!important;background:rgba(5,5,5,.6)!important;backdrop-filter:blur(8px)}
+.big{font:900 clamp(92px,30vw,240px)/.78!important;text-transform:uppercase;margin:0!important;letter-spacing:-.02em!important;color:#fff!important}
+.big span{display:block}
+.big .oco{color:transparent!important;-webkit-text-stroke:2px #fff}
+.big em{color:var(--ouro)!important;font-style:normal}
+.lema{margin:14px 0 0!important;font:600 clamp(17px,4.4vw,22px)/1.3 var(--text)!important;color:#f2efe8!important;max-width:30ch}
+.acoes{margin-top:22px;display:grid;gap:10px;max-width:520px}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;border-radius:999px;font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:#140e02;background:linear-gradient(180deg,#f3d995,#c9a24b 60%,#a9852f);box-shadow:0 18px 40px -14px rgba(241,211,138,.6);transition:transform .25s var(--ease)}
+.go svg{width:24px;height:24px;transition:transform .3s var(--ease)}.go:hover svg{transform:translateX(5px)}.go:active{transform:scale(.97)}
+.acoes .links{margin:0!important;max-width:none}
+.links a{border-color:rgba(255,255,255,.22)!important;background:rgba(5,5,5,.55)!important;backdrop-filter:blur(8px)}
+#sub{display:none}
+.info{margin-top:16px!important;color:#b9b9bb!important}
+.selo{position:absolute;right:-26px;top:84px;width:150px;height:150px;z-index:1;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+.selo text{font:800 15.5px var(--display);letter-spacing:.18em;fill:#fff}
+.selo .gira{transform-origin:100px 100px;animation:gira 16s linear infinite}
+.selo circle{fill:#050505}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* faixa gigante */
+.marq{background:var(--ouro)!important;border:0!important;-webkit-mask:none!important;mask:none!important}
+.marq div{font-size:30px!important;padding:14px 0!important;color:#140e02!important;animation-duration:22s!important}
+.marq b{color:#140e02!important}.marq span{color:transparent;-webkit-text-stroke:1.2px #140e02}
+.marq .sep{background:#140e02!important}
 /* abas */
-.vtabs{background:rgba(5,5,5,.8)!important}
+.vtabs{background:rgba(5,5,5,.85)!important}
 .vtabs .ind{background:linear-gradient(180deg,#ecd08a,#b8913f)!important;box-shadow:0 0 18px rgba(241,211,138,.35)!important}
 .vtabs button[aria-pressed=true]{color:#120d02!important}
-/* passos */
-h2 em{color:var(--ouro)!important}
+h2 em{background:none!important;padding:0!important;color:var(--ouro)!important;font:800 26px/1 var(--display)!important}
+h2{font-size:34px!important}
 .opt.sel,.seg2 .opt.sel{background:#121212!important;color:#f7f3ea!important;border-color:var(--led)!important;box-shadow:0 0 0 1px var(--led),0 0 22px -2px rgba(241,211,138,.55),inset 0 0 18px rgba(241,211,138,.12)!important}
 .opt.sel span,.opt.sel i{color:#d8c08a!important}
 .grid .opt.sel::after{border-color:var(--led)!important;background-color:var(--ouro)!important}
 .seg2 .opt.sel{background:#1a1a1a!important}
-.cta{background:linear-gradient(180deg,#efd590,#c9a24b 55%,#a9852f)!important;color:#140e02!important;box-shadow:0 0 0 1px rgba(255,236,180,.4) inset,0 14px 34px -12px rgba(241,211,138,.5)!important}
+.cta{background:linear-gradient(180deg,#efd590,#c9a24b 55%,#a9852f)!important;color:#140e02!important;box-shadow:0 14px 34px -12px rgba(241,211,138,.5)!important}
 .cta:disabled{background:#1c1c1d!important;color:#5d5d60!important;box-shadow:none!important}
-.tk-card{border-color:#2a2414!important;box-shadow:0 0 0 1px rgba(241,211,138,.12),0 30px 60px -30px #000!important}
 .tk-card h3{color:var(--led)!important}
-/* galeria = espelhos */
-.gal a{border:6px solid #0d0d0d!important;outline:1px solid #222;border-radius:18px!important;transition:box-shadow .4s}
-.gal a:hover{box-shadow:0 0 0 2px var(--led),0 0 24px rgba(241,211,138,.45)}
-.gal span{background:rgba(5,5,5,.8)!important;border:1px solid rgba(241,211,138,.35)}
-/* rodapé */
-.foot{background:repeating-linear-gradient(90deg,#0b0b0b 0 22px,#080808 22px 26px);border-top:1px solid #1a1a1b}
+.gal a{border-radius:14px!important;border:0!important;transition:transform .4s var(--ease),box-shadow .4s}
+.gal a:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--led),0 18px 40px -16px rgba(241,211,138,.5)}
+.gal span{background:rgba(5,5,5,.8)!important}
 .foot .who b{color:var(--led)!important}
 @media (min-width:1024px){
-.hin{grid-template-columns:minmax(0,1fr) 440px!important;padding:56px 48px 64px!important}
-.big{font-size:clamp(130px,13vw,190px)!important}
-.espelho{margin:0}
-.vidro{aspect-ratio:3/3.8}
-.barb-btn{right:48px!important}
+header.vit{min-height:100vh}
+.mosaico{grid-template-columns:repeat(4,minmax(0,1fr));left:30%;inset:-10% -4% -10% 34%;transform:rotate(-6deg) scale(1.08)}
+.mosaico .col:nth-child(4){display:block}
+header.vit .vidro{background:linear-gradient(90deg,#050505 0%,#050505 30%,rgba(5,5,5,.6) 52%,rgba(5,5,5,.15) 75%,rgba(5,5,5,.35) 100%),linear-gradient(0deg,#050505 0%,transparent 25%)}
+.hin{padding:150px 48px 80px!important}
+.decal{top:28px;left:48px}.decal img{width:64px;height:64px}
+.big{font-size:clamp(150px,15vw,230px)!important}
+.acoes{grid-template-columns:auto 1fr;align-items:center;max-width:720px}.go{padding:0 34px}
+.selo{right:auto;left:min(50vw,620px);top:auto;bottom:120px;width:190px;height:190px}
+.barb-btn{right:48px!important;top:30px!important}
+.marq div{font-size:40px!important}
 }
-@media (prefers-reduced-motion:reduce){.ripado::after,.vidro::after{animation:none}.vidro img{transition:none}}
-h2 em{background:none!important;padding:0!important;font:800 26px/1 var(--display)!important}
-.kick .loc{white-space:nowrap}
-@media (max-width:560px){.kick{letter-spacing:.2em;font-size:11px}.kick i,.kick .loc{display:none}}
+@media (prefers-reduced-motion:reduce){.mosaico .col>div,.vidro::after,.selo .gira{animation:none}}
+.decal img{mix-blend-mode:normal}
+.big{font-size:clamp(96px,31vw,240px)!important}
+@media (max-width:1023px){header.vit{min-height:0}.hin{padding:170px 20px 30px!important}
+.selo{right:8px;top:62px;width:118px;height:118px}}
+@media (min-width:1024px){.selo{left:560px;top:150px;bottom:auto;width:170px;height:170px}}
 </style>
 
 </head>
 <body>
-<header><div class="ripado" aria-hidden="true"></div><a class="barb-btn" href="../agenda/">Área do barbeiro</a><div class="hin">
-<div class="hl">
-<div class="top"><img class="logo" src="../logo.png" width="500" height="500" alt=""><p class="chip" id="aberto"><i></i><span>Seg a sáb</span></p></div>
+<header class="vit"><div class="mosaico" aria-hidden="true"><div class="col"><div><img src="../fotos/fade.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/luzes.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/franja.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/fade.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/luzes.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/franja.jpg" alt="" width="720" height="900" loading="eager"></div></div><div class="col rev"><div><img src="../fotos/ruivo.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/social.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/barba.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/ruivo.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/social.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/barba.jpg" alt="" width="720" height="900" loading="eager"></div></div><div class="col"><div><img src="../fotos/degrade.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/texturizado.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/topete.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/degrade.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/texturizado.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/topete.jpg" alt="" width="720" height="900" loading="eager"></div></div><div class="col rev"><div><img src="../fotos/trabalho.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/navalha.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/equipe.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/trabalho.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/navalha.jpg" alt="" width="720" height="900" loading="eager"><img src="../fotos/equipe.jpg" alt="" width="720" height="900" loading="eager"></div></div></div><div class="vidro" aria-hidden="true"></div>
+<a class="barb-btn" href="../agenda/">Área do barbeiro</a>
+<div class="hin"><div class="hl">
+<div class="decal"><img src="../logo-t.png" width="500" height="500" alt=""><span>NOBRΞ'S<small>Studio &amp; Barbearia</small></span></div>
+<p class="chip" id="aberto"><i></i><span>Seg a sáb</span></p>
 <h1 class="sr">Nobre's Studio &amp; Barbearia · Barbearia em Santo Cristo-RS</h1>
-<p class="kick">Studio &amp; Barbearia <i></i> <span class="loc">Santo Cristo · RS</span></p>
-<p class="big" aria-label="Seja nobre."><span>Seja</span><span>nobre<em>.</em></span></p>
-<p class="lema">Transformando estilos</p>
+<p class="big" aria-label="Seja nobre."><span class="oco">Seja</span><span>nobre<em>.</em></span></p>
+<p class="lema">Transformando estilos, valorizando você.</p>
+<div class="acoes"><a class="go" href="#agendar">Agendar agora<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="links"><a class="btn wa" href="https://wa.me/5555984080781" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2.4 2.3 4.6 5 5.2l1.2-1.2-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>WhatsApp</a><a class="btn" href="https://share.google/tTbT2igfr2IvM7xj3" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a></div></div>
 <p id="sub">Agende seu horário em 1 minuto.</p>
 <p class="info">R. Padre Augusto, 1 · Centro · Santo Cristo-RS<br><span id="horas">Seg a sáb 9h–19h</span> · Castilhos e Daniel</p>
-<div class="links"><a class="btn wa" href="https://wa.me/5555984080781" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2.4 2.3 4.6 5 5.2l1.2-1.2-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>WhatsApp</a><a class="btn" href="https://share.google/tTbT2igfr2IvM7xj3" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a></div>
-</div>
-<figure class="espelho"><div class="vidro"><img id="esp-a" src="../fotos/fade.jpg" alt="Corte feito na Nobre's" width="388" height="407"><img id="esp-b" src="../fotos/luzes.jpg" alt="" width="388" height="407"></div><figcaption><span>Na cadeira</span><b id="esp-t">Mullet com fade</b></figcaption></figure>
-</div></header>
-
+</div></div>
+<svg class="selo" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><g class="gira"><text><textPath href="#sc">SEJA NOBRE ✦ SANTO CRISTO ✦ SEJA NOBRE ✦ SANTO CRISTO ✦ </textPath></text></g><image href="../logo-t.png" x="55" y="55" width="90" height="90"/></svg>
+</header><span id="agendar"></span>
 <div class="marq" aria-hidden="true"><div></div></div>
 <nav class="vtabs" aria-label="Seções"><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="loja" aria-pressed="false">Produtos</button><button type="button" data-view="cortes" aria-pressed="false">Cortes</button><button type="button" data-view="conta" aria-pressed="false">Minha conta</button></div></nav>
 <main id="app" aria-live="polite"></main>
@@ -531,7 +542,7 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
 let VIEW='agendar';
-function cortes(){const g=L=>`<div class="gal">${L.map(x=>`<a href="${esc(x.link||'https://www.instagram.com/nobrestudiob_/')}" target="_blank" rel="noopener"><img src="../fotos/${esc(x.f)}" alt="${esc(x.t)}" loading="lazy" width="388" height="407"><span>${esc(x.t)}</span></a>`).join('')}</div>`;
+function cortes(){const g=L=>`<div class="gal">${L.map(x=>`<a href="${esc(x.link||'https://www.instagram.com/nobrestudiob_/')}" target="_blank" rel="noopener"><img src="../fotos/${esc(x.f)}" alt="${esc(x.t)}" loading="lazy" width="720" height="900"><span>${esc(x.t)}</span></a>`).join('')}</div>`;
 app.innerHTML=`<h2>Cortes recentes</h2>${g(CORTES)}<h2>O espaço</h2><p class="note" style="margin-top:0">R. Padre Augusto, 1, Centro, Santo Cristo-RS.</p>${g(ESPACO)}
 <p style="margin-top:18px"><a class="btn btn-line" href="https://www.instagram.com/nobrestudiob_/" target="_blank" rel="noopener">Ver mais no @nobrestudiob_</a></p>`}
 document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;if(VIEW==='loja'&&LST==='ok')LST='lista';document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});
@@ -668,10 +679,7 @@ S.cmsg=q==='ok'?'Pagamento recebido! Pode levar alguns minutos para aparecer com
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
-<script>{const L=(typeof CORTES!=='undefined'?CORTES:[]).filter(x=>x.f),a=document.getElementById('esp-a'),b=document.getElementById('esp-b'),t=document.getElementById('esp-t');
-if(L.length>1&&a&&b){let i=0,front=a,back=b;back.classList.add('off');
-const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-setInterval(()=>{i=(i+1)%L.length;back.src='../fotos/'+L[i].f;back.onload=()=>{back.classList.remove('off');front.classList.add('off');t.textContent=L[i].t;[front,back]=[back,front]}},red?6000:3600)}}
+<script>document.querySelector('.go')?.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('.vtabs');t.querySelector('[data-view=agendar]')?.click();t.scrollIntoView({behavior:'smooth'})});
 </script>
 </body>
 </html>
