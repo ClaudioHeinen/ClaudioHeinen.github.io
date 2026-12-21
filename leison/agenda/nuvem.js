@@ -4,7 +4,8 @@
 window.NUVEM=(()=>{
 const URL='https://toikmybvgeovxrmzhbgf.supabase.co',CHAVE='sb_publishable_pXb41W4AlE0A-tSskAWNeg_PfsyG3lh';
 const ID='leison',EMAIL='leison@agenda-leison.invalid';
-const sb=supabase.createClient(URL,CHAVE);
+// site do cliente e área do barbeiro guardam a sessão em lugares diferentes
+const sb=supabase.createClient(URL,CHAVE,window.AG_PUB?{auth:{storageKey:'leison-cliente-auth'}}:{});
 const K=AG.KEY,SUJO=K+'-sujo',REV=K+'-rev',RAW=K+'-raw';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 let logado=false,timer=null,subindo=false,estado='';const ouvintes=[];
@@ -40,8 +41,13 @@ else if(data.atualizado!==ls.get(REV)){ls.set(REV,data.atualizado);trocaLocal(da
 await trazerReservas();aviso('salvo')}
 catch(e){aviso('offline')}}
 
+// desmarcações feitas pelos clientes saem da agenda e viram aviso
+async function trazerCancel(){const{data,error}=await sb.from('cancelamentos').select('id,item_id,texto').eq('agenda',ID);if(error||!data||!data.length)return false;
+const ids=new Set(data.map(c=>Number(c.item_id)));AG.db.avulsos=AG.db.avulsos.filter(a=>!ids.has(Number(a.id)));
+AG.db.avisos=(AG.db.avisos||[]).concat(data.map(c=>({t:c.texto,em:Date.now()})));AG.save();await subir();
+if(!ls.get(SUJO))await sb.from('cancelamentos').delete().in('id',data.map(c=>c.id));return true}
 // reservas feitas pelo site entram na agenda
-async function trazerReservas(){const{data,error}=await sb.from('reservas_site').select('id,item').eq('agenda',ID);if(error||!data||!data.length)return;
+async function trazerReservas(){const mudou=await trazerCancel();if(mudou&&window.render)window.render();const{data,error}=await sb.from('reservas_site').select('id,item').eq('agenda',ID);if(error||!data||!data.length)return;
 const tem=new Set(AG.db.avulsos.map(a=>a.id));for(const r of data)if(!tem.has(r.item.id))AG.db.avulsos.push(r.item);
 AG.save();await subir();if(!ls.get(SUJO)){await sb.from('reservas_site').delete().in('id',data.map(r=>r.id))}
 if(window.render)window.render()}
@@ -53,7 +59,17 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ---- site público
 async function publico(){try{const{data,error}=await sb.rpc('agenda_publica',{p_id:ID});if(error||!data||!data.config)return;
 const raw=JSON.stringify(data);if(raw!==ls.get(RAW)){ls.set(RAW,raw);trocaLocal(data)}else if(window.AG_aoMudar)window.AG_aoMudar()}catch(e){}}
-async function reservar(item){try{const{error}=await sb.rpc('reservar',{p_id:ID,p_item:item});return!error}catch(e){return false}}
+async function reservar(item){try{const{error}=await sb.rpc('reservar',{p_id:ID,p_item:item});return error?(/login/.test(error.message)?'login':/muitas/.test(error.message)?'muitas':'erro'):true}catch(e){return'erro'}}
 
-return{entrar,sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
+// ---- conta do cliente (celular + senha). A senha é conferida no servidor, com o mesmo limite de 4 tentativas.
+const emailCli=f=>'c'+String(f).replace(/\D/g,'')+'@'+ID+'.clientes.invalid';
+async function abrir(email,segredo){const r=await sb.auth.signInWithPassword({email,password:segredo});return!r.error}
+async function cliEntrar(fone,senha){const{data,error}=await sb.rpc('entrar',{p_email:emailCli(fone),p_senha:senha});if(error||!data)return{ok:false,erro:true};if(!data.ok)return data;return await abrir(emailCli(fone),data.segredo)?{ok:true}:{ok:false,erro:true}}
+async function cliCriar(nome,fone,senha){const{data,error}=await sb.rpc('criar_conta',{p_agenda:ID,p_nome:nome,p_fone:fone,p_senha:senha});if(error||!data)return{ok:false,erro:'rede'};if(!data.ok)return data;return await abrir(data.email,data.segredo)?{ok:true}:{ok:false,erro:'rede'}}
+async function cliSessao(){const{data}=await sb.auth.getSession();const u=data&&data.session&&data.session.user;return!!(u&&/\.clientes\.invalid$/.test(u.email||''))}
+async function minhas(){const{data,error}=await sb.rpc('minhas_reservas',{p_id:ID});return error?null:data}
+async function desmarcar(id){const{error}=await sb.rpc('desmarcar',{p_id:ID,p_item:id});return error?(/tarde/.test(error.message)?'tarde':'erro'):true}
+async function cliSair(){await sb.auth.signOut()}
+
+return{cliEntrar,cliCriar,cliSessao,minhas,desmarcar,cliSair,entrar,sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
 })();

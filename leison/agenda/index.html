@@ -126,7 +126,8 @@ if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Ent
 if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
-app.innerHTML=`<div class="nav"><button type="button" data-sem="-7" aria-label="Semana anterior">‹</button><strong>${br(dias[0])} a ${br(dias[6])}</strong><button type="button" data-sem="7" aria-label="Próxima semana">›</button></div>
+const AV=db.avisos||[];
+app.innerHTML=`${AV.length?`<div class="warn" role="status" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>${AV.map(v=>esc(v.t)).join("<br>")}</span><button type="button" class="ghost" id="avok">OK</button></div>`:""}<div class="nav"><button type="button" data-sem="-7" aria-label="Semana anterior">‹</button><strong>${br(dias[0])} a ${br(dias[6])}</strong><button type="button" data-sem="7" aria-label="Próxima semana">›</button></div>
 <div class="pular"><label for="irdia">Ir para o dia</label><input id="irdia" type="date" value="${S.dia}"><button type="button" class="ghost" data-sem="28">+1 mês</button></div>
 <div class="row">${dias.map(d=>{const n=doDia(d).length;return`<button type="button" class="opt ${d===S.dia?'sel':''}" aria-pressed="${d===S.dia}" data-dia="${d}"><span>${WDs[parse(d).getDay()]}</span><b>${pad(parse(d).getDate())}/${pad(parse(d).getMonth()+1)}</b><small>${n?n+' marc.':'—'}</small></button>`}).join('')}</div>
 ${S.dia!==today?`<button type="button" class="ghost" data-dia="${today}" style="margin-top:4px">Voltar para hoje</button>`:''}
@@ -264,6 +265,7 @@ else db.avulsos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,dia:f.dia,ho
 save();S.dia=f.dia;S.msg=M==='fixo'?'Cliente fixo atualizado.':M!=='novo'?'Alterações salvas.':(+f.cada?'Cliente fixo marcado para os próximos '+f.meses+' meses.':'Horário marcado.');S.form=null;S.tab='dia';render()}});
 app.addEventListener('change',e=>{if(e.target.closest('#nf')){ler();if(e.target.id!=='nome'&&e.target.id!=='fone')vNovo()}});
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(t.id==='avok'){db.avisos=[];save();render();return}
 if(d.sem){S.dia=addD(S.dia,+d.sem);render()}
 else if(d.dia){S.dia=d.dia;render()}
 else if(d.marcar){S.form={id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:d.marcar,cada:0,meses:12};S.tab='novo';render()}
