@@ -135,7 +135,7 @@ td input{min-height:38px;width:80px}
 .tabs{display:flex;gap:8px;margin-top:10px}
 .tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
-@media (max-width:520px){.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:20px}.card .inf{padding:10px}}
+@media (max-width:520px){.top .row{flex-wrap:nowrap;gap:6px!important}.cartbtn{padding:0 10px;font-size:14px}.logo{font-size:26px}.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:20px}.card .inf{padding:10px}}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
 </style>
 </head>
@@ -143,7 +143,7 @@ td input{min-height:38px;width:80px}
 <div id="loja">
 <header class="top"><div class="wrap">
   <a class="logo" href="#" aria-label="LB.CO, início">LB<span>.</span>CO</a>
-  <div class="row" style="gap:8px"><button class="cartbtn" id="openConta">Entrar</button><button class="cartbtn" id="openCart" aria-label="Abrir carrinho">Carrinho <b id="cnt">0</b></button></div>
+  <div class="row" style="gap:8px"><button class="cartbtn" id="openPainel" hidden>Painel</button><button class="cartbtn" id="openConta">Entrar</button><button class="cartbtn" id="openCart" aria-label="Abrir carrinho">Carrinho <b id="cnt">0</b></button></div>
 </div></header>
 <div class="strip">Frete grátis acima de R$ 299 · Pix com 5% de desconto · Troca grátis em 30 dias</div>
 <section class="hero"><div class="wrap">
@@ -163,7 +163,7 @@ td input{min-height:38px;width:80px}
   </div>
 </main>
 <footer><div class="wrap">
-  <p><b>LB.CO</b> · Santo Cristo-RS</p>
+  <p><b>LB.CO</b> · Santo Cristo-RS · <button class="rm" id="footLoja" style="color:var(--on-dark-2);font-size:14px">Área do lojista</button></p>
   <p>Atendimento pelo WhatsApp, de segunda a sábado, das 8h às 20h.</p>
   <p><a id="insta" target="_blank" rel="noopener">Siga no Instagram</a> para ver os lançamentos primeiro.</p>
 </div></footer>
@@ -430,11 +430,13 @@ const me=()=>S.cli.find(c=>c.email===localStorage.getItem("lbco_me"))||null;
 async function hash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("lbco:"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function criarConta(d,pw){const c={...d,email:d.email.trim().toLowerCase(),pw:await hash(pw),desde:new Date().toISOString()};S.cli.push(c);save();localStorage.setItem("lbco_me",c.email);contaBtn();return c}
 function prefill(){const c=me();if(!c||ck.nome)return;Object.assign(ck,{nome:c.nome,cpf:c.cpf||"",email:c.email,tel:c.tel||"",cep:c.cep||"",end:c.end||null,num:c.num||""})}
-function contaBtn(){const c=me();$("#openConta").textContent=c?"Minha conta":"Entrar"}
+function contaBtn(){const c=me();$("#openConta").textContent=c?"Minha conta":"Entrar";$("#openPainel").hidden=localStorage.getItem("lbco_ok")!=="1"}
 const meusPed=()=>{const c=me();return c?S.ped.filter(o=>o.cli.email.toLowerCase()===c.email):[]};
 let cmode="login";
 function openConta(m){cmode=me()?"conta":(m||"login");drawConta();if(!$("#dConta").open)$("#dConta").showModal()}
 $("#openConta").addEventListener("click",()=>openConta());
+$("#openPainel").addEventListener("click",()=>{location.hash="#painel"});
+$("#footLoja").addEventListener("click",()=>{if(localStorage.getItem("lbco_ok")==="1")location.hash="#painel";else{cmode="loja";drawConta();$("#dConta").showModal()}});
 function drawConta(err){
  const d=$("#dConta"),c=me();let h;
  const top=t=>`<div class="dh"><h2 id="aTitle">${t}</h2><button class="x" data-x aria-label="Fechar">×</button></div>`;
@@ -444,6 +446,7 @@ function drawConta(err){
   ${err?`<p class="err" role="alert">${esc(err)}</p>`:""}
   <button class="full">Entrar</button>
   <p class="help">Primeira vez aqui? <button type="button" class="rm" data-m="cad" style="font-size:14px;color:var(--ink)">Criar conta</button></p>
+  <p class="help">É o lojista? <button type="button" class="rm" data-m="loja" style="font-size:14px;color:var(--ink)">Entrar no painel da loja</button></p>
   <p class="help muted">Esqueceu a senha? <a href="${waLink("Oi! Esqueci a senha da minha conta na loja.")}" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p></form>`;
  if(cmode==="cad")h=top("Criar conta")+`<form class="db" id="fCad" novalidate>
   <label for="kNome">Nome completo</label><input id="kNome" autocomplete="name" required>
@@ -453,6 +456,11 @@ function drawConta(err){
   ${err?`<p class="err" role="alert">${esc(err)}</p>`:""}
   <button class="full">Criar conta</button>
   <p class="help">Já tem conta? <button type="button" class="rm" data-m="login" style="font-size:14px;color:var(--ink)">Entrar</button></p></form>`;
+ if(cmode==="loja")h=top("Painel da loja")+`<form class="db" id="fLoja" novalidate>
+  <label for="jPw">Senha do lojista</label><input id="jPw" type="password" autocomplete="current-password" required>
+  ${err?`<p class="err" role="alert">${esc(err)}</p>`:""}
+  <button class="full">Entrar no painel</button>
+  <p class="help">É cliente? <button type="button" class="rm" data-m="login" style="font-size:14px;color:var(--ink)">Entrar na sua conta</button></p></form>`;
  if(cmode==="conta"){
   const L=meusPed();
   h=top("Minha conta")+`<div class="db"><p style="margin-top:0"><b>${esc(c.nome)}</b><br><span class="muted">${esc(c.email)}${c.tel?" · "+esc(c.tel):""}</span><br><span class="muted">${c.end?esc(c.end.txt)+(c.num?", nº "+esc(c.num):""):"Endereço: entra sozinho na sua primeira compra."}</span></p>
@@ -468,6 +476,8 @@ function drawConta(err){
  if(cmode==="login")$("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const em=$("#lEmail").value.trim().toLowerCase(),c=S.cli.find(x=>x.email===em);
   if(!c||c.pw!==await hash($("#lPw").value))return drawConta("E-mail ou senha incorretos.");
   localStorage.setItem("lbco_me",c.email);contaBtn();cmode="conta";drawConta()});
+ if(cmode==="loja")$("#fLoja").addEventListener("submit",e=>{e.preventDefault();if($("#jPw").value!==SHOP.senha)return drawConta("Senha errada.");
+  localStorage.setItem("lbco_ok","1");contaBtn();$("#dConta").close();location.hash="#painel"});
  if(cmode==="cad")$("#fCad").addEventListener("submit",async e=>{e.preventDefault();const d={nome:$("#kNome").value.trim(),email:$("#kEmail").value.trim().toLowerCase(),tel:$("#kTel").value.trim()},pw=$("#kPw").value;
   if(!d.nome||!/.+@.+\..+/.test(d.email)||d.tel.replace(/\D/g,"").length<10)return drawConta("Preencha nome, e-mail e WhatsApp.");
   if(pw.length<6)return drawConta("A senha precisa de pelo menos 6 caracteres.");
@@ -487,14 +497,14 @@ $("#dConta").addEventListener("click",e=>{const b=e.target.closest("button");if(
 const STL={pendente:"Aguardando Pix",aguardando:"Aguardando boleto",pago:"Pago",nf:"NF emitida",env:"Enviado",ent:"Entregue"};
 let tab="ped";
 function painel(){
- if(sessionStorage.getItem("lbco_ok")!=="1"){
+ if(localStorage.getItem("lbco_ok")!=="1"){
   $("#adm").innerHTML=`<div class="adm" style="max-width:380px;padding-top:60px"><h1 style="font-size:44px">Painel ${esc(SHOP.nome)}</h1><form id="fLog"><label for="iPw">Senha</label><input id="iPw" type="password" autocomplete="current-password"><p class="err" id="pwErr" hidden role="alert">Senha errada.</p><button class="full">Entrar</button></form><p class="muted"><a href="#">← Voltar para a loja</a></p></div>`;
-  $("#fLog").addEventListener("submit",e=>{e.preventDefault();if($("#iPw").value===SHOP.senha){sessionStorage.setItem("lbco_ok","1");painel()}else $("#pwErr").hidden=false});
+  $("#fLog").addEventListener("submit",e=>{e.preventDefault();if($("#iPw").value===SHOP.senha){localStorage.setItem("lbco_ok","1");painel()}else $("#pwErr").hidden=false});
   $("#iPw").focus();return;
  }
  const pagos=S.ped.filter(o=>!["pendente","aguardando"].includes(o.st)),fat=pagos.reduce((a,o)=>a+o.tot,0);
  const pend=S.ped.filter(o=>o.st==="pago").length,baixo=S.prod.filter(p=>Object.values(p.est).some(v=>v<=2)).length;
- let h=`<div class="adm"><div class="row" style="justify-content:space-between"><h1 style="font-size:44px">Painel ${esc(SHOP.nome)}</h1><a href="#" class="muted">Ver a loja</a></div>
+ let h=`<div class="adm"><div class="row" style="justify-content:space-between"><h1 style="font-size:44px">Painel ${esc(SHOP.nome)}</h1><a href="#" class="cartbtn" style="color:var(--ink);border-color:var(--line);text-decoration:none;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;min-height:44px;font-weight:700">Ver a loja</a></div>
  <div class="kpis"><div><b>${brl(fat)}</b><small>Vendido (pagos)</small></div><div><b>${pagos.length}</b><small>Pedidos pagos</small></div><div><b>${pend}</b><small>Esperando nota e envio</small></div><div><b>${baixo}</b><small>Produtos com estoque baixo</small></div><div><b>${S.cli.length}</b><small>Clientes com conta</small></div></div>
  <div class="tabs" role="group" aria-label="Seção"><button aria-pressed="${tab==="ped"}" data-tab="ped">Pedidos</button><button aria-pressed="${tab==="est"}" data-tab="est">Estoque</button><button aria-pressed="${tab==="at"}" data-tab="at">Respostas prontas</button></div><div style="margin-top:14px">`;
  if(tab==="ped"){
@@ -533,7 +543,7 @@ $("#adm").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.tab){tab=b.dataset.tab;return painel()}
  if(b.dataset.cp){navigator.clipboard&&navigator.clipboard.writeText(RESP[+b.dataset.cp][1]);b.textContent="Copiada";return}
- if(b.id==="sair"){sessionStorage.removeItem("lbco_ok");location.hash="";return}
+ if(b.id==="sair"){localStorage.removeItem("lbco_ok");contaBtn();location.hash="";return}
  if(b.id==="zerar"){S.ped=[];S.cli=[];localStorage.removeItem("lbco_me");contaBtn();S.prod=JSON.parse(JSON.stringify(PROD0));save();renderGrid();return painel()}
  const o=S.ped.find(x=>x.id===b.dataset.o);if(!o)return;
  const a=b.dataset.a;
@@ -545,7 +555,7 @@ $("#adm").addEventListener("click",e=>{
 $("#adm").addEventListener("change",e=>{const i=e.target;if(i.dataset.pe){P(i.dataset.pe).est[i.dataset.t]=Math.max(0,parseInt(i.value)||0);save();renderGrid()}});
 
 /* ===== rotas ===== */
-function route(){const adm=location.hash==="#painel";$("#loja").hidden=adm;$("#wa").hidden=adm;$("#adm").hidden=!adm;if(adm)painel()}
+function route(){const adm=location.hash==="#painel";$("#loja").hidden=adm;$("#wa").hidden=adm;$("#adm").hidden=!adm;if(adm)painel();else contaBtn()}
 addEventListener("hashchange",route);
 renderCats();renderGrid();count();contaBtn();route();
 </script>
