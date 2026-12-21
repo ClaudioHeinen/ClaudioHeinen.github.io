@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leison Barber Shop · Santo Cristo-RS · Agende online</title>
+<meta name="claude:search" content="Site de agendamento da Leison Barber Shop, em Santo Cristo-RS: corte e barba desde 2018. O cliente escolhe o serviço, o dia e o horário e pode pagar online ou na barbearia; o barbeiro vê tudo num painel privado. Visual preto e branco, com o escudo do barbeiro e os machados da marca.">
+<meta name="theme-color" content="#111111">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{--enamel:#141414;--enamel-deep:#000;--tile:#f2efe9;--paper:#fff;--ink:#141414;--ink-2:#4d4943;--line:#dcd5c9;--signal:#e6e6e6;--pole:#b3261e;--on-enamel:#fff;--on-enamel-2:#d3ccc0}
+body{background:var(--tile)}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+header{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:hidden}
+.pole{position:absolute;right:20px;top:18px;bottom:18px;width:22px;border-radius:11px;background:repeating-linear-gradient(135deg,var(--pole) 0 10px,#fff 10px 20px,#1f4fd1 20px 30px,#fff 30px 40px);box-shadow:0 0 0 4px #2a2a2a}
+header{background:#000}.brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}.brand img{width:clamp(150px,42vw,220px);height:auto;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.brand small{display:block;font:600 13px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--signal);white-space:nowrap;margin-top:6px}
+.brand h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:.03em;font-size:clamp(30px,8.5vw,60px)}
+.info{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:var(--on-enamel-2)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links a{min-height:44px;font-size:15px;padding:0 18px}
+.opt i{font-style:normal;color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.35;margin-top:4px}.opt.sel i{color:var(--on-enamel-2)}
+.hin{max-width:960px;margin:auto;padding:26px 64px 26px 20px}
+h1{font-size:clamp(44px,9vw,72px);text-transform:uppercase;margin:0 0 8px;line-height:.92}
+.hin p{margin:0;color:var(--on-enamel-2)}
+main{max-width:960px;margin:auto;padding:12px 16px 64px}
+h2{font-size:30px;text-transform:uppercase;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{background:var(--paper);border:2px solid var(--line);color:var(--ink);text-align:left;padding:14px 16px;border-radius:var(--r);display:flex;flex-direction:column;gap:2px;height:auto;transition:border-color .15s,background-color .15s}
+.opt:hover:not(:disabled){border-color:var(--enamel)}
+.opt b{font-size:17px}.opt span{color:var(--ink-2);font-size:14px;font-weight:500}
+.opt.sel{border-color:var(--enamel);background:var(--enamel);color:var(--on-enamel)}
+.opt.sel span{color:var(--on-enamel-2)}
+.opt:disabled{background:transparent;border-style:dashed;color:#6d807a;cursor:not-allowed;text-decoration:line-through}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.row .opt{flex:none;width:86px;align-items:center;text-align:center;scroll-snap-align:start}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.slots .opt{align-items:center;padding:10px}
+.slots .opt b{font:800 22px/1 var(--display)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+input:focus{border-color:var(--enamel)}
+.cta{background:var(--signal);color:var(--ink);width:100%;font-size:18px;margin-top:22px;min-height:56px;border-radius:999px}
+.cta:disabled{background:#dfe6e3;color:#5f716b;cursor:not-allowed}
+.sum{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:20px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.sum .tot{border-top:1.5px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:19px}
+.pix{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:560px){.pix{grid-template-columns:minmax(0,1fr)}.pix svg{max-width:200px;margin:auto}}
+.pix svg{width:100%;background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--line)}
+.code{font-size:13px;word-break:break-all;background:var(--tile);border:1.5px dashed var(--line);padding:8px 10px;border-radius:8px}
+.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px}
+.ok{background:var(--ok);color:#fff}
+.done{text-align:center;padding:34px 10px}
+.done .big{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+.done .big svg{width:40px;height:40px}
+.done h2{font-size:40px}
+.note{font-size:14px;color:var(--ink-2);margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font:800 clamp(24px,6vw,38px)/1 var(--display);white-space:nowrap}
+.stat span{color:var(--ink-2);font-size:14px}
+.stat.money{background:var(--enamel);border-color:var(--enamel);color:var(--on-enamel)}
+.stat.money span{color:var(--on-enamel-2)}
+.bk{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px}
+.bk.cancel{opacity:.55;border-style:dashed}
+.bk .t{font:800 30px/1 var(--display)}
+.bk .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bk .acts button,.bk .acts a{min-height:42px;font-size:14px;padding:0 14px;border-radius:999px}
+.wa{background:#25d366;color:#06301a;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tile);margin:6px 4px 0 0}
+.tag.p{background:#d6f0e1;color:#0d5b33}.tag.w{background:#fdebc8;color:#7a4700}
+.lock{max-width:380px;margin:40px auto;text-align:center}
+.empty{color:var(--ink-2);padding:20px;text-align:center;background:var(--paper);border-radius:var(--r);border:1.5px dashed var(--line)}
+.err{color:var(--pole);min-height:1.5em;font-weight:600}
+</style>
+
+</head>
+<body>
+<header><div class="pole" aria-hidden="true"></div><div class="hin">
+<div class="brand"><img src="logo.jpg" width="500" height="500" alt=""><div><h1 class="sr">Leison Barber Shop</h1><small>Barbearia · Santo Cristo-RS</small></div></div>
+<p id="sub">Agende seu horário em 1 minuto.</p>
+<div class="info"><span>Precisão, estilo e atitude</span><span>Desde 2018</span><span>Av. Dom Pedro II, 2816, Santo Cristo-RS</span><span>Seg a sáb 8h–20h</span></div>
+<div class="links"><a class="btn wa" href="https://wa.me/5555996026501" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-signal" href="https://search.google.com/local/writereview?placeid=ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">★ Avalie no Google</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">@leison_barber</a><a class="btn btn-line" style="color:#fff" href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">Como chegar</a></div>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<script>
+{
+const SHOP={nome:'Leison Barber Shop',pin:'1234',whats:'5555996026501'};
+const SERV=[{id:'c',n:'Corte de cabelo',p:40,d:30},{id:'b',n:'Barba',p:30,d:30},{id:'cb',n:'Corte e barba',p:65,d:60},{id:'s',n:'Sobrancelha',p:15,d:10},{id:'pf',n:'Combo pai e filho',p:70,d:60}];
+const BARB=[{id:'l',n:'Leison'}];
+const FECHA={1:19,2:19,3:19,4:19,5:19,6:19};// última vaga por dia da semana (seg–sáb, abre 8h, fecha 20h)
+const hrsDe=dia=>{const[y,m,d]=dia.split('-').map(Number);const f=FECHA[new Date(y,m-1,d).getDay()]||0;const r=[];for(let h=8;h<=f;h++){r.push(String(h).padStart(2,'0')+':00');if(h<f)r.push(String(h).padStart(2,'0')+':30')}return r};
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const days=[];{const d=new Date();for(let i=0;days.length<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(FECHA[x.getDay()]&&!(i===0&&d.getHours()>=FECHA[x.getDay()]))days.push(x)}}
+const KEY='leison-demo-v1';
+let mem=null;
+const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
+const save=b=>{mem=b;try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}};
+const seed=()=>{const t=ymd(days[0]);return[
+{id:1,dia:t,hora:'09:30',serv:'cb',barb:'z',nome:'Carlos Souza',fone:'18991112233',pag:'pix',pago:true,st:'ok'},
+{id:2,dia:t,hora:'10:30',serv:'c',barb:'z',nome:'Lucas Oliveira',fone:'18992223344',pag:'local',pago:false,st:'ok'},
+{id:3,dia:t,hora:'14:00',serv:'b',barb:'z',nome:'Rafael Lima',fone:'18993334455',pag:'pix',pago:true,st:'ok'},
+{id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'z',nome:'Pedro Santos',fone:'18994445566',pag:'cartao',pago:true,st:'ok'}]};
+let bks=load()||seed();save(bks);
+let S={step:'escolha',serv:null,barb:'z',dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};
+const hot=window.claude?.hot;
+const snap=()=>hot?.snapshot?.(()=>({...S,auth:false}));
+const app=document.getElementById('app');
+const sv=id=>SERV.find(s=>s.id===id),bb=id=>BARB.find(b=>b.id===id);
+const taken=(dia,barb)=>bks.filter(b=>b.dia===dia&&b.barb===barb&&b.st!=='cancel').map(b=>b.hora);
+const nowPast=(dia,h)=>{const d=new Date();if(dia!==ymd(d))return false;const[hh,mm]=h.split(':').map(Number);return hh*60+mm<=d.getHours()*60+d.getMinutes()};
+const dLabel=s=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d);return WD[x.getDay()]+' '+pad(d)+'/'+pad(m)};
+function qr(seedStr){let h=0;for(const c of seedStr)h=(h*31+c.charCodeAt(0))>>>0;const n=25;let r='';const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)%100};
+const fin=(x,y)=>(x<7&&y<7)||(x>n-8&&y<7)||(x<7&&y>n-8);
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(fin(x,y)){const lx=x<7?x:x-(n-7),ly=y<7?y:y-(n-7);on=lx===0||lx===6||ly===0||ly===6||(lx>1&&lx<5&&ly>1&&ly<5)}else on=rnd()<48;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+return `<svg viewBox="0 0 ${n} ${n}" aria-label="QR code Pix de exemplo" fill="#111">${r}</svg>`}
+function client(){
+const s=S;
+if(s.step==='escolha'){
+const tk=s.barb?taken(s.dia,s.barb):[];
+const ok=s.serv&&s.barb&&s.hora;
+app.innerHTML=`
+<h2>1. Escolha o serviço</h2>
+<div class="grid">${SERV.map(x=>`<button type="button" class="opt ${s.serv===x.id?'sel':''}" aria-pressed="${s.serv===x.id?'true':'false'}" data-serv="${x.id}"><b>${x.n}</b><span>${money(x.p)} · ${x.d} min</span>${x.t?`<i>${x.t}</i>`:''}</button>`).join('')}</div>
+<h2>2. Dia</h2>
+<div class="row">${days.map(d=>{const k=ymd(d);return`<button type="button" class="opt ${s.dia===k?'sel':''}" aria-pressed="${s.dia===k?'true':'false'}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
+<h2>3. Horário</h2>
+${s.barb?`<div class="slots">${hrsDe(s.dia).map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
+<button type="button" class="cta" id="next" ${ok?'':'disabled'}>Continuar</button>`;
+}else if(s.step==='dados'){
+const x=sv(s.serv);
+app.innerHTML=`
+<h2>Seus dados</h2>
+<form id="f">
+<label for="nome">Nome</label><input id="nome" autocomplete="name" required value="${esc(s.nome)}">
+<label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="55 99999-9999" value="${esc(s.fone)}">
+<h2>Como quer pagar?</h2>
+<div class="grid">
+${[['pix','Pix agora','Confirmação na hora'],['cartao','Cartão agora','Crédito ou débito'],['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" aria-pressed="${s.pag===k?'true':'false'}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
+</div>
+<div class="sum"><div><span>${x.n} com ${bb(s.barb).n}</span><span>${money(x.p)}</span></div><div><span>${dLabel(s.dia)} às ${s.hora}</span><span></span></div><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
+<button class="cta" type="submit">${s.pag==='local'?'Confirmar agendamento':'Ir para pagamento'}</button>
+<button class="ghost" type="button" id="back" style="width:100%;margin-top:10px">Voltar</button>
+</form>`;
+}else if(s.step==='pagar'){
+const x=sv(s.serv);
+app.innerHTML=s.pag==='pix'?`
+<h2>Pague com Pix</h2>
+<div class="sum pix">${qr(s.nome+s.hora+s.dia)}<div>
+<p style="margin-top:0">Abra o app do seu banco, escolha <b>Pix &gt; Ler QR code</b> ou use o código abaixo.</p>
+<div class="code">00020126580014br.gov.bcb.pix0136leison-exemplo-demo5204000053039865405${x.p.toFixed(2)}5802BR</div>
+<p><b>${money(x.p)}</b> · ${x.n}, ${dLabel(s.dia)} às ${s.hora}</p></div></div>
+<button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>
+<p class="note">Na versão real, a confirmação chega sozinha pelo Mercado Pago ou Asaas, e o dinheiro cai na conta da barbearia.</p>`:`
+<h2>Pague com cartão</h2>
+<div class="sum"><p style="margin:0">Na versão real aqui abre o checkout seguro do Mercado Pago. Nesta demonstração, nenhum dado de cartão é pedido.</p><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
+<button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>`;
+}else if(s.step==='ok'){
+const b=bks.find(z=>z.id===s.last)||{};const x=sv(b.serv)||SERV[0];
+app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h2 style="margin:0 0 6px">Horário confirmado!</h2>
+<p>${esc(b.nome||'')}, te esperamos ${dLabel(b.dia)} às <b>${b.hora}</b> com ${bb(b.barb).n}.</p>
+<p>${x.n} · ${money(x.p)} · ${b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Pagar na barbearia</span>'}</p>
+<p class="note">Você vai receber um lembrete no WhatsApp no dia anterior e 1 hora antes.</p>
+<button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
+}
+}
+function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),pag:S.pag,pago,st:'ok'});save(bks);S.last=id;S.step='ok';render()}
+function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
+function barber(){
+if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada.</p>
+<form id="lf"><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><p id="err" class="err" role="alert"></p><button class="cta" type="submit">Entrar</button></form></div>`;return}
+const list=bks.filter(b=>b.dia===S.pdia).sort((a,b)=>a.hora.localeCompare(b.hora));
+const act=list.filter(b=>b.st!=='cancel');
+const rec=act.filter(b=>b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
+const pend=act.filter(b=>!b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
+const PL={pix:'Pix',cartao:'Cartão',local:'Na barbearia'};
+app.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><h2 style="margin:0">Agenda</h2><button type="button" class="ghost" id="sair">Sair</button></div>
+<div class="row">${days.map(d=>{const k=ymd(d);const n=bks.filter(b=>b.dia===k&&b.st!=='cancel').length;return`<button type="button" class="opt ${S.pdia===k?'sel':''}" aria-pressed="${S.pdia===k?'true':'false'}" data-pdia="${k}"><span>${WD[d.getDay()]} ${pad(d.getDate())}</span><b>${n}</b></button>`}).join('')}</div>
+<div class="stats" style="margin-top:14px">
+<div class="stat"><b>${act.length}</b><span>agendamentos</span></div>
+<div class="stat money"><b>${money(rec)}</b><span>já recebido</span></div>
+<div class="stat"><b>${money(pend)}</b><span>a receber</span></div></div>
+<h2>${dLabel(S.pdia)}</h2>
+${list.length?list.map(b=>{const x=sv(b.serv);const cls=b.st==='cancel'?'cancel':b.st==='fin'?'fin':b.pago?'paid':'';return`<div class="bk ${cls}">
+<div class="t">${b.hora}</div>
+<div><b>${esc(b.nome)}</b><br>${x.n} · ${bb(b.barb).n} · ${money(x.p)}<br>
+${b.st==='cancel'?'<span class="tag">Cancelado</span>':b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Não pago</span>'}<span class="tag">${PL[b.pag]}</span>${b.st==='fin'?'<span class="tag">Atendido</span>':''}</div>
+${b.st==='cancel'?'':`<div class="acts">
+<a class="wa" href="${waLink(b,'lembrete')}" target="_blank" rel="noopener">Enviar lembrete</a>
+${b.pago?'':`<button type="button" class="ok" data-pay="${b.id}">Marcar pago</button>`}
+${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendido</button>`}
+<button type="button" class="ghost" data-cancel="${b.id}">Cancelar</button></div>`}
+</div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
+<p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
+}
+function render(){const b=location.hash==='#painel';document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
+else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
+else if(t.id==='next'){S.step='dados'}else if(t.id==='back'){S.step='escolha'}
+else if(t.id==='paid'){finish(true);return}else if(t.id==='again'){S={...S,step:'escolha',serv:null,barb:'z',hora:null,nome:'',fone:''}}
+else if(t.id==='sair'){S.auth=false;S.step='escolha';history.replaceState(null,'',location.pathname);}
+else if(d.pdia){S.pdia=d.pdia}
+else if(d.pay){bks.find(b=>b.id==d.pay).pago=true;save(bks)}
+else if(d.fin){bks.find(b=>b.id==d.fin).st='fin';save(bks)}
+else if(d.cancel){bks.find(b=>b.id==d.cancel).st='cancel';save(bks)}
+else return;
+render()});
+app.addEventListener('input',e=>{if(e.target.id==='nome')S.nome=e.target.value;if(e.target.id==='fone')S.fone=e.target.value;snap()});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f'){if(!S.nome.trim()||S.fone.replace(/\D/g,'').length<10){const f=document.getElementById(S.nome.trim()?'fone':'nome');f.focus();f.setCustomValidity('Preencha este campo');f.reportValidity();setTimeout(()=>f.setCustomValidity(''),1500);return}
+if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
+else if(e.target.id==='lf'){if(document.getElementById('pin').value===SHOP.pin){S.auth=true;render()}else document.getElementById('err').textContent='Senha errada.'}});
+addEventListener('hashchange',render);
+const start=d=>{if(d&&d.step)S={...S,...d,auth:false};render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
