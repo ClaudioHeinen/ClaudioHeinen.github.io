@@ -75,14 +75,15 @@ input:focus{border-color:var(--enamel)}
 .err{color:var(--pole);min-height:1.5em;font-weight:600}
 .vtabs{max-width:960px;margin:auto;display:flex;gap:8px;padding:16px 16px 0}.vtabs button{flex:1;background:var(--paper);border:2px solid var(--line);color:var(--ink);border-radius:999px}.vtabs button[aria-pressed=true]{background:var(--enamel);border-color:var(--enamel);color:#fff}
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}.feed .instagram-media{min-width:0!important;width:100%!important;margin:0!important}
+.barb-btn{position:absolute;top:18px;right:56px;z-index:2;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #555;color:#fff;font-size:14px;font-weight:700;text-decoration:none;background:#000}.barb-btn:hover{border-color:#fff}
 </style>
 
 </head>
 <body>
-<header><div class="pole" aria-hidden="true"></div><div class="hin">
+<header><div class="pole" aria-hidden="true"></div><a class="barb-btn" href="agenda/">Área do barbeiro</a><div class="hin">
 <div class="brand"><img src="logo.jpg" width="500" height="500" alt=""><div><h1 class="sr">Leison Barber Shop</h1><small>Barbearia · Santo Cristo-RS</small></div></div>
 <p id="sub">Agende seu horário em 1 minuto.</p>
-<div class="info"><span>Do tradicional ao mais ousado</span><span>Desde 2018</span><span>Av. Dom Pedro II, 2816, Santo Cristo-RS</span><span>Seg a sáb 8h–20h</span></div>
+<div class="info"><span>Do tradicional ao mais ousado</span><span>Desde 2018</span><span>Av. Dom Pedro II, 2816, Santo Cristo-RS</span><span id="horas">Seg a sáb 8h–20h</span></div>
 <div class="links"><a class="btn wa" href="https://wa.me/5555996026501" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-signal" href="https://search.google.com/local/writereview?placeid=ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">★ Avalie no Google</a><a class="btn btn-line" style="color:#fff" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">@leison_barber</a><a class="btn btn-line" style="color:#fff" href="https://www.google.com/maps/place/?q=place_id:ChIJg0Kyeowl-ZQRX1SxNreyaDk" target="_blank" rel="noopener">Como chegar</a></div>
 </div></header>
 <nav class="vtabs" aria-label="Seções"><button type="button" data-view="agendar" aria-pressed="true">Agendar</button><button type="button" data-view="cortes" aria-pressed="false">Cortes recentes</button></nav>
@@ -94,14 +95,14 @@ input:focus{border-color:var(--enamel)}
 const SHOP={nome:'Leison Barber Shop',pin:'1234',whats:'5555996026501'};
 const SERV=AG.SERV;
 const BARB=[{id:'z',n:'Leison'}];
-const FECHA={1:19,2:19,3:19,4:19,5:19,6:19};// última vaga por dia da semana (seg–sáb, abre 8h, fecha 20h)
-const hrsDe=dia=>{const[y,m,d]=dia.split('-').map(Number);const f=FECHA[new Date(y,m-1,d).getDay()]||0;const r=[];for(let h=8;h<=f;h++){r.push(String(h).padStart(2,'0')+':00');if(h<f)r.push(String(h).padStart(2,'0')+':30')}return r};
+
+const hrsDe=dia=>AG.slots(dia);
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const days=[];{const d=new Date();for(let i=0;days.length<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(FECHA[x.getDay()]&&!(i===0&&d.getHours()>=FECHA[x.getDay()]))days.push(x)}}
+const days=[];{const d=new Date();for(let i=0;days.length<8&&i<60;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);const k=ymd(x);if(AG.slots(k).length&&!(i===0&&AG.hm(AG.slots(k).slice(-1)[0])<=d.getHours()*60+d.getMinutes()))days.push(x)}}
 const KEY='leison-demo-v1';
 let mem=null;
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
@@ -210,6 +211,7 @@ function cortes(){app.innerHTML=`<h2>Cortes recentes</h2><div class="feed">${COR
 <p style="margin-top:18px"><a class="btn btn-line" href="https://www.instagram.com/leison_barber/" target="_blank" rel="noopener">Ver mais no @leison_barber</a></p>`;
 if(window.instgrm)instgrm.Embeds.process();else if(!document.getElementById('igjs')){const sc=document.createElement('script');sc.id='igjs';sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc)}}
 document.querySelector('.vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;VIEW=t.dataset.view;document.querySelectorAll('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()});
+document.getElementById('horas').textContent=AG.resumoHoras();
 function render(){if(location.hash==='#painel'){location.replace('agenda/');return}if(VIEW==='cortes'){cortes();return}const b=false;document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto.';b?barber():client();snap()}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
