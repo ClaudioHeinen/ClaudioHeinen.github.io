@@ -431,12 +431,15 @@ if(!o||o.app!=='leison-agenda'||!o.db||!Array.isArray(o.db.fixos)){S.bkmsg='Arqu
 if(!confirm('Trocar a agenda deste aparelho pela cópia de '+new Date(o.em).toLocaleString('pt-BR')+'?'))return;
 localStorage.setItem(AG.KEY,JSON.stringify(o.db));location.reload()};fr.readAsText(e.target.files[0])});
 // ---- Contatos: importar arquivo .vcf (vCard) exportado do iPhone ou Android
+// número salvo do jeito antigo: sem DDD (fica 55, a região da barbearia) ou sem o 9 da frente
+function velho(t){let d=String(t||'').replace(/\D/g,'').replace(/^0+/,'');if(d.length===12&&d.startsWith('55'))d=d.slice(2);
+if(d.length===9&&d[0]==='9')return'55'+d;if(d.length===8&&/[6-9]/.test(d[0]))return'559'+d;if(d.length===10&&/[6-9]/.test(d[2]))return d.slice(0,2)+'9'+d.slice(2);return''}
 function lerVcf(txt){const out=[];const raw=txt.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'');
 for(const card of raw.split(/BEGIN:VCARD/i).slice(1)){let n='',tels=[];
 for(const l of card.split('\n')){const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i).toUpperCase(),v=l.slice(i+1).trim();
 if(/^(ITEM\d+\.)?FN([;:]|$)/.test(k))n=dq(k,v);else if(!n&&/^(ITEM\d+\.)?N([;:]|$)/.test(k)){const p=dq(k,v).split(';');n=[p[1],p[0]].filter(Boolean).join(' ')}
 else if(/^(ITEM\d+\.)?TEL/.test(k))tels.push(v)}
-const f=tels.map(foneOk).find(Boolean);if(n&&f)out.push({n:n.replace(/\\,/g,',').trim(),f})}
+const f=tels.map(t=>foneOk(t)||foneOk(velho(t))).find(Boolean);if(n&&f)out.push({n:n.replace(/\\,/g,',').trim(),f})}
 return out}
 function dq(k,v){if(!/QUOTED-PRINTABLE/.test(k))return v;try{return decodeURIComponent(v.replace(/=\n/g,'').replace(/=([0-9A-F]{2})/gi,'%$1'))}catch(e){return v}}
 function vContatos(){const L=db.contatos||[];const q=tiraA(S.cq||'');const vis=(q?L.filter(c=>tiraA(c.n).includes(q)||c.f.includes(q.replace(/\D/g,'')||'#')):L).slice(0,50);
