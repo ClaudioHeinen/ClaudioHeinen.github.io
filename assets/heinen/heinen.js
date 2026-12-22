@@ -7,7 +7,7 @@ const quero = o => zap(`Olá! Vim pelo site da Heinen & Co. e quero ${o}.`);
 const LOJAS = [
   ["Barbearia", "O cliente escolhe o corte e o horário pelo celular. Você vê quem vem num painel só seu.", "Testar a agenda", "barbearia/"],
   ["Lancheria", "O cliente monta o pedido sozinho, e ele chega pronto na cozinha, com endereço e pagamento.", "Testar o cardápio", "lanches/"],
-  ["Loja de roupas", "Sua vitrine aberta depois que a porta fecha. A peça e o tamanho chegam escolhidos no seu WhatsApp.", "Quero uma loja online", quero("uma loja online")],
+  ["Loja de roupas", "Sua vitrine aberta depois que a porta fecha. A peça e o tamanho chegam escolhidos no seu WhatsApp.", "Testar a loja", "roupas/"],
   ["Salão de beleza", "A cliente escolhe o serviço e marca o horário sem precisar esperar você largar a escova.", "Quero uma agenda online", quero("uma agenda online para o meu salão")],
   ["Pet shop", "Banho e tosa com hora marcada pelo site, sem perder o telefone tocando com o cachorro na banheira.", "Quero para o meu pet shop", quero("um site com agenda para o meu pet shop")],
   ["Oficina", "Quem fica na mão procura no Google. Telefone, horário e endereço certos trazem o carro até você.", "Quero arrumar meu perfil", quero("arrumar o perfil da minha empresa no Google")],
