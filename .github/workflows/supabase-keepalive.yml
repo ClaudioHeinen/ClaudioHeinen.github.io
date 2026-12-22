@@ -19,3 +19,13 @@ jobs:
             -H "apikey: $KEY" -H "Content-Type: application/json" -d '{"p_id":"leison"}')
           echo "HTTP $code"
           test "$code" = "200"
+      - name: Chamar o projeto da Heinen & Co.
+        if: always()
+        env:
+          URL: https://gsbjdurroexafcvglyqg.supabase.co
+          KEY: sb_publishable_kSCYvbNE97ZMebukijLgUQ_bT31Nlbe
+        run: |
+          code=$(curl -s -o /tmp/h.json -w "%{http_code}" -X POST "$URL/rest/v1/rpc/ativo" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+          echo "HTTP $code"
+          test "$code" = "200"

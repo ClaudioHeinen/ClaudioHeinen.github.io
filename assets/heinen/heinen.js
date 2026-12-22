@@ -66,8 +66,25 @@ $$(".res").forEach(b => b.addEventListener("click", () => {
     : "Pode até ser o melhor da cidade. Mas sem horário, foto ou resposta, muita gente nem chega a ligar.";
 }));
 
+// O pedido fica guardado no Supabase (a chave é pública: só permite incluir, nunca ler) e o WhatsApp abre em seguida.
+const NUVEM = "https://gsbjdurroexafcvglyqg.supabase.co/rest/v1/contatos", CHAVE = "sb_publishable_kSCYvbNE97ZMebukijLgUQ_bT31Nlbe";
+const fone = $("[name=fone]");
+fone.addEventListener("input", () => fone.setCustomValidity(""));
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  open(zap(`Olá! Vim pelo site da Heinen & Co. Meu negócio é ${f.get("nome").trim()} e procuro: ${f.get("quer")}.`), "_blank", "noopener");
+  const f = new FormData(e.target), num = f.get("fone").replace(/\D/g, "");
+  if (!/^(55)?[1-9]\d9?\d{8}$/.test(num)) {
+    fone.setCustomValidity("Confira o número com DDD, por exemplo (55) 99999-9999.");
+    fone.reportValidity();
+    return;
+  }
+  const negocio = f.get("nome").trim(), procura = f.get("quer");
+  fetch(NUVEM, {
+    method: "POST", keepalive: true,
+    headers: { apikey: CHAVE, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ negocio, whatsapp: num, procura }),
+  }).then(r => {
+    $("#nota").textContent = r.ok ? "Pedido recebido. Se o WhatsApp não abriu, chamamos você no número informado." : "Não conseguimos guardar o pedido. Envie a mensagem pelo WhatsApp que abriu.";
+  }).catch(() => { $("#nota").textContent = "Não conseguimos guardar o pedido. Envie a mensagem pelo WhatsApp que abriu."; });
+  open(zap(`Olá! Vim pelo site da Heinen & Co. Meu negócio é ${negocio} e procuro: ${procura}.`), "_blank", "noopener");
 });
