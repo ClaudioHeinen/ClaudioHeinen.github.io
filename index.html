@@ -3,229 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Heinen · agenda online para barbearias e comércios</title>
-<meta name="description" content="Seu cliente agenda e paga pelo site, e você vê tudo num painel privado com lembretes no WhatsApp. Feito em Santo Cristo, RS.">
-<meta name="theme-color" content="#0b5d4f">
-<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<style>
-.top{background:var(--enamel);color:var(--on-enamel)}
-.bar{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
-.mark{font:800 28px/1 var(--display);letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark i{width:12px;height:30px;border-radius:6px;background:repeating-linear-gradient(135deg,var(--pole) 0 6px,#fff 6px 12px,#1f4fd1 12px 18px,#fff 18px 24px)}
-.bar .btn{min-height:44px;font-size:15px;padding:0 16px;color:var(--on-enamel)}
-.hero{background:var(--enamel);color:var(--on-enamel);overflow:hidden}
-.hero-in{max-width:1180px;margin:auto;padding:28px 20px 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:end}
-.hero h1{font-size:clamp(52px,9vw,104px);line-height:.92;text-transform:uppercase}
-.hero h1 em{font-style:normal;color:var(--signal)}
-.lead{font-size:clamp(18px,2.2vw,21px);color:var(--on-enamel-2);max-width:34ch;margin:20px 0 28px}
-.acts{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:48px}
-.acts .btn-line{color:var(--on-enamel)}
-.where{color:var(--on-enamel-2);font-size:15px;margin:0;padding-bottom:40px}
-/* telefone */
-.phone{justify-self:center;width:min(360px,100%);background:var(--enamel-deep);border-radius:38px 38px 0 0;padding:12px 12px 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.screen{background:var(--tile);color:var(--ink);border-radius:28px 28px 0 0;padding:18px 16px 26px;min-height:470px}
-.scr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.scr-h b{font:800 26px/1 var(--display);text-transform:uppercase}
-.scr-h span{font-size:14px;color:var(--ink-2)}
-.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.tot div{background:#fff;border-radius:12px;padding:10px 12px}
-.tot b{display:block;font:800 26px/1 var(--display)}
-.sample{margin:-4px 0 10px;font-size:13px;color:var(--ink-2)}
-.tot small{font-size:13px;color:var(--ink-2)}
-.slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.slot time{font:800 22px/1 var(--display)}
-.slot p{margin:0;font-size:14px;line-height:1.3}
-.slot p b{display:block;font-size:15px}
-.pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.pill.paid{background:#d6f0e1;color:#0d5b33}
-.pill.due{background:#fdebc8;color:#7a4700}
-.slot.new{border-color:var(--enamel);box-shadow:0 0 0 2px var(--signal)}
-.wa{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;margin-top:12px;box-shadow:0 10px 24px -12px rgba(7,63,54,.5);font-size:14px;line-height:1.35}
-.wa svg{width:28px;height:28px;flex:none}
-.wa b{display:block;font-size:13px;color:var(--ink-2)}
-/* seções */
-section{padding:72px 20px}
-.wrap{max-width:1180px;margin:auto}
-h2{font-size:clamp(38px,6vw,64px);text-transform:uppercase;margin-bottom:28px}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
-.flow li{padding:22px 24px 8px 0;position:relative}
-.flow li+li{padding-left:24px;border-left:1.5px solid var(--line)}
-.flow svg{width:40px;height:40px;color:var(--enamel);margin-bottom:10px}
-.flow h3{font-size:30px;text-transform:uppercase;margin-bottom:6px}
-.flow p{margin:0;color:var(--ink-2);max-width:34ch}
-.tiles{background:var(--tile)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.box{background:#fff;border-radius:var(--r);padding:24px;border:1.5px solid var(--line)}
-.box.now{border-color:var(--enamel);border-width:2px}
-.box h3{font-size:30px;text-transform:uppercase;margin-bottom:12px}
-.box ul{margin:0;padding:0;list-style:none}
-.box li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.box li:first-child{border-top:0}
-.box li svg{width:22px;height:22px;flex:none;margin-top:2px}
-.now li svg{color:var(--ok)}.soon li svg{color:var(--ink-2)}
-.who{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.who li{border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font-weight:700}
-.who li.first{background:var(--ink);color:#fff}
-.who li small{font-weight:600;opacity:.75}
-.close{background:var(--enamel);color:var(--on-enamel);text-align:center}
-.close h2{margin-bottom:14px}
-.close p{color:var(--on-enamel-2);margin:0 auto 28px;max-width:46ch}
-footer{background:var(--enamel-deep);color:var(--on-enamel-2);font-size:15px;padding:22px 20px;text-align:center}
-@media (max-width:860px){
-  .hero-in{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:20px}
-  .acts{padding-bottom:28px}.where{padding-bottom:28px}
-  .phone{width:min(340px,92%)}
-  .screen{min-height:0}
-  .flow{grid-template-columns:minmax(0,1fr)}
-  .flow li,.flow li+li{padding:20px 0 16px;border-left:0;border-top:1.5px solid var(--line)}
-  .flow li:first-child{border-top:0}
-  .split{grid-template-columns:minmax(0,1fr)}
-  section{padding:56px 20px}
-}
-.close .btn{margin:5px 3px}
-</style>
+<title>Heinen & Co. · Sites e presença digital em Santo Cristo, RS</title>
+<meta name="description" content="Sites, agenda online, cardápio, loja virtual e Perfil no Google para pequenas e médias empresas. Comece com um diagnóstico gratuito pelo WhatsApp.">
+<meta name="theme-color" content="#0e1a2c">
+<link rel="canonical" href="https://claudioheinen.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Heinen & Co.">
+<meta property="og:title" content="Heinen & Co. · Construindo presença. Criando possibilidades.">
+<meta property="og:description" content="Sites, agenda online, cardápio, loja virtual e Perfil no Google para o seu negócio.">
+<meta property="og:url" content="https://claudioheinen.github.io/">
+<meta property="og:image" content="https://claudioheinen.github.io/assets/heinen/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/heinen/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/heinen/heinen.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 8.600c0 3.600 2.800 6.400 6.400 6.400l.6-1.700-2-1-.9.900a5.500 5.500 0 0 1-2.300-2.300l.9-.9-1-2z" fill="currentColor"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="bar">
-    <a class="mark" href="./" aria-label="Heinen, página inicial"><i aria-hidden="true"></i>Heinen</a>
-    <a class="btn btn-line" href="barbearia/">Ver demonstração</a>
-  </div>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Heinen & Co., início"><span class="h" aria-hidden="true">H</span><b>HEINEN & CO.</b></a>
+  <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#exemplos">Exemplos</a><a href="#equipe">Quem atende</a></nav>
+  <a class="bt bt-l" data-wa="Olá! Vim pelo site da Heinen & Co." href="https://wa.me/5555999422293"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
 </header>
 
-<main>
-<div class="hero">
-  <div class="hero-in">
-    <div>
-      <h1>Sua agenda enche sozinha. <em>E já chega paga.</em></h1>
-      <p class="lead">O cliente escolhe o horário e paga no Pix pelo site. Você vê tudo num painel só seu, e o lembrete vai pelo WhatsApp.</p>
-      <div class="acts">
-        <a class="btn btn-signal" id="cta" href="barbearia/">Testar a demo da barbearia <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-line" href="#como">Como funciona</a>
-      </div>
-      <p class="where">Feito em Santo Cristo, RS, e instalado pessoalmente no seu comércio.</p>
-    </div>
+<main id="inicio">
+<div class="abre">
+  <h1>Construindo presença. <span>Criando possibilidades.</span></h1>
+  <p>Ajudamos empresas a serem encontradas, conquistarem confiança e crescerem no digital. <b>Toque num comércio e acenda.</b></p>
+</div>
 
-    <figure class="phone" id="phone" aria-label="Exemplo do painel do barbeiro mostrando os horários do dia" style="margin:0">
-      <div class="screen">
-        <div class="scr-h"><b>Hoje</b><span>Navalha Barbearia (exemplo)</span></div>
-        <div class="tot">
-          <div><b id="n">4</b><small>horários (exemplo)</small></div>
-          <div><b id="v">R$ 150</b><small>no Pix (exemplo)</small></div>
-        </div>
-        <div class="slot"><time>09:30</time><p><b>Carlos W.</b>Corte + barba</p><span class="pill paid">Pago</span></div>
-        <div class="slot"><time>10:30</time><p><b>Lucas S.</b>Corte</p><span class="pill due">Paga na hora</span></div>
-        <div class="slot"><time>14:00</time><p><b>Rafael K.</b>Barba</p><span class="pill paid">Pago</span></div>
-        <div class="slot new" id="newslot"><time>16:00</time><p><b>Pedro H.</b>Corte + barba</p><span class="pill paid">Pago</span></div>
-        <div class="wa" id="wa">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25d366"/><path d="M10 22.5l1-3.4a7 7 0 1 1 2.6 2.5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
-          <p style="margin:0"><b>Lembrete enviado</b>Pedro, seu horário é hoje às 16:00 com o Maicon. Até já!</p>
-        </div>
-      </div>
-    </figure>
+<div class="cena">
+  <div class="ceu" aria-hidden="true">
+    <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice">
+      <g fill="#e9dcc0"><circle cx="90" cy="40" r="1.500"/><circle cx="260" cy="18" r="1.200"/><circle cx="420" cy="62" r="1.500"/><circle cx="600" cy="26" r="1.300"/><circle cx="760" cy="54" r="1.100"/><circle cx="930" cy="16" r="1.600"/><circle cx="1090" cy="46" r="1.200"/><circle cx="1290" cy="24" r="1.500"/><circle cx="1480" cy="58" r="1.200"/></g>
+      <path d="M0 200v-70c140-46 260-50 400-20s250 6 390-14 270-30 420 4 260 10 390-14v114z" fill="#14253e"/>
+      <path d="M772 118V62l14-46 14 46v56h34v40h-78v-40zM785 16V4M780 9h10" fill="#14253e" stroke="#14253e" stroke-width="2.500"/>
+    </svg>
+  </div>
+  <div class="moldura" aria-hidden="true"></div>
+  <div class="rua" id="rua" role="group" aria-label="Comércios da rua">
+
+    <button class="loja barb" data-i="0" aria-pressed="false"><span class="so">Barbearia</span>
+    <svg viewBox="0 0 300 400" aria-hidden="true">
+      <path class="b" d="M8 150L150 46l142 104z"/><path class="a" d="M34 146L150 62l116 84z"/>
+      <path class="lin" d="M150 62v84M92 104v42M208 104v42M92 146l58-52 58 52" />
+      <path class="g" d="M134 108h32v30h-32z"/><path class="lin f" d="M150 108v30M134 123h32"/>
+      <path class="a" d="M20 150h260v250H20z"/><path class="b" d="M20 146h260v9H20zM20 212h260v7H20zM20 150h9v250h-9zM271 150h9v250h-9z"/>
+      <rect class="s" x="48" y="166" width="204" height="36" rx="4"/><text class="t" x="150" y="192">BARBEARIA</text>
+      <path class="g" d="M46 238h128v112H46z"/><path class="b" d="M46 350h128v50H46z"/>
+      <g class="k"><path d="M84 350v-14h-12v-5h40v5h-12v14zM74 300h34a6 6 0 0 1 6 6v20H74zM68 266h12l4 60h-12zM64 256h16v10H64zM104 310h20v5h-20z"/><path d="M134 256h28v44h-28z" opacity=".5"/></g>
+      <path class="lin f" d="M46 238h128v112H46z"/>
+      <path class="p" d="M196 238h58v162h-58z"/><path class="g" d="M204 248h42v84h-42z"/><path class="k" d="M240 350h5v16h-5z"/>
+      <g><rect class="b" x="178" y="232" width="14" height="6" rx="2"/><rect x="180" y="238" width="10" height="62" fill="#fff" class="poste"/><path class="c" d="M180 250l10-8v9l-10 8zM180 284l10-8v9l-10 8z"/><path class="d" d="M180 267l10-8v9l-10 8z"/><rect class="b" x="178" y="300" width="14" height="6" rx="2"/></g>
+    </svg></button>
+
+    <button class="loja lanc" data-i="1" aria-pressed="false"><span class="so">Lancheria</span>
+    <svg viewBox="0 0 300 400" aria-hidden="true">
+      <path class="a" d="M10 128h280v272H10z"/><path class="b" d="M4 118h292v14H4zM10 212h280v5H10z"/>
+      <g class="neon"><path d="M116 88c0-24 16-36 34-36s34 12 34 36zM112 96h76M116 104h68c0 12-6 14-12 14h-44c-6 0-12-2-12-14z"/></g>
+      <rect class="s" x="52" y="150" width="196" height="42" rx="21"/><text class="t" x="150" y="180">LANCHES</text>
+      <path class="g" d="M34 262h150v84H34z"/>
+      <g class="k"><path d="M34 330h150v16H34zM60 304c0-9 6-13 14-13s14 4 14 13v26H60zM110 312h16v18h-16zM136 306h10v24h-10z"/><path d="M52 262v12l-10 8h20l-10-8M110 262v12l-10 8h20l-10-8" /></g>
+      <path class="b" d="M28 346h162v10H28zM34 356h150v44H34z"/>
+      <path class="p" d="M206 254h60v146h-60z"/><path class="g" d="M214 264h44v92h-44z"/>
+      <path class="c" d="M24 222h252l12 36H12z"/><path class="d" d="M56 222h32l-5 36H49zM120 222h30v36h-34zM182 222h30l7 36h-34zM244 222h32l12 36h-35z"/><path class="c" d="M12 258h37a18.500 11 0 0 1-37 0zM83 258h33a16.500 11 0 0 1-33 0zM150 258h35a17.500 11 0 0 1-35 0zM219 258h34a17 11 0 0 1-34 0z"/><path class="d" d="M49 258h34a17 11 0 0 1-34 0zM116 258h34a17 11 0 0 1-34 0zM185 258h34a17 11 0 0 1-34 0zM253 258h35a17.500 11 0 0 1-35 0z"/>
+      <path class="k2" d="M58 374h22v5H58zM67 379h4v21h-4zM98 374h22v5H98zM107 379h4v21h-4zM138 374h22v5h-22zM147 379h4v21h-4z"/>
+    </svg></button>
+
+    <button class="loja moda" data-i="2" aria-pressed="false"><span class="so">Loja de roupas</span>
+    <svg viewBox="0 0 300 400" aria-hidden="true">
+      <path class="a" d="M14 86h66V64h34V46h72v18h34v22h66v314H14z"/><path class="b" d="M10 80h66V58h34V40h80v18h34v22h66v9H10zM14 188h272v7H14z"/>
+      <path class="g" d="M44 108h40v60H44zM130 100h40v68h-40zM216 108h40v60h-40z"/><path class="lin f" d="M64 108v60M44 134h40M150 100v68M130 130h40M236 108v60M216 134h40"/>
+      <rect class="s" x="82" y="203" width="136" height="34" rx="2"/><text class="t" x="150" y="228">MODA</text>
+      <path class="g" d="M30 250h88v124H30zM182 250h88v124h-88z"/>
+      <path class="c" d="M66 274h16l5 24-3 8 14 48H50l14-48-3-8z"/><path class="k" d="M70 262h8v12h-8zM72 354h4v20h-4z"/>
+      <path class="d" d="M214 274h24l8 28-8 3v14h-24v-14l-8-3zM214 319h24l6 40h-12l-6-26-6 26h-12z"/><path class="k" d="M222 262h8v12h-8zM224 340h4v34h-4z"/>
+      <path class="lin f" d="M30 250h88v124H30zM182 250h88v124h-88z"/><path class="b" d="M22 374h104v26H22zM174 374h104v26H174z"/>
+      <path class="p" d="M128 250h44v150h-44z"/><path class="g" d="M134 258h32v110h-32z"/><path class="k" d="M160 306h4v24h-4z"/>
+    </svg></button>
+
+    <button class="loja sala" data-i="3" aria-pressed="false"><span class="so">Salão de beleza</span>
+    <svg viewBox="0 0 300 400" aria-hidden="true">
+      <path class="a" d="M16 142c46 0 60-66 134-66s88 66 134 66v258H16z"/><path class="b" d="M10 138c50 0 62-70 140-70s90 70 140 70v11c-50 0-66-70-140-70S60 149 10 149zM16 206h268v6H16z"/>
+      <circle class="g" cx="150" cy="116" r="19"/><path class="lin f" d="M150 97v38M131 116h38"/>
+      <rect class="s" x="76" y="158" width="148" height="38" rx="4"/><text class="t" x="150" y="186">SALÃO</text>
+      <path class="g" d="M36 372V282a48 48 0 0 1 96 0v90zM168 400V282a40 40 0 0 1 80 0v118z"/>
+      <g class="k"><path d="M56 326h34a5 5 0 0 1 5 5v19H56zM71 350h6v22h-6zM52 300h9v50h-9z"/><path d="M98 282a16 20 0 0 1 24 0v34H98z" opacity=".45"/><path d="M58 274a17 17 0 0 1 34 0v10H58z"/></g>
+      <path class="lin f" d="M36 372V282a48 48 0 0 1 96 0v90zM36 284h96"/><path class="b" d="M28 372h112v28H28z"/>
+      <path class="p" d="M176 400V284a32 32 0 0 1 64 0v116z"/><path class="g" d="M184 360v-74a24 24 0 0 1 48 0v74z"/><path class="k" d="M226 366h5v14h-5z"/>
+      <path class="c" d="M262 400v-40h-14v40zM255 362c-14-6-16-22-10-34 4 8 6 12 8 18 0-10 2-20 8-28 4 12 2 22 0 28 4-6 8-10 14-12 0 14-8 26-20 28z"/>
+    </svg></button>
+
+    <button class="loja pets" data-i="4" aria-pressed="false"><span class="so">Pet shop</span>
+    <svg viewBox="0 0 300 400" aria-hidden="true">
+      <path class="b" d="M2 190L60 104h180l58 86z"/><path class="lin" d="M40 160h220M22 178h256M54 142h192M66 124h168"/>
+      <path class="a" d="M20 188h260v212H20z"/><path class="b" d="M20 184h260v8H20z"/>
+      <rect class="s" x="46" y="202" width="208" height="38" rx="19"/><text class="t" x="164" y="229" style="font-size:25px">PET SHOP</text><path class="t" d="M72 226c0-5 4-9 8-9s8 4 8 9-4 6-8 6-8-1-8-6z"/><circle class="t" cx="69" cy="217" r="3"/><circle class="t" cx="76" cy="211" r="3"/><circle class="t" cx="84" cy="211" r="3"/><circle class="t" cx="91" cy="217" r="3"/>
+      <path class="p" d="M38 260h62v140H38z"/><path class="g" d="M46 270h46v56H46z"/><path class="k" d="M88 336h5v14h-5z"/><rect class="k" x="52" y="364" width="34" height="28" rx="14"/>
+      <path class="g" d="M122 260h142v96H122z"/>
+      <path class="k" d="M150 356v-34c0-8 4-12 10-14l-2-16 8 6h12l8-6-1 18c-1 6-4 9-8 10 8 6 10 14 10 24v12zM206 356c0-20 8-28 22-28 4 0 8 1 11 3l2-13 6 6h8l5-6 1 14c0 6-3 10-8 12v12z"/>
+      <path class="lin f" d="M122 260h142v96H122z"/><path class="b" d="M114 356h158v10H114zM122 366h142v34H122z"/>
+    </svg></button>
+
+    <button class="loja ofic" data-i="5" aria-pressed="false"><span class="so">Oficina</span>
+    <svg viewBox="0 0 300 400" aria-hidden="true">
+      <path class="a" d="M8 150L84 108v42l76-42v42l76-42v42h54v250H8z"/><path class="g" d="M92 124l54-0v0l-54 30zM168 124h54l-54 30z" opacity=".9"/><path class="b" d="M4 148h292v10H4z"/>
+      <rect class="s" x="40" y="172" width="220" height="42" rx="3"/><text class="t" x="150" y="203">OFICINA</text>
+      <path class="g" d="M28 238h184v162H28z"/><path class="b" d="M24 230h192v30H24z"/><path class="lin f" d="M24 240h192M24 250h192"/>
+      <path class="k" d="M40 270h52v8H40zM44 278h6v18h-6zM58 278h6v26h-6zM72 278h6v14h-6zM86 278h4v22h-4z"/>
+      <path class="c" d="M62 352l14-34c2-5 6-7 11-7h66c5 0 9 2 11 7l14 34c6 2 8 6 8 11v25H54v-25c0-5 2-9 8-11z"/><path class="k" d="M76 350l11-27c1-2 2-3 4-3h58c2 0 3 1 4 3l11 27zM60 388h26v12H60zM154 388h26v12h-26zM98 370h44v8H98z"/><circle cx="72" cy="368" r="7" class="luz"/><circle cx="168" cy="368" r="7" class="luz"/>
+      <path class="p" d="M230 256h44v144h-44z"/><path class="g" d="M236 266h32v46h-32z"/><path class="k" d="M263 324h4v14h-4z"/>
+    </svg></button>
+  </div>
+  <div class="painel">
+    <div class="diz" id="diz" aria-live="polite"><h2>Barbearia</h2><p>O cliente escolhe o corte e o horário pelo celular. Você vê quem vem num painel só seu.</p></div>
+    <a class="bt bt-o" id="vai" href="barbearia/">Testar a agenda <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
   </div>
 </div>
 
-<section id="como">
-  <div class="wrap">
-    <h2>Como funciona</h2>
-    <ol class="flow">
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <h3>O cliente agenda</h3>
-        <p>Escolhe serviço, profissional, dia e horário pelo celular, a qualquer hora. Só aparecem os horários livres.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <h3>Paga no Pix</h3>
-        <p>Paga na hora pelo site, ou escolhe pagar no balcão. O dinheiro vai direto para a sua conta.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5l1.2-3.6A7.5 7.5 0 1 1 8 17.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <h3>Você só atende</h3>
-        <p>No painel privado você vê quem vem, quando e se já pagou. O lembrete vai pelo WhatsApp e o cliente não esquece.</p>
-      </li>
+<section class="dia" id="escolha">
+  <div class="cx duas">
+    <div>
+      <h2>Faltou luz em casa. Para qual eletricista você liga?</h2>
+      <p class="gr">Toque em um. Seu cliente faz essa escolha todo dia, antes de falar com você.</p>
+      <p class="resp" id="resp" aria-live="polite" hidden></p>
+    </div>
+    <div class="busca" id="busca">
+      <p class="caixa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6" fill="none" stroke="currentColor" stroke-width="1.900"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg>eletricista perto de mim</p>
+      <button class="res" data-r="a"><span class="foto vazia" aria-hidden="true"></span><span><b>Elétrica do Bairro</b><span>Sem avaliações respondidas</span><span>Horário não informado</span><i>Última foto há 3 anos</i></span></button>
+      <button class="res" data-r="b"><svg class="foto" viewBox="0 0 80 80" aria-hidden="true"><path fill="#1b2e4a" d="M0 0h80v80H0z"/><path d="M45 14L24 45h14l-4 22 22-32H42z" fill="#e3c17a"/></svg><span><b>Elétrica Central</b><span>Responde todas as avaliações</span><span class="ab">Aberto agora, fecha às 19h</span><i>Fotos desta semana, site e WhatsApp</i></span></button>
+      <p class="ex">Empresas fictícias, só de exemplo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dia serv" id="servicos">
+  <div class="cx">
+    <h2>O que fazemos</h2>
+    <div class="lista">
+      <details name="s" open><summary><b>Sites</b><span>Seu endereço na internet, com a cara do seu negócio</span></summary><div><p>Uma página para receber contatos, um site completo da empresa ou uma loja virtual. Feito para abrir rápido no celular e levar a pessoa até o seu WhatsApp.</p><a data-wa="Olá! Vim pelo site da Heinen & Co. e quero um site." href="https://wa.me/5555999422293">Quero um site</a></div></details>
+      <details name="s"><summary><b>Agenda e pedidos online</b><span>O cliente marca ou pede sem esperar resposta</span></summary><div><p>Agenda para barbearias e salões, cardápio com pedido para lancherias e pizzarias, sacola de compras para lojas. Você acompanha tudo num painel com senha.</p><a data-wa="Olá! Vim pelo site da Heinen & Co. e quero agenda ou pedidos online." href="https://wa.me/5555999422293">Quero agenda ou pedidos</a></div></details>
+      <details name="s"><summary><b>Perfil no Google</b><span>Quem procura por perto acha você, com tudo certo</span></summary><div><p>Corrigimos categorias, horários, serviços e contatos, respondemos às avaliações e mandamos um relatório por mês com o desempenho do perfil.</p><a data-wa="Olá! Vim pelo site da Heinen & Co. e quero arrumar meu Perfil no Google." href="https://wa.me/5555999422293">Quero arrumar meu perfil</a></div></details>
+      <details name="s"><summary><b>Redes sociais</b><span>Instagram e Facebook sempre em dia</span></summary><div><p>Criamos e publicamos o conteúdo, cuidamos do relacionamento com o seu público e encaminhamos cada contato para a pessoa certa da empresa.</p><a data-wa="Olá! Vim pelo site da Heinen & Co. e quero ajuda com as redes sociais." href="https://wa.me/5555999422293">Quero cuidar das redes</a></div></details>
+      <details name="s"><summary><b>Manutenção</b><span>Site pronto também precisa de cuidado</span></summary><div><p>Troca de fotos, textos e horários, correções e atualizações. Pode ser todo mês ou só quando você precisar.</p><a data-wa="Olá! Vim pelo site da Heinen & Co. e preciso de manutenção no meu site." href="https://wa.me/5555999422293">Preciso de manutenção</a></div></details>
+      <details name="s"><summary><b>Marca e consultoria</b><span>Para quem está começando ou quer mudar</span></summary><div><p>Identidade visual, orientação sobre por onde começar no digital e projetos sob medida. Conte o que você precisa e montamos a proposta.</p><a data-wa="Olá! Vim pelo site da Heinen & Co. e quero conversar sobre marca ou consultoria." href="https://wa.me/5555999422293">Quero conversar</a></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="noite" id="exemplos">
+  <div class="cx">
+    <h2>Abra e use como se fosse o cliente</h2>
+    <div class="tels">
+      <a href="leison/"><img src="assets/heinen/leison.webp" width="624" height="1216" loading="lazy" alt="Site da Leison Barber Shop no celular"><b>Leison Barber Shop</b><span>Barbearia de Santo Cristo, com agenda, produtos e conta do cliente</span></a>
+      <a href="barbearia/"><img src="assets/heinen/barbearia.webp" width="624" height="1216" loading="lazy" alt="Demonstração de site de barbearia no celular"><b>Navalha Barbearia</b><span>Demonstração: escolha o corte pela foto e marque o horário</span></a>
+      <a href="lanches/"><img src="assets/heinen/lanches.webp" width="624" height="1216" loading="lazy" alt="Demonstração de cardápio online no celular"><b>Estrondo Lanches</b><span>Demonstração: monte o xis e veja o pedido chegar na cozinha</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="noite passos">
+  <div class="cx">
+    <h2>Três passos. <span>Nenhuma surpresa.</span></h2>
+    <ol>
+      <li><h3>Diagnóstico gratuito</h3><p>Olhamos como sua empresa aparece hoje, mostramos o que está afastando clientes e enviamos uma proposta.</p></li>
+      <li><h3>Implementação</h3><p>Com a proposta aprovada, colocamos no ar o que foi combinado: site, agenda, perfil ou redes.</p></li>
+      <li><h3>Acompanhamento</h3><p>Continuamos por perto para ajustar, atualizar e tirar dúvidas pelo WhatsApp.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="tiles">
-  <div class="wrap">
-    <h2>Sem promessa: o que já roda</h2>
-    <div class="split">
-      <div class="box now">
-        <h3>Na demonstração, hoje</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Agendamento com serviço, barbeiro, dia e horário</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tela de Pix com QR code (pagamento simulado)</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Painel privado com senha: pagos, a receber e forma de pagamento</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Botão de lembrete no WhatsApp para cada cliente</li>
-        </ul>
-      </div>
-      <div class="box soon">
-        <h3>Na versão completa</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Pix e cartão de verdade, caindo na sua conta</li>
-          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Lembretes automáticos no dia anterior e 1 hora antes</li>
-          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Agenda no seu celular e no do cliente ao mesmo tempo</li>
-          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Endereço próprio, com o nome do seu negócio</li>
-        </ul>
-      </div>
+<section class="dia" id="equipe">
+  <div class="cx duas">
+    <div>
+      <h2>Fale direto com quem vai cuidar da sua empresa</h2>
+      <p class="gr">A Heinen & Co. é de Santo Cristo, no Rio Grande do Sul, e atende também a distância.</p>
+    </div>
+    <div class="gente">
+      <div><img src="assets/heinen/claudio.webp" width="248" height="248" loading="lazy" alt="Claudio Heinen"><p><b>Claudio Heinen</b><a href="mailto:heinenandcompany@gmail.com">heinenandcompany@gmail.com</a></p><a class="bt bt-n" data-wa="Olá, Claudio! Vim pelo site da Heinen & Co." href="https://wa.me/5555999422293"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar o Claudio</a></div>
+      <div><img src="assets/heinen/adryan.webp" width="248" height="248" loading="lazy" alt="Adryan de Oliveira"><p><b>Adryan de Oliveira</b><a href="mailto:profissionaladryan7@gmail.com">profissionaladryan7@gmail.com</a></p><a class="bt bt-n" data-n="5511952506420" data-wa="Olá, Adryan! Vim pelo site da Heinen & Co." href="https://wa.me/5511952506420"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar o Adryan</a></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Para quem</h2>
-    <ul class="who">
-      <li class="first">Barbearias</li>
-      <li>Salões de beleza</li>
-      <li>Estética e sobrancelha</li>
-      <li>Clínicas e consultórios</li>
-      <li><a href="lanches/">Lancherias e pizzarias</a></li>
-    </ul>
+<section class="dia duv">
+  <div class="cx duas">
+    <h2>Dúvidas</h2>
+    <div class="lista">
+      <details><summary><b>O diagnóstico é mesmo gratuito?</b></summary><div><p>Sim, e sem compromisso. É uma primeira análise para mostrar onde sua empresa pode estar perdendo clientes.</p></div></details>
+      <details><summary><b>Quanto custa?</b></summary><div><p>Depende do que o seu negócio precisa. Depois do diagnóstico você recebe uma proposta com o valor e o que está incluído, e decide com calma.</p></div></details>
+      <details><summary><b>Vocês garantem o primeiro lugar no Google?</b></summary><div><p>Não, e desconfie de quem garante. Também não compramos avaliações. Deixamos sua empresa completa, confiável e ativa.</p></div></details>
+      <details><summary><b>Tenho mais de uma unidade. Vocês atendem?</b></summary><div><p>Sim. Cada unidade entra na proposta conforme a necessidade.</p></div></details>
+    </div>
   </div>
 </section>
 
-<section class="close">
-  <div class="wrap">
-    <h2>Veja funcionando agora</h2>
-    <p>Faça um agendamento como cliente e depois abra o painel do barbeiro. Leva um minuto.</p>
-    <a class="btn btn-signal" href="barbearia/">Abrir a demo da barbearia <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="btn btn-line" href="lanches/">Abrir a demo de lanches</a>
+<section class="noite fim" id="contato">
+  <div class="cx duas">
+    <div>
+      <h2>Vamos acender <span>a sua?</span></h2>
+      <p>Conte o básico e o WhatsApp abre com a mensagem pronta. O diagnóstico é gratuito.</p>
+    </div>
+    <form id="form">
+      <label>Nome do seu negócio<input name="nome" autocomplete="organization" required maxlength="80" placeholder="Padaria da Praça"></label>
+      <label>O que você procura<select name="quer"><option>Diagnóstico gratuito</option><option>Site</option><option>Agenda ou pedidos online</option><option>Perfil no Google</option><option>Redes sociais</option><option>Manutenção de site</option><option>Marca ou consultoria</option></select></label>
+      <button class="bt bt-o"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir no WhatsApp</button>
+    </form>
   </div>
 </section>
 </main>
 
-<footer>Heinen · Santo Cristo, RS · Os nomes e valores mostrados são exemplos.</footer>
-
-<script src="assets/js/gsap-3.12.5.min.js"></script>
-<script>
-{
-  // Um único momento animado: o horário novo chega, já pago, e o lembrete sai.
-  if (window.gsap) {
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const n = document.getElementById("n"), v = document.getElementById("v");
-      const nums = { n: 3, v: 100 };
-      n.textContent = "3"; v.textContent = "R$ 100";
-      const tl = gsap.timeline({ delay: .6, defaults: { ease: "expo.out" } });
-      tl.from(".phone", { y: 60, duration: 1.1 })
-        .from("#newslot", { y: -24, autoAlpha: 0, scale: .96, duration: .7 }, "+=.3")
-        .to(nums, { n: 4, v: 150, duration: .8, onUpdate() { n.textContent = Math.round(nums.n); v.textContent = "R$ " + Math.round(nums.v); } }, "<.1")
-        .from("#wa", { y: 16, autoAlpha: 0, filter: "blur(6px)", duration: .8 }, "+=.4");
-      return () => { n.textContent = "4"; v.textContent = "R$ 150"; };
-    });
-  }
-}
-</script>
+<footer>
+  <div class="cx">
+    <p class="marca"><span class="h" aria-hidden="true">H</span><b>HEINEN & CO.</b></p>
+    <p class="redes"><a href="https://www.instagram.com/heinenandcompany/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596237342846">Facebook</a><a href="https://share.google/oMGAs7Mzra9ItP4Ku">Perfil no Google</a><a href="mailto:heinenandcompany@gmail.com">E-mail</a></p>
+    <p class="leg">A Heinen & Co. é uma prestadora independente de serviços digitais, sem afiliação, endosso ou patrocínio do Google. Não garantimos posições em buscas nem resultados de negócio. © 2026 Heinen & Co.</p>
+  </div>
+</footer>
+<script src="assets/heinen/heinen.js"></script>
 </body>
 </html>
