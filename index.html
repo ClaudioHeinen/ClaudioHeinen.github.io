@@ -212,8 +212,10 @@
     </div>
     <form id="form">
       <label>Nome do seu negócio<input name="nome" autocomplete="organization" required maxlength="80" placeholder="Padaria da Praça"></label>
+      <label>Seu WhatsApp<input name="fone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" placeholder="(55) 99999-9999"></label>
       <label>O que você procura<select name="quer"><option>Diagnóstico gratuito</option><option>Site</option><option>Agenda ou pedidos online</option><option>Perfil no Google</option><option>Redes sociais</option><option>Manutenção de site</option><option>Marca ou consultoria</option></select></label>
       <button class="bt bt-o"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir no WhatsApp</button>
+      <p class="nota" id="nota" aria-live="polite">Guardamos esses dados só para responder você.</p>
     </form>
   </div>
 </section>
