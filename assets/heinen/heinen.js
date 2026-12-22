@@ -72,9 +72,14 @@ const fone = $("[name=fone]");
 fone.addEventListener("input", () => fone.setCustomValidity(""));
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
-  const f = new FormData(e.target), num = f.get("fone").replace(/\D/g, "");
-  if (!/^(55)?[1-9]\d9?\d{8}$/.test(num)) {
-    fone.setCustomValidity("Confira o número com DDD, por exemplo (55) 99999-9999.");
+  const f = new FormData(e.target), cru = f.get("fone").trim();
+  // Sem "+" é número do Brasil; com "+" vale qualquer país. Guarda sempre com o código do país.
+  let num = cru.replace(/\D/g, "");
+  const fora = /^(\+|00)/.test(cru) && !/^(00)?55/.test(num);
+  if (fora) num = num.replace(/^00/, "");
+  else num = "55" + num.replace(/^(00)?55(?=\d{10,11}$)/, "");
+  if (!(fora ? /^[1-9]\d{7,14}$/ : /^55[1-9]\d9?\d{8}$/).test(num)) {
+    fone.setCustomValidity("Confira o número com DDD. Se for de fora do Brasil, comece com + e o código do país.");
     fone.reportValidity();
     return;
   }
