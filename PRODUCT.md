@@ -35,7 +35,7 @@ Shown on Heinen's phone during visits, or opened from a WhatsApp/Instagram link.
 
 ## Brand Commitments
 
-Name in use: "Heinen". Demo shop "Navalha Barbearia" is fictional. Demos and client sites never show a "← Heinen" link or button (rule from Heinen, 2026-12-22).
+Company: "Heinen & Co." (Heinen & Company), navy #13233a, gold #c4a76c, ivory #f8f5ee, Figtree, logo is a thin gold H inside a gold frame; slogan "Construindo presença. Criando possibilidades.". The root index.html is the company site: a night street where the tapped shop lights up. Services: sites, online booking/orders, Google Business Profile, social media, maintenance, branding. No prices on it (Heinen, 2026-12-22). Demo shop "Navalha Barbearia" is fictional. Demos and client sites never show a "← Heinen" link or button (rule from Heinen, 2026-12-22).
 
 ## Evidence on Hand
 
