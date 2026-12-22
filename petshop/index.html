@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focinho · Petshop com banho marcado online (demonstração)</title>
+<meta name="description" content="Demonstração de site para petshop: o cliente marca banho e tosa pelo porte do bicho, acompanha o banho e recebe a ração antes de acabar.">
+<meta name="theme-color" content="#0b3a2f">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fotos/heroi-sujo.webp" as="image" type="image/webp">
+<link rel="preload" href="../assets/fonts/bagel-fat-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bagel Fat One";font-display:swap;src:url("../assets/fonts/bagel-fat-one-latin.woff2") format("woff2")}
+@font-face{font-family:"Rubik";font-weight:300 900;font-display:swap;src:url("../assets/fonts/rubik-latin.woff2") format("woff2")}
+/* Sala de banho: parede rosa de azulejo, banheira verde e bolinha de tênis. A banheira da abertura vira o fundo do agendamento. */
+:root{color-scheme:light;--rosa:#ff9cc2;--rosa-2:#ffc4db;--rejunte:#f587b1;--verde:#0f4a3c;--verde-2:#0b3a2f;--verde-3:#1c6352;--bola:#d9f24c;--ink:#0b2b23;--ink-2:#3f5f56;--branco:#fff;--gelo:#eef6f1;--fat:"Bagel Fat One",system-ui,sans-serif;--lado:max(clamp(18px,4vw,64px),(100vw - 1312px)/2);--sai:cubic-bezier(.16,1,.3,1)}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--branco);color:var(--ink);font:17px/1.5 "Rubik",system-ui,sans-serif;accent-color:var(--verde);overflow-x:hidden}
+::selection{background:var(--bola);color:var(--ink)}
+img,svg{display:block}img{max-width:100%}
+h1,h2,h3{font-family:var(--fat);font-weight:400;line-height:.98;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,76px)}h3{font-size:24px;line-height:1.1}
+p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--foco,#1741d6);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:6px 28px;border-radius:28px;background:var(--bola);color:var(--ink);font:400 21px/1.1 var(--fat);text-decoration:none;text-align:center;white-space:nowrap;transition:background .2s,transform .35s var(--sai)}
+.btn:hover{background:#eaff6e}.btn:active{transform:scale(.97)}
+.btn.esc{background:var(--verde);color:#fff}.btn.esc:hover{background:var(--verde-3)}
+.btn.p{min-height:44px;font-size:17px;padding:4px 18px}
+.btn:disabled{background:#cfdad5;color:#4d645c;cursor:not-allowed}
+.link{text-decoration:underline;text-underline-offset:4px;min-height:44px;font-weight:600}
+/* barra da demonstração */
+.demo{background:var(--verde-2);color:#fff;display:flex;justify-content:flex-end;gap:4px;padding:4px var(--lado);--foco:var(--bola)}
+.demo button{min-height:44px;padding:0 14px;font-size:14px;font-weight:600;border-radius:22px}
+.demo button[aria-pressed=true]{background:var(--rosa);color:var(--ink)}
+.demo button:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ===== abertura ===== */
+.abre{position:relative;overflow:hidden;height:calc(100svh - 52px);min-height:620px;max-height:1020px;isolation:isolate;
+ background:linear-gradient(var(--rejunte) 3px,transparent 3px) 0 0/112px 112px,linear-gradient(90deg,var(--rejunte) 3px,transparent 3px) 0 0/112px 112px,var(--rosa)}
+.topo{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:14px var(--lado)}
+.marca{font:400 32px/1 var(--fat);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.topo nav{display:flex;gap:clamp(16px,2.6vw,36px)}
+.topo nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+.topo nav a:hover{text-decoration:underline}
+.fala{position:absolute;z-index:4;left:var(--lado);top:17%;width:min(40vw,560px);pointer-events:none}
+.fala h1{font-size:clamp(46px,7.1vw,96px)}
+.fala p{font-size:clamp(17px,1.5vw,21px);margin-top:18px;max-width:26em;font-weight:500}
+.fala button{pointer-events:auto}
+.fala h1,.fala p{transition:opacity .3s}
+.fala.troca h1,.fala.troca p{opacity:0}
+.cao{position:absolute;z-index:1;right:calc(var(--lado) - 12px);bottom:118px;height:min(80%,56vw);aspect-ratio:1200/1288;transform-origin:50% 100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:none}
+.cao img,.cao canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.cao .esp{inset:-12% -14% -4%;width:128%;height:116%;z-index:2}
+.cao.limpo{cursor:default}
+.cao.sacode{animation:sacode .9s ease-in-out}
+@keyframes sacode{0%,100%{transform:none}12%,36%,60%{transform:rotate(-3.2deg) skewX(2deg)}24%,48%,72%{transform:rotate(3.2deg) skewX(-2deg)}86%{transform:rotate(-1deg)}}
+.sabao{position:absolute;z-index:3;width:clamp(96px,10vw,150px);left:0;top:0;pointer-events:none;will-change:transform;transition:opacity .3s;filter:drop-shadow(0 10px 10px #0b2b2355)}
+.limpo .sabao{opacity:0}
+.tina{position:absolute;z-index:3;left:0;right:0;bottom:0;height:150px;background:var(--verde);color:#fff;--foco:var(--bola)}
+.tina::before{content:"";position:absolute;left:clamp(-20px,-1vw,0px);right:clamp(-20px,-1vw,0px);top:-22px;height:44px;border-radius:22px;background:var(--verde-3);box-shadow:inset 0 5px 0 #3b8a76,0 9px 14px #06221b66}
+.tina div{position:relative;height:100%;display:flex;align-items:center;gap:18px 28px;padding:26px var(--lado) 8px}
+.tina p{font-weight:500;max-width:30em}
+.tina .link{white-space:nowrap}
+.barra{margin-left:auto;display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.barra i{display:block;width:clamp(90px,14vw,200px);height:16px;border-radius:8px;background:#7c4f2a;overflow:hidden}
+.barra i::before{content:"";display:block;height:100%;width:100%;background:#fff;border-radius:8px;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .25s}
+
+/* ===== agendar ===== */
+.agenda{background:var(--verde);color:#fff;padding:clamp(56px,8vw,110px) var(--lado) clamp(64px,8vw,120px);--foco:var(--bola)}
+.agenda>p{margin-top:16px;max-width:36em;font-size:19px;color:#d6ebe3}
+.fila{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;margin:clamp(16px,3vw,40px) 0 0;position:relative}
+.bicho{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;height:clamp(300px,44vw,660px)}
+.bicho input{position:absolute;opacity:0;inset:auto 0 0;width:100%;height:100%;margin:0;cursor:pointer}
+.bicho img{height:calc((100% - 76px)*var(--a)/90);width:auto;max-width:none;filter:brightness(.8) saturate(.85);transition:filter .35s,transform .5s var(--sai);transform-origin:50% 100%;position:relative;z-index:1}
+.bicho:hover img{filter:brightness(.92)}
+.bicho:has(:checked) img{filter:none;transform:scale(1.04)}
+.bicho::before{content:"";position:absolute;bottom:64px;width:74%;height:22px;border-radius:50%;background:#06281f;transition:background .3s}
+.bicho:has(:checked)::before{background:var(--bola)}
+.bicho span{height:76px;padding-top:16px;text-align:center;line-height:1.25;font-size:16px;color:#d6ebe3}
+.bicho b{display:block;font:400 clamp(20px,2.2vw,28px)/1.1 var(--fat);color:#fff}
+.bicho:has(:checked) b{color:var(--bola)}
+.bicho:has(:focus-visible){outline:3px solid var(--bola);outline-offset:4px;border-radius:20px}
+form.ficha{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:40px clamp(32px,6vw,90px);align-items:start}
+.campos{display:grid;gap:34px}
+fieldset{border:0;margin:0;padding:0}
+legend,.lab{padding:0;font:400 23px/1.15 var(--fat);margin-bottom:12px;display:block}
+.nota{font-size:15px;color:#c4ded4;margin-top:10px}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.op{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:6px 20px;border-radius:25px;border:2px solid #5c9484;cursor:pointer;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op small{font-size:14px;opacity:.85}
+.op:hover{border-color:#fff}
+.op:has(:checked){background:var(--bola);color:var(--ink);border-color:var(--bola)}
+.op:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.op:has(:disabled){opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.dias{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin:-4px;scrollbar-color:#5c9484 transparent;scrollbar-width:thin}
+.dias .op{flex:0 0 auto;flex-direction:column;gap:0;border-radius:20px;padding:9px 17px;line-height:1.2;font-size:15px}
+.dias b{font:400 25px/1.1 var(--fat)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cx label{display:block}.cx .lab{font-size:19px;margin-bottom:8px}
+.cx input,.cx textarea,.cx select{width:100%;min-height:54px;border-radius:16px;border:2px solid transparent;background:#fff;color:var(--ink);padding:12px 16px}
+.cx textarea{min-height:84px;resize:vertical;display:block}
+.cx [aria-invalid=true]{border-color:#ff8f6b;box-shadow:0 0 0 3px #ff8f6b}
+.erro{color:#ffd0bd;font-weight:600;margin-top:8px}
+.nota-fim{position:sticky;top:20px;background:var(--rosa);color:var(--ink);border-radius:30px;padding:26px 26px 28px;--foco:#1741d6}
+.nota-fim h3{font-size:30px;overflow-wrap:anywhere}
+.nota-fim dl{margin:18px 0;display:grid;gap:9px}
+.nota-fim dl div{display:flex;justify-content:space-between;gap:14px}
+.nota-fim dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:3px dotted var(--ink);padding-top:14px;font-weight:600}
+.total b{font:400 42px/1 var(--fat)}
+.nota-fim .btn{width:100%;margin-top:18px}
+.nota-fim .quando{font-weight:600;margin-top:8px}
+
+/* ===== acompanhar ===== */
+.acomp{background:var(--rosa-2);padding:clamp(64px,8vw,120px) var(--lado) 0;overflow:hidden}
+.acomp .cx2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px clamp(24px,5vw,80px);align-items:end}
+.acomp .t{padding-bottom:clamp(32px,6vw,90px)}
+.acomp .t>p{margin-top:16px;font-size:19px;max-width:30em}
+.etapas{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px}
+.etapas li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:center;min-height:46px;font-weight:500;color:#5b3a49}
+.etapas li::before{content:"";width:22px;height:22px;border-radius:50%;background:#fff;margin:auto;transition:background .3s}
+.etapas li.ok{color:var(--ink)}.etapas li.ok::before{background:var(--verde)}
+.etapas li.ja{font:400 28px/1.1 var(--fat);color:var(--ink)}
+.etapas li.ja::before{width:32px;height:32px;background:var(--bola);border:6px solid var(--verde)}
+.quem{margin-top:26px;font-weight:600}
+.palco{position:relative;height:clamp(380px,46vw,620px);display:flex;justify-content:center;align-items:flex-end}
+.palco>img{height:92%;width:auto;max-width:none}
+.palco[data-p=pequeno]>img{height:70%}.palco[data-p=medio]>img{height:88%}
+.palco .banh,.palco .esp2,.palco .vento,.palco .brilho{position:absolute;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .4s}
+.palco .banh{width:112%;bottom:-8px;z-index:2;translate:0 100%;transition:translate .8s var(--sai),opacity .2s}
+.palco .esp2{width:96%;bottom:26%;z-index:1}
+.palco .vento{width:104%;top:14%}.palco .brilho{width:100%;top:0}
+.palco[data-e="1"] .banh{translate:0 0;opacity:1}.palco[data-e="1"] .esp2,.palco[data-e="2"] .vento,.palco[data-e="3"] .brilho,.palco[data-e="4"] .brilho{opacity:1}
+
+/* ===== preços ===== */
+.precos{padding:clamp(64px,8vw,120px) var(--lado);}
+.precos>p{margin-top:16px;font-size:19px;max-width:38em}
+.tab{overflow-x:auto;margin-top:34px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:18px 14px 18px 0;text-align:left;border-bottom:2px solid #d5e4dc;vertical-align:baseline}
+thead th{font-weight:600;color:var(--ink-2);padding-top:0}
+tbody th{font:400 clamp(22px,2.4vw,30px)/1.1 var(--fat)}tbody th small{display:block;font:400 15px/1.3 "Rubik";color:var(--ink-2);margin-top:4px}
+td{font-size:clamp(18px,1.7vw,22px);font-weight:500;white-space:nowrap}
+
+/* ===== ração ===== */
+.racao{background:var(--bola);padding:clamp(64px,8vw,120px) var(--lado)}
+.racao .cx2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px clamp(28px,6vw,96px);align-items:center}
+.racao .t>p{margin-top:16px;font-size:19px;max-width:32em}
+.regua{margin-top:30px}
+.regua output{font:400 23px/1 var(--fat)}
+.regua label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--verde)}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--verde)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:var(--rosa);border:5px solid var(--verde)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--rosa);border:5px solid var(--verde)}
+.racao .op{border-color:var(--verde)}.racao .op:has(:checked){background:var(--verde);color:#fff;border-color:var(--verde)}.racao .op:has(:focus-visible){outline-color:#1741d6}
+.dura{font:400 clamp(30px,3.6vw,50px)/1.02 var(--fat)}
+.potes{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:9px 8px;margin:24px 0;align-content:start;min-height:200px}
+.potes svg{width:100%;height:auto}.potes .f{fill:var(--rosa)}
+.fonte{font-size:15px;margin-top:14px;color:#2c4a1c}
+
+/* ===== dúvidas e casa ===== */
+.duv{padding:clamp(64px,8vw,120px) var(--lado);;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(28px,6vw,96px)}
+details{border-bottom:2px solid #d5e4dc}
+summary{cursor:pointer;list-style:none;padding:20px 0;font:400 24px/1.15 var(--fat);display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary svg{width:26px;flex:none;transition:transform .3s var(--sai)}details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 40px 24px 0;max-width:62ch}
+.casa{background:var(--verde-2);color:#fff;padding:clamp(56px,7vw,100px) var(--lado) 40px;--foco:var(--bola)}
+.casa .cx2{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+.casa .g{font:400 clamp(60px,9vw,128px)/.85 var(--fat);color:var(--rosa)}
+.casa h3{margin-bottom:10px}.casa .av{margin-top:48px;color:#c4ded4;font-size:15px}
+.casa .av p{max-width:75ch}.casa .av p+p{margin-top:8px}
+.fixo{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:none;box-shadow:0 10px 24px #06221b55}
+
+/* ===== janelas ===== */
+dialog{border:0;border-radius:30px;padding:0;width:min(540px,calc(100vw - 28px));color:var(--ink);background:#fff;max-height:calc(100dvh - 28px);overflow:auto}
+dialog::backdrop{background:#06281fcc}
+.dj{padding:30px;display:grid;gap:16px}.dj h2{font-size:38px;overflow-wrap:anywhere}
+.zap{background:#e2f7d5;border-radius:18px 18px 18px 4px;padding:14px 16px;white-space:pre-line;overflow-wrap:anywhere}
+.dj .cx input{border-color:#8fb3a6}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ===== painel do petshop ===== */
+#adm{background:var(--gelo);min-height:calc(100svh - 52px);padding:26px var(--lado) 70px}
+.entra{max-width:420px;margin:8vh auto;display:grid;gap:16px}.entra h2,.pcab h2{font-size:42px}
+.entra .cx input,.pr input{border-color:#8fb3a6}
+#adm .erro{color:#a3260c}
+.pcab{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.abas{display:flex;gap:6px;flex-wrap:wrap}
+.abas button{min-height:46px;padding:0 18px;border-radius:23px;font-weight:600}
+.abas button[aria-pressed=true]{background:var(--verde);color:#fff}
+.abas button:hover:not([aria-pressed=true]){background:#d3e5dc}
+.resumo{margin:18px 0 22px;font-size:18px}
+.quadro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.col{background:#dcebe3;border-radius:24px;padding:16px 12px 14px;display:grid;gap:12px;align-content:start}
+.col h3{padding:0 6px;display:flex;justify-content:space-between}
+.col.c1{background:#cbe4f2}.col.c2{background:#ffd3e4}.col.c3{background:#e9f79a}
+.pc{background:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:62px 1fr;gap:10px 12px;align-items:start}
+.pc .ft{height:76px;border-radius:12px;background:var(--verde);display:flex;justify-content:center;overflow:hidden}
+.pc .ft img{height:auto;width:58px;max-width:none;align-self:flex-start;margin-top:6px}
+.pc b{font:400 21px/1.1 var(--fat);display:block;overflow-wrap:anywhere}.pc p{font-size:15px;line-height:1.35}
+.pc .lg,.pc .btn{grid-column:1/-1}.pc .al{background:#fff0c9;border-radius:10px;padding:7px 10px;overflow-wrap:anywhere}
+.lista{display:grid;gap:10px;max-width:920px}
+.li{background:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.li b{font:400 21px/1.2 var(--fat)}.li p{font-size:15px;overflow-wrap:anywhere}
+.dia{font:400 24px/1.1 var(--fat);margin:20px 0 4px}
+.vazio{padding:10px 6px 14px;color:var(--ink-2);font-size:15px}
+.pr{max-width:760px}.pr input{width:104px;min-height:46px;border-radius:12px;border:2px solid #8fb3a6;padding:6px 12px;background:#fff}
+
+@media (max-width:900px){
+ .tina p{display:none}
+ .quadro{grid-template-columns:1fr 1fr}
+ form.ficha,.acomp .cx2,.racao .cx2,.duv,.casa .cx2{grid-template-columns:minmax(0,1fr)}
+ .nota-fim{position:static}
+}
+@media (max-width:760px){
+ .so{display:none!important}
+ .demo{justify-content:center}
+ .abre{background-size:80px 80px,80px 80px,auto}
+ .fala{top:74px;right:var(--lado);width:auto}
+ .fala h1{font-size:clamp(44px,14vw,64px)}.fala p{margin-top:10px}
+ .cao{right:auto;left:50%;translate:-50% 0;bottom:176px;height:auto;width:min(100vw,(100svh - 468px)*.932,520px);min-width:270px}
+ .tina{height:206px}.tina div{flex-direction:column-reverse;justify-content:flex-end;align-items:stretch;gap:14px;padding-top:36px}
+ .tina p{display:none}.barra{margin:0;justify-content:space-between}.barra i{flex:1;width:auto}
+ .fila{grid-template-columns:1fr 1fr;gap:26px 0}
+ .bicho{height:290px}
+ .duas{grid-template-columns:minmax(0,1fr)}
+ .palco{height:330px}.acomp .cx2{gap:0}.etapas{margin-top:18px}.acomp .t{padding-bottom:14px}
+ .fixo.on{display:flex}
+ .casa{padding-bottom:110px}
+ .quadro{grid-template-columns:minmax(0,1fr)}
+ th,td{padding-right:18px}
+}
+@media (max-width:760px) and (max-height:760px){.abre{min-height:570px}.btn{white-space:normal}.fala h1{font-size:min(12.4vw,50px)}.fala p{display:none}.cao{width:min(86vw,(100svh - 425px)*.932);min-width:220px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><button id="vC" type="button" aria-pressed="true"><span class="so">Ver como&nbsp;</span>Cliente</button><button id="vL" type="button" aria-pressed="false"><span class="so">Ver como&nbsp;</span>Petshop</button><button id="reset" type="button">Recomeçar</button></div>
+<div id="site">
+<header class="abre" id="topo">
+  <div class="topo"><a class="marca" href="#topo">Focinho</a>
+    <nav aria-label="Principal"><a class="so" href="#agendar">Agendar</a><a class="so" href="#acompanhar">Acompanhar</a><a class="so" href="#precos">Preços</a><a href="#racao">Ração</a></nav></div>
+  <div class="fala" id="fala" aria-live="polite"><h1>Rolou na lama de novo?</h1><p>Passe o sabonete nele. O resto a gente resolve aqui no petshop.</p></div>
+  <div class="cao" id="cao">
+    <img src="fotos/heroi.webp" width="1200" height="1288" alt="Cachorro branco e peludo, sorrindo de língua de fora">
+    <canvas id="lama"></canvas><canvas class="esp" id="espuma"></canvas>
+    <svg class="sabao" id="sabao" viewBox="0 0 150 100" aria-hidden="true"><rect x="6" y="14" width="138" height="78" rx="34" fill="#b9d42c"/><rect x="6" y="6" width="138" height="76" rx="34" fill="#d9f24c"/><rect x="24" y="19" width="102" height="50" rx="23" fill="none" stroke="#b9d42c" stroke-width="4"/><path d="M34 13c10-3 26-3 36-3" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M58 38c0-9 34-9 34 0 0 9-9 16-17 16s-17-7-17-16z" fill="#8fa81a"/></svg>
+  </div>
+  <div class="tina"><div><a class="btn" href="#agendar">Agendar o banho</a><p>Banho a partir de <span id="desde"></span>, com hora marcada.</p><span class="barra"><button class="link" id="auto" type="button">Lavar por mim</button><i id="prog" aria-hidden="true"></i></span></div></div>
+</header>
+<main>
+<section class="agenda" id="agendar">
+  <h2>Quem vem pro banho?</h2>
+  <p>Toque em quem mais parece com o seu. O preço muda na hora, sem “depende, traz aqui que eu vejo”.</p>
+  <div class="fila" id="fila" role="radiogroup" aria-label="Porte do seu bicho"></div>
+  <form class="ficha" id="ficha" novalidate>
+    <div class="campos">
+      <div class="cx"><label><span class="lab">Como ele ou ela se chama?</span><input name="pet" maxlength="30" autocomplete="off" placeholder="Ex.: Paçoca"></label><p class="erro" id="e-pet" hidden>Conte o nome do seu bicho.</p></div>
+      <fieldset><legend>Pelo</legend><div class="ops"><label class="op"><input type="radio" name="pelo" value="curto" checked>Curto</label><label class="op"><input type="radio" name="pelo" value="longo">Longo ou enrolado <small id="maisPelo"></small></label></div></fieldset>
+      <fieldset><legend>O que vai fazer?</legend><div class="ops" id="servs"></div><p class="nota">Corte de unhas e limpeza dos ouvidos já estão incluídos.</p></fieldset>
+      <fieldset><legend>Quer caprichar?</legend><div class="ops" id="extras"></div></fieldset>
+      <div class="cx" id="cxEnd" hidden><label><span class="lab">Endereço para buscar</span><input name="end" maxlength="90" autocomplete="street-address" placeholder="Rua, número e bairro"></label><p class="erro" id="e-end" hidden>Precisamos do endereço para buscar seu bicho.</p></div>
+      <fieldset><legend>Com que frequência?</legend><div class="ops"><label class="op"><input type="radio" name="freq" value="0" checked>Só desta vez</label><label class="op"><input type="radio" name="freq" value="15">A cada 15 dias <small>10% a menos</small></label><label class="op"><input type="radio" name="freq" value="30">Todo mês <small>5% a menos</small></label></div></fieldset>
+      <fieldset><legend>Dia</legend><div class="dias" id="dias"></div></fieldset>
+      <fieldset><legend>Horário</legend><div class="ops" id="horas"></div><p class="erro" id="e-hora" hidden>Escolha um horário.</p></fieldset>
+      <div class="duas cx"><div><label><span class="lab">Seu nome</span><input name="nome" maxlength="40" autocomplete="name"></label><p class="erro" id="e-nome" hidden>Escreva seu nome.</p></div>
+      <div><label><span class="lab">Seu WhatsApp</span><input name="tel" type="tel" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="(00) 00000-0000"></label><p class="erro" id="e-tel" hidden>Confira o número, com DDD.</p></div></div>
+      <div class="cx"><label><span class="lab">Alguma coisa que a gente precisa saber?</span><textarea name="obs" maxlength="160" placeholder="Tem medo de secador, alergia, está com pontos..."></textarea></label></div>
+    </div>
+    <aside class="nota-fim"><h3 id="rTit"></h3><p class="quando" id="rQuando"></p><dl id="rLin"></dl><div class="total" aria-live="polite"><span>Total</span><b id="rTot"></b></div><button class="btn esc">Marcar horário</button></aside>
+  </form>
+</section>
+<section class="acomp" id="acompanhar"><div class="cx2">
+  <div class="t"><h2>Você sabe a hora certa de buscar</h2><p id="aTxt">O petshop avança cada etapa com um toque, e a sua tela muda junto. Ninguém liga para perguntar se já está pronto.</p><p class="quem" id="aQuem"></p><ol class="etapas" id="etapas"></ol></div>
+  <div class="palco" id="palco"></div>
+</div></section>
+<section class="precos" id="precos"><h2>Preço na parede, sem surpresa</h2><p id="pTxt"></p><div class="tab"><table><thead><tr><th scope="col">Porte</th><th scope="col">Banho</th><th scope="col">Banho e tosa higiênica</th><th scope="col">Banho e tosa completa</th></tr></thead><tbody id="tab"></tbody></table></div></section>
+<section class="racao" id="racao"><div class="cx2">
+  <div class="t"><h2>A ração chega antes de acabar</h2><p>Diga o peso do seu cachorro e o tamanho do saco. Cada pote é um dia de comida, e a gente entrega o próximo quando faltarem três.</p>
+    <div class="regua"><label for="peso"><span>Peso</span><output id="oPeso" for="peso"></output></label><input type="range" id="peso" min="2" max="50" value="22"></div>
+    <fieldset style="margin-top:14px"><legend>Tamanho do saco</legend><div class="ops" id="sacos"></div></fieldset></div>
+  <div><p class="dura" id="dura" aria-live="polite"></p><div class="potes" id="potes" aria-hidden="true"></div><button class="btn esc" id="bRac" type="button">Quero receber antes de acabar</button><p class="fonte">Estimativa para cachorro adulto com ração seca comum. A medida certa está na embalagem ou com o veterinário.</p></div>
+</div></section>
+<section class="duv"><h2>Antes de vir</h2><div id="duv"></div></section>
+</main>
+<footer class="casa"><div class="cx2"><div class="g" aria-hidden="true">Focinho</div><div><h3>Horário</h3><p>Segunda a sexta, das 8h às 18h</p><p>Sábado, das 8h às 13h</p></div><div><h3>Onde fica</h3><p>Rua do Osso, 123 (endereço de exemplo)</p><p><a href="#agendar">Agendar o banho</a></p></div></div>
+<div class="av"><p>O Focinho não existe: é um petshop de demonstração. Nomes, preços e horários são exemplos, nada é enviado nem cobrado, e tudo fica só neste aparelho.</p><p>Fotos: banco gratuito Unsplash. O barro do cachorro da abertura foi pintado por nós. Os bichos das fotos não têm ligação com a loja.</p></div></footer>
+<a class="btn fixo" id="fixo" href="#agendar">Agendar o banho</a>
+</div>
+<div id="adm" hidden></div>
+<dialog id="dlg" aria-labelledby="dTit"></dialog>
+<script>
+"use strict";
+/* ===== configuração do petshop ===== */
+const SENHA="a3ae9dbc6d35870747736b248bd00294b6de70fdcc9d640889255a3d7b8d3515",CHAVE="focinho_v1",LUGARES=2;/* bichos atendidos ao mesmo tempo */
+const PORTES={
+ gato:{n:"Gato",d:"qualquer tamanho",a:60,img:[520,1223],alt:"Gato branco peludo de olhos amarelos"},
+ pequeno:{n:"Pequeno",d:"até 10 kg",a:44,img:[560,567],alt:"Cachorro pequeno cor de caramelo dando a pata"},
+ medio:{n:"Médio",d:"de 10 a 25 kg",a:68,img:[520,1003],alt:"Cachorro médio de pelo branco enrolado, sentado"},
+ grande:{n:"Grande",d:"mais de 25 kg",a:86,img:[520,1252],alt:"Cachorro grande cor de caramelo com uma orelha em pé"}};
+const PRECO0={gato:[70,95,120],pequeno:[50,70,95],medio:[65,85,115],grande:[90,115,160]};
+const SERV=["Só banho","Banho e tosa higiênica","Banho e tosa completa"],MINS={gato:60,pequeno:60,medio:75,grande:90},MAIS=[0,15,45],PELO=15;
+const EXTRAS=[["hid","Hidratação",25],["den","Escovar os dentes",15],["nos","Tirar os nós",30],["bus","Buscar e levar em casa",20]];
+const ETAPAS=["Chegou","No banho","Secando","Pronto para ir embora"],ACAO=["Começar o banho","Levar para secar","Está pronto","Foi para casa"];
+const SACOS=[[3,69],[10,169],[15,229]];
+const DUV=[["E se ele tiver medo?","Conte na hora de marcar. A observação aparece em destaque para quem vai dar o banho, que separa mais tempo e deixa o secador no mínimo."],
+ ["Precisa estar com a vacina em dia?","Precisa. Traga a carteirinha na primeira vez, e o petshop deixa anotado."],
+ ["Quanto tempo demora?","De uma a duas horas e pouco, conforme o porte e a tosa. Você acompanha pela tela e só sai de casa quando estiver pronto."],
+ ["Vocês dão banho em gato?","Damos, em horário mais calmo e longe dos cachorros. Traga na caixinha de transporte."],
+ ["Não vou conseguir ir. E agora?","Desmarque com pelo menos duas horas de antecedência, para outro bicho aproveitar o horário."]];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const brl=v=>"R$\u00a0"+(Number.isInteger(v)?v:v.toFixed(2).replace(".",","));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dig=s=>String(s).replace(/\D/g,""),dois=n=>String(n).padStart(2,"0"),hm=m=>dois(Math.floor(m/60))+":"+dois(m%60);
+const iso=d=>d.getFullYear()+"-"+dois(d.getMonth()+1)+"-"+dois(d.getDate()),dia=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const deIso=s=>new Date(s+"T12:00"),nomeDia=s=>s===iso(dia(0))?"hoje":s===iso(dia(1))?"amanhã":deIso(s).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("focinho:"+t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const foto=(p,x="")=>`<img src="fotos/${p}.webp" width="${PORTES[p].img[0]}" height="${PORTES[p].img[1]}" ${x}>`;
+
+/* ===== dados: só neste aparelho ===== */
+const ex=(id,pet,porte,serv,h,et,nome,obs,d=0,extras=[])=>({id,pet,porte,pelo:"curto",serv,extras,freq:0,dia:iso(dia(d)),h,min:MINS[porte]+MAIS[serv],et,nome:nome+" (exemplo)",tel:"",end:extras.includes("bus")?"Rua das Flores, 120":"",obs,v:PRECO0[porte][serv]+EXTRAS.filter(e=>extras.includes(e[0])).reduce((a,e)=>a+e[2],0)});
+const novo=()=>({preco:structuredClone(PRECO0),seq:10,meu:null,dentro:false,
+ ag:[ex("F1","Nina","medio",2,510,2,"Carla","Tem medo de secador"),ex("F2","Thor","grande",0,570,1,"Seu Valdir","",0,["bus"]),ex("F3","Paçoca","pequeno",1,660,0,"Jéssica","Alergia a perfume"),ex("F4","Nuvem","gato",0,480,3,"Rafael",""),ex("F5","Bidu","pequeno",0,540,0,"Marlene","",deProx(1)),ex("F6","Frida","medio",1,840,0,"Otávio","Morde quando mexe na pata",deProx(1))],
+ rac:[{id:"R1",nome:"Carla (exemplo)",tel:"",peso:14,kg:10,v:169,dia:iso(dia(2)),ok:false},{id:"R2",nome:"Seu Valdir (exemplo)",tel:"",peso:34,kg:15,v:229,dia:iso(dia(9)),ok:false}]});
+function deProx(n){let d=n;while(dia(d).getDay()===0)d++;return d}
+let S;function ler(){try{const x=JSON.parse(localStorage.getItem(CHAVE));if(x&&Array.isArray(x.ag))return {...novo(),...x}}catch(e){}return novo()}
+S=ler();const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){}};
+/* outra aba aberta: o painel avança e a tela do cliente muda junto */
+addEventListener("storage",e=>{if(e.key===CHAVE||e.key===null){const d=S.dentro;S=ler();S.dentro=d;tudo()}});
+
+/* ===== abertura: dar banho no cachorro ===== */
+const cao=$("#cao"),lama=$("#lama"),esp=$("#espuma"),cl=lama.getContext("2d",{willReadFrequently:true}),ce=esp.getContext("2d"),sujo=new Image(),calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const N=22;let grade=[],lavado=0,bolhas=[],gotas=[],rodando=false,fim=false,ultimo=null,mexeu=false,auto=0,LW=0,LH=0,E=1;
+/* uma bolha desenhada uma vez e carimbada muitas */
+const bolha=(()=>{const c=document.createElement("canvas");c.width=c.height=96;const g=c.getContext("2d"),r=g.createRadialGradient(36,32,4,48,48,46);r.addColorStop(0,"#fff");r.addColorStop(.62,"#fdfeff");r.addColorStop(.88,"#dcecf6");r.addColorStop(1,"#b4d2e4");g.fillStyle=r;g.beginPath();g.arc(48,48,46,0,7);g.fill();g.fillStyle="#fff";g.beginPath();g.ellipse(32,28,9,6,-.7,0,7);g.fill();return c})();
+function mede(){const r=lama.getBoundingClientRect(),w=lama.offsetWidth,h=lama.offsetHeight;E=Math.min(devicePixelRatio||1,1.5);if(!w)return;
+ if(Math.abs(w-LW)<2&&Math.abs(h-LH)<2)return;
+ LW=w;LH=h;lama.width=w*E;lama.height=h*E;esp.width=w*1.28*E;esp.height=h*1.16*E;fim?cl.clearRect(0,0,lama.width,lama.height):suja()}
+function suja(){if(!sujo.naturalWidth||!LW)return;cl.globalCompositeOperation="source-over";cl.clearRect(0,0,lama.width,lama.height);cl.drawImage(sujo,0,0,lama.width,lama.height);
+ const m=document.createElement("canvas");m.width=m.height=N;const g=m.getContext("2d",{willReadFrequently:true});g.drawImage(sujo,0,0,N,N);const d=g.getImageData(0,0,N,N).data;grade=[];for(let i=0;i<N*N;i++)grade.push(d[i*4+3]>150?0:-1);
+ lavado=0;bolhas=[];gotas=[];fim=false;cao.classList.remove("limpo");$("#prog").style.setProperty("--p",0);$("#auto").textContent="Lavar por mim";$("#lama").style.opacity=1}
+function esfrega(x,y,f=1){/* x e y de 0 a 1 dentro da foto */
+ if(fim||!grade.length)return;const R=.115*LW,px=x*LW,py=y*LH,a=ultimo||{x:px,y:py};
+ cl.globalCompositeOperation="destination-out";cl.lineCap="round";cl.lineJoin="round";
+ for(const [k,al] of [[1.9,.35],[1.35,.6],[.9,1]]){cl.globalAlpha=al;cl.lineWidth=R*k*E;cl.beginPath();cl.moveTo(a.x*E,a.y*E);cl.lineTo(px*E+.01,py*E);cl.stroke()}cl.globalAlpha=1;
+ const q=Math.hypot(px-a.x,py-a.y),n=Math.min(9,1+q/9)*f;
+ for(let i=0;i<n;i++){const t=Math.random(),an=Math.random()*7,rr=Math.sqrt(Math.random())*R*.95,bx=a.x+(px-a.x)*t+Math.cos(an)*rr,by=a.y+(py-a.y)*t+Math.sin(an)*rr,ci=Math.floor(by/LH*N)*N+Math.floor(bx/LW*N);
+  if(bolhas.length<900&&grade[ci]>=0)bolhas.push({x:bx,y:by,r:(.012+Math.random()**2*.05)*LW,t:0,v:2.2+Math.random()*2.6,g:0,c:0})}
+ const steps=Math.max(1,Math.ceil(q/(LW/N)));for(let s=0;s<=steps;s++){const sx=a.x+(px-a.x)*s/steps,sy=a.y+(py-a.y)*s/steps;for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(grade[j*N+i]===0&&Math.hypot((i+.5)/N*LW-sx,(j+.5)/N*LH-sy)<R*.85)grade[j*N+i]=1}
+ ultimo={x:px,y:py};const tot=grade.filter(v=>v>=0).length,ok=grade.filter(v=>v===1).length;lavado=ok/tot;$("#prog").style.setProperty("--p",Math.min(1,lavado/.8));roda();if(lavado>.8)enxagua()}
+function enxagua(){if(fim)return;fim=true;ultimo=null;$("#prog").style.setProperty("--p",1);let y=0;const passo=()=>{y+=calmo?1:.028;cl.globalCompositeOperation="destination-out";cl.globalAlpha=1;cl.fillRect(0,0,lama.width,y*lama.height);bolhas.forEach(b=>{if(b.y<y*LH*1.05&&!b.c){b.c=1;b.g=1+Math.random()*3}});if(y<1.1)requestAnimationFrame(passo);else{cao.classList.add("limpo");
+  if(!calmo){cao.classList.add("sacode");for(let i=0;i<120;i++){const an=-Math.PI*Math.random(),v=5+Math.random()*13;gotas.push({x:LW*(.25+Math.random()*.5),y:LH*(.2+Math.random()*.5),vx:Math.cos(an)*v,vy:Math.sin(an)*v,r:1.5+Math.random()*4.5,t:1})}roda();setTimeout(()=>cao.classList.remove("sacode"),950)}
+  diz("Agora sim. Cheiroso.","Foi só um banho. Aqui ele ganha unhas cortadas, ouvidos limpos e hora marcada.");$("#auto").textContent="Sujar de novo"}};passo();roda()}
+function diz(h,p){const f=$("#fala");f.classList.add("troca");setTimeout(()=>{f.querySelector("h1").textContent=h;f.querySelector("p").textContent=p;f.classList.remove("troca")},calmo?0:280)}
+let ant=0;function roda(){if(!rodando){rodando=true;ant=performance.now();requestAnimationFrame(quadro)}}
+function quadro(t){const dt=Math.min(.05,(t-ant)/1000),k=dt*60;ant=t;ce.setTransform(E,0,0,E,.14*LW*E,.12*LH*E);ce.clearRect(-.2*LW,-.2*LH,LW*1.6,LH*1.6);
+ bolhas=bolhas.filter(b=>{b.t+=dt;let r=b.r*Math.min(1,b.t*7);if(b.c){b.g+=.35*k;b.y+=b.g*k;r*=.98}else{b.y+=.12*k;if(b.t>b.v)r*=Math.max(0,1-(b.t-b.v)*1.6)}if(r<.4&&b.t>.2||b.y>LH*1.1)return false;ce.drawImage(bolha,b.x-r,b.y-r,r*2,r*2);return true});
+ if(gotas.length){ce.fillStyle="#e4f5ff";gotas=gotas.filter(g=>{g.x+=g.vx*k;g.y+=g.vy*k;g.vy+=.5*k;g.t-=dt*.9;if(g.t<=0)return false;ce.globalAlpha=Math.min(1,g.t*2);ce.beginPath();ce.arc(g.x,g.y,g.r,0,7);ce.fill();return true});ce.globalAlpha=1}
+ if(bolhas.length||gotas.length)requestAnimationFrame(quadro);else{rodando=false;ce.clearRect(-.2*LW,-.2*LH,LW*1.6,LH*1.6)}}
+const sab=$("#sabao"),poe=(x,y)=>{sab.style.transform=`translate(${x*LW-sab.clientWidth/2}px,${y*LH-sab.clientHeight/2}px) rotate(${(x-.5)*36}deg)`};
+const onde=e=>{const r=lama.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+let preso=false;
+cao.addEventListener("pointerdown",e=>{para();preso=true;try{cao.setPointerCapture(e.pointerId)}catch(_){}ultimo=null;const p=onde(e);poe(...p);esfrega(...p)});
+cao.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"&&!preso)return;para();for(const v of (e.getCoalescedEvents?.()||[]).concat(e).slice(-6)){const p=onde(v);poe(...p);esfrega(...p)}});
+["pointerup","pointercancel","pointerleave"].forEach(n=>cao.addEventListener(n,()=>{preso=false;ultimo=null}));
+const para=()=>{mexeu=true;cancelAnimationFrame(auto);auto=0};
+/* o sabonete anda sozinho: um pedacinho ao abrir a página, para mostrar que dá, ou o banho todo no botão */
+function passeia(ate,seg){cancelAnimationFrame(auto);ultimo=null;const t0=performance.now();const f=t=>{const u=Math.min(ate,(t-t0)/1000/seg);const x=.5+.42*Math.cos(u*34),y=.13+u*.87;poe(x,y);esfrega(x,y,.7);if(u<ate&&!fim)auto=requestAnimationFrame(f);else{auto=0;ultimo=null;if(ate===1&&!fim)enxagua()}};auto=requestAnimationFrame(f)}
+$("#auto").onclick=()=>{if(fim){suja();diz("Rolou na lama de novo?","Passe o sabonete nele. O resto a gente resolve aqui no petshop.");poe(.7,.5);return}mexeu=true;if(calmo){enxagua()}else passeia(1,3.4)};
+sujo.onload=()=>{mede();suja();poe(.72,.52);if(!calmo)setTimeout(()=>{if(!mexeu)passeia(.2,6)},900)};sujo.src="fotos/heroi-sujo.webp";
+addEventListener("resize",mede);
+
+/* ===== agendar ===== */
+const F=$("#ficha"),V={porte:"pequeno",dia:null,h:null};
+$("#fila").innerHTML=Object.entries(PORTES).map(([k,p])=>`<label class="bicho" style="--a:${p.a}"><input type="radio" name="porte" value="${k}" ${k===V.porte?"checked":""}>${foto(k,`alt="${p.alt}" loading="lazy"`)}<span><b>${p.n}</b>${p.d}</span></label>`).join("");
+$("#extras").innerHTML=EXTRAS.map(e=>`<label class="op"><input type="checkbox" name="ext" value="${e[0]}">${e[1]} <small>+ ${brl(e[2])}</small></label>`).join("");
+$("#maisPelo").textContent="+ "+brl(PELO);
+$("#duv").innerHTML=DUV.map(d=>`<details><summary>${d[0]}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>${d[1]}</p></details>`).join("");
+const val=n=>F.elements[n].value;
+function pedido(){const serv=+(F.querySelector("[name=serv]:checked")?.value||0),ext=$$("[name=ext]:checked").map(i=>i.value),pelo=val("pelo"),freq=+val("freq");
+ const lin=[[SERV[serv],S.preco[V.porte][serv]]];if(pelo==="longo")lin.push(["Pelo longo",PELO]);EXTRAS.filter(e=>ext.includes(e[0])).forEach(e=>lin.push([e[1],e[2]]));
+ const cheio=lin.reduce((a,l)=>a+l[1],0),d=freq===15?.1:freq===30?.05:0,desc=Math.round(cheio*d);if(desc)lin.push([freq===15?"A cada 15 dias":"Todo mês",-desc]);
+ return {serv,ext,pelo,freq,lin,v:cheio-desc,min:MINS[V.porte]+MAIS[serv]}}
+const FERIADO=["01-01","04-21","05-01","09-07","10-12","11-02","11-15","11-20","12-25"];/* nacionais de data fixa */
+const fecha=d=>d.getDay()===6?780:1080;
+function livres(d,min){const k=iso(d),o=[],agora=new Date(),ja=k===iso(agora)?agora.getHours()*60+agora.getMinutes()+30:0;
+ for(let h=480;h+min<=fecha(d);h+=60){/* o dia inteiro é medido de meia em meia hora */
+  let cheio=false;for(let t=h;t<h+min;t+=30)if(S.ag.filter(a=>a.dia===k&&a.h<t+30&&a.h+a.min>t).length>=LUGARES)cheio=true;
+  if(h>=ja)o.push([h,!cheio])}return o}
+function dias(min){const o=[];for(let i=0;o.length<12;i++){const d=dia(i);if(d.getDay()&&!FERIADO.includes(iso(d).slice(5))&&livres(d,min).some(x=>x[1]))o.push(d)}return o}
+function form(){const p=pedido(),sv=p.serv;
+ $("#servs").innerHTML=SERV.map((s,i)=>`<label class="op"><input type="radio" name="serv" value="${i}" ${i===sv?"checked":""}>${s} <small>${brl(S.preco[V.porte][i])}</small></label>`).join("");
+ const D=dias(p.min);if(!D.some(d=>iso(d)===V.dia)){V.dia=iso(D[0]);V.h=null}
+ $("#dias").innerHTML=D.map(d=>`<label class="op"><input type="radio" name="dia" value="${iso(d)}" ${iso(d)===V.dia?"checked":""}><span>${iso(d)===iso(dia(0))?"hoje":d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</span></label>`).join("");
+ const L=livres(deIso(V.dia),p.min);if(!L.some(x=>x[0]===V.h&&x[1]))V.h=null;
+ $("#horas").innerHTML=L.map(([h,ok])=>`<label class="op"><input type="radio" name="hora" value="${h}" ${h===V.h?"checked":""} ${ok?"":"disabled"}>${hm(h)}</label>`).join("")||"<p>Neste dia não cabe mais um atendimento desse tamanho. Escolha outro dia.</p>";
+ $("#cxEnd").hidden=!p.ext.includes("bus");resumo()}
+function resumo(){const p=pedido(),n=val("pet").trim();
+ $("#rTit").textContent=n?"Banho para "+n:"Seu banho";$("#rQuando").textContent=V.h===null?"Falta escolher o horário":nomeDia(V.dia)+", às "+hm(V.h)+". Pronto por volta das "+hm(V.h+p.min)+".";
+ $("#rQuando").textContent=$("#rQuando").textContent.replace(/^./,c=>c.toUpperCase());
+ $("#rLin").innerHTML=p.lin.map(l=>`<div><dt>${l[0]}</dt><dd>${l[1]<0?"− "+brl(-l[1]):brl(l[1])}</dd></div>`).join("");$("#rTot").textContent=brl(p.v)}
+const refaz=(sel)=>{form();if(sel)$(sel)?.focus({preventScroll:true})};
+$("#fila").addEventListener("change",e=>{V.porte=e.target.value;form()});
+F.addEventListener("change",e=>{const t=e.target,n=t.name;if(n==="dia"){V.dia=t.value;V.h=null;const x=$("#dias").scrollLeft;refaz(`[name=dia][value="${t.value}"]`);$("#dias").scrollLeft=x}else if(n==="hora"){V.h=+t.value;$("#e-hora").hidden=true;resumo()}else if(n==="serv")refaz(`[name=serv][value="${t.value}"]`);else if(t.type==="checkbox"||t.type==="radio")form()});
+const mascara=t=>{const d=dig(t).slice(0,11);return d.length<3?d:`(${d.slice(0,2)}) ${d.length>10?d.slice(2,7)+"-"+d.slice(7):d.length>6?d.slice(2,6)+"-"+d.slice(6):d.slice(2)}`};
+const telOk=t=>/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(dig(t));
+F.addEventListener("input",e=>{const t=e.target;if(t.name==="tel")t.value=mascara(t.value);if(t.name==="pet")resumo();if(t.getAttribute("aria-invalid")){t.removeAttribute("aria-invalid");$("#e-"+t.name).hidden=true}});
+F.addEventListener("submit",e=>{e.preventDefault();const p=pedido(),mau=[];
+ const ver=(n,ok)=>{$("#e-"+n).hidden=ok;const el=F.elements[n];if(!ok){el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby","e-"+n);mau.push(el)}};
+ ver("pet",!!val("pet").trim());if(p.ext.includes("bus"))ver("end",val("end").trim().length>4);
+ if(!livres(deIso(V.dia),p.min).some(x=>x[0]===V.h&&x[1])){$("#e-hora").hidden=false;mau.push($("#horas input:not(:disabled)")||$("#dias input"))}
+ ver("nome",!!val("nome").trim());ver("tel",telOk(val("tel")));
+ if(mau.length){mau[0].focus();mau[0].scrollIntoView({block:"center"});return}
+ const a={id:"F"+(++S.seq),pet:val("pet").trim(),porte:V.porte,pelo:p.pelo,serv:p.serv,extras:p.ext,freq:p.freq,dia:V.dia,h:V.h,min:p.min,et:0,nome:val("nome").trim(),tel:dig(val("tel")),end:p.ext.includes("bus")?val("end").trim():"",obs:val("obs").trim(),v:p.v};
+ S.ag.push(a);S.meu=a.id;salvar();F.reset();V.h=null;tudo();
+ janela(`<h2 id="dTit">${esc(a.pet)} tem hora marcada</h2><p><b>${esc(nomeDia(a.dia).replace(/^./,c=>c.toUpperCase()))}, às ${hm(a.h)}.</b> ${SERV[a.serv]}, ${brl(a.v)}, para pagar na retirada.${a.freq?` Os próximos ficam para cada ${a.freq} dias.`:""}</p><p>No site de verdade, esta mensagem chega no seu WhatsApp:</p><p class="zap">Oi, ${esc(a.nome.split(" ")[0])}! O banho de ${esc(a.pet)} está marcado para ${esc(nomeDia(a.dia))}, às ${hm(a.h)}. Acompanhe tudo pelo site do Focinho.</p><div class="row"><button class="btn esc" data-vai="acompanhar">Acompanhar</button><button class="link" data-vai="petshop">Ver chegar no painel do petshop</button></div>`)});
+
+/* ===== acompanhar ===== */
+const ARTE=`<svg class="esp2" viewBox="0 0 400 130" aria-hidden="true"><g fill="#fff" stroke="#c9e2f0" stroke-width="3"><circle cx="50" cy="96" r="30"/><circle cx="350" cy="94" r="32"/><circle cx="96" cy="72" r="34"/><circle cx="306" cy="70" r="36"/><circle cx="146" cy="96" r="36"/><circle cx="256" cy="94" r="38"/><circle cx="200" cy="84" r="34"/><circle cx="72" cy="34" r="11"/><circle cx="332" cy="22" r="14"/><circle cx="366" cy="48" r="8"/></g></svg>
+<svg class="banh" viewBox="0 0 440 190" aria-hidden="true"><path d="M18 26h404c0 100-40 164-110 164H128C58 190 18 126 18 26z" fill="#0f4a3c"/><rect x="0" y="6" width="440" height="36" rx="18" fill="#1c6352"/><rect x="18" y="11" width="404" height="6" rx="3" fill="#3b8a76"/><text x="220" y="124" text-anchor="middle" font-family="Bagel Fat One" font-size="62" fill="#ff9cc2">Focinho</text></svg>
+<svg class="vento" viewBox="0 0 400 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M4 46h70c26 0 26-34 4-34-14 0-18 12-12 20M0 86h50M10 126h48c22 0 22 30 4 30"/><path d="M396 46h-60c-26 0-26-34-4-34 14 0 18 12 12 20M400 86h-46M392 126h-44c-22 0-22 30-4 30"/></g></svg>
+<svg class="brilho" viewBox="0 0 400 240" aria-hidden="true"><g fill="#fff"><path id="es" d="M50 30c4 26 10 32 36 36-26 4-32 10-36 36-4-26-10-32-36-36 26-4 32-10 36-36z"/><path d="M350 10c4 22 9 27 31 31-22 4-27 9-31 31-4-22-9-27-31-31 22-4 27-9 31-31z"/><path d="M366 130c3 16 7 20 23 23-16 3-20 7-23 23-3-16-7-20-23-23 16-3 20-7 23-23zM30 150c3 14 6 17 20 20-14 3-17 6-20 20-3-14-6-17-20-20 14-3 17-6 20-20z"/></g></svg>`;
+function acomp(){const m=S.ag.find(a=>a.id===S.meu),a=m||S.ag.find(x=>x.id==="F1")||ex("F1","Nina","medio",2,510,1,"","");
+ const fut=m&&m.et===0&&m.dia>iso(dia(0));
+ $("#aTxt").hidden=!!m;$("#aQuem").textContent=m?`${m.pet}: ${m.et>3?"já foi para casa":fut?"marcado para "+nomeDia(m.dia)+", às "+hm(m.h):"hoje, "+hm(m.h)}`:"Exemplo: a Nina, que veio para banho e tosa";
+ $("#etapas").innerHTML=ETAPAS.map((t,i)=>{const e=fut?-1:a.et;return `<li class="${e>i?"ok":e===i?"ja":""}" ${e===i?'aria-current="step"':""}>${i===0&&m&&m.et===0?"Esperando "+esc(m.pet)+" chegar":t}</li>`}).join("");
+ const p=$("#palco");if(p.dataset.p!==a.porte){p.dataset.p=a.porte;p.innerHTML=foto(a.porte,`alt="${PORTES[a.porte].alt}" loading="lazy"`)+ARTE}
+ p.dataset.e=a.et}
+
+/* ===== preços ===== */
+function precos(){$("#pTxt").textContent=`Pelo longo ou enrolado soma ${brl(PELO)}. Unhas e ouvidos já entram em qualquer banho.`;$("#desde").textContent=brl(Math.min(...Object.values(S.preco).map(p=>p[0])));
+ $("#tab").innerHTML=Object.entries(PORTES).map(([k,p])=>`<tr><th scope="row">${p.n}<small>${p.d}</small></th>${S.preco[k].map(v=>`<td>${brl(v)}</td>`).join("")}</tr>`).join("")}
+
+/* ===== ração =====
+ energia de um cão adulto castrado: 1,6 x 70 x peso^0,75 kcal por dia; ração seca comum: 3,6 kcal por grama */
+$("#sacos").innerHTML=SACOS.map(([k,v],i)=>`<label class="op"><input type="radio" name="saco" value="${i}" ${i===2?"checked":""}>${k} kg <small>${brl(v)}</small></label>`).join("");
+const POTE='<svg viewBox="0 0 40 30"><path class="f" d="M9 13C9 3 31 3 31 13z"/><path d="M5 12h30l4 15a2 2 0 0 1-2 3H3a2 2 0 0 1-2-3z" fill="#0f4a3c"/></svg>';
+const conta=()=>{const kg=+$("#peso").value,[saco,v]=SACOS[+$("[name=saco]:checked").value],g=1.6*70*kg**.75/3.6;return {kg,saco,v,g:Math.round(g/5)*5,dias:Math.floor(saco*1000/g)}};
+function racao(){const c=conta();$("#oPeso").textContent=c.kg+" kg";$("#dura").textContent=`${c.saco} kg duram uns ${c.dias} dias, com ${c.g} g por dia.`;const n=Math.min(c.dias,120);$("#potes").innerHTML=POTE.repeat(n);$("#potes").style.gridTemplateColumns=`repeat(auto-fill,minmax(${n>70?22:n>40?30:38}px,1fr))`}
+$("#peso").oninput=racao;$("#sacos").onchange=racao;
+$("#bRac").onclick=()=>{const c=conta(),d=dia(Math.max(1,c.dias-3));while(d.getDay()===0)d.setDate(d.getDate()-1);
+ janela(`<form id="fRac" class="dj" style="padding:0" novalidate><h2 id="dTit">Próxima entrega: ${d.toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}</h2><p>Saco de ${c.saco} kg, ${brl(c.v)}, para um cachorro de ${c.kg} kg. Contamos que o saco foi aberto hoje.</p><div class="cx"><label><span class="lab">Seu nome</span><input name="n" maxlength="40" autocomplete="name"></label></div><div class="cx"><label><span class="lab">Seu WhatsApp</span><input name="t" type="tel" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="(00) 00000-0000"></label></div><p class="erro" id="eR" role="alert" style="color:#a3260c" hidden>Preencha o nome e o número com DDD.</p><button class="btn esc">Combinar a entrega</button></form>`);
+ const f=$("#fRac");f.t.oninput=()=>f.t.value=mascara(f.t.value);f.onsubmit=e=>{e.preventDefault();const n=f.n.value.trim();if(!n||!telOk(f.t.value)){$("#eR").hidden=false;(n?f.t:f.n).focus();return}
+  S.rac.push({id:"R"+(++S.seq),nome:n,tel:dig(f.t.value),peso:c.kg,kg:c.saco,v:c.v,dia:iso(d),ok:false});salvar();tudo();janela(`<h2 id="dTit">Combinado, ${esc(n.split(" ")[0])}</h2><p>O petshop já tem a sua entrega na lista. No site de verdade, você recebe uma mensagem na véspera para confirmar.</p><div class="row"><button class="btn esc" data-fecha>Fechar</button><button class="link" data-vai="petshop">Ver no painel do petshop</button></div>`)}};
+
+/* ===== janelas ===== */
+const dlg=$("#dlg");function janela(h){dlg.innerHTML=`<div class="dj">${h}</div>`;if(!dlg.open)dlg.showModal()}
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-fecha]"))dlg.close();const v=e.target.closest("[data-vai]");if(v){dlg.close();if(v.dataset.vai==="petshop")modo(true);else $("#acompanhar").scrollIntoView()}});
+
+/* ===== painel ===== */
+let aba="hoje";
+function painel(){const A=$("#adm");
+ if(!S.dentro){A.innerHTML=`<form class="entra" id="fSenha"><h2>Painel do petshop</h2><p>Na demonstração, a senha é <b>1234</b>.</p><div class="cx"><label><span class="lab">Senha</span><input type="password" id="senha" inputmode="numeric" autocomplete="off"></label><p class="erro" id="eS" role="alert" hidden>Senha errada. Tente 1234.</p></div><button class="btn esc">Entrar</button></form>`;
+  $("#fSenha").onsubmit=async e=>{e.preventDefault();if(await hash($("#senha").value)===SENHA){S.dentro=true;salvar();painel()}else{$("#eS").hidden=false;$("#senha").select()}};return}
+ const h=iso(dia(0)),H=S.ag.filter(a=>a.dia===h).sort((a,b)=>a.h-b.h),ab=[["hoje","Hoje"],["prox","Próximos dias"],["rac","Ração"],["preco","Preços"]];let c="";
+ if(aba==="hoje"){const ativos=H.filter(a=>a.et<4),din=H.reduce((s,a)=>s+a.v,0);
+  c=`<p class="resumo">${ativos.length} ${ativos.length===1?"bicho":"bichos"} para atender, ${brl(din)} no dia.</p><div class="quadro">${["Chegando","No banho","Secando","Prontos"].map((t,i)=>{const L=H.filter(a=>a.et===i);return `<section class="col c${i}"><h3>${t}<span>${L.length}</span></h3>${L.map(cartao).join("")||'<p class="vazio">Ninguém aqui agora.</p>'}</section>`}).join("")}</div>`}
+ if(aba==="prox"){const L=S.ag.filter(a=>a.dia>h).sort((a,b)=>a.dia.localeCompare(b.dia)||a.h-b.h);let u="";c='<div class="lista">'+(L.map(a=>{const t=a.dia!==u?`<h3 class="dia">${esc(nomeDia(a.dia).replace(/^./,x=>x.toUpperCase()))}</h3>`:"";u=a.dia;return t+`<div class="li"><div><b>${hm(a.h)} · ${esc(a.pet)}</b><p>${linha(a)}</p>${a.obs?`<p><b style="font:600 15px Rubik">Atenção:</b> ${esc(a.obs)}</p>`:""}</div><button class="link" data-des="${a.id}">Desmarcar</button></div>`}).join("")||'<p class="vazio">Nada marcado ainda. Marque um banho como cliente para ver chegar aqui.</p>')+"</div>"}
+ if(aba==="rac")c='<div class="lista"><p class="resumo">Quem está perto de ficar sem ração, na ordem da entrega.</p>'+(S.rac.filter(r=>!r.ok).sort((a,b)=>a.dia.localeCompare(b.dia)).map(r=>`<div class="li"><div><b>${esc(r.nome)}</b><p>Saco de ${r.kg} kg, ${brl(r.v)}. Cachorro de ${r.peso} kg${r.tel?", "+mascara(r.tel):""}.</p><p>Entregar ${esc(nomeDia(r.dia))}</p></div><button class="btn esc p" data-ent="${r.id}">Entregue</button></div>`).join("")||'<p class="vazio">Nenhuma entrega na lista.</p>')+"</div>";
+ if(aba==="preco")c=`<div class="pr"><p class="resumo">Mude um valor e o site do cliente já mostra o preço novo.</p><div class="tab" style="margin:0"><table><thead><tr><th scope="col">Porte</th>${SERV.map(s=>`<th scope="col">${s}</th>`).join("")}</tr></thead><tbody>${Object.entries(PORTES).map(([k,p])=>`<tr><th scope="row">${p.n}</th>${S.preco[k].map((v,i)=>`<td><input type="number" min="1" max="2000" step="1" value="${v}" data-pr="${k}" data-i="${i}" aria-label="${p.n}, ${SERV[i]}, em reais"></td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+ A.innerHTML=`<div class="pcab"><h2>${{hoje:"Hoje no Focinho",prox:"Próximos dias",rac:"Entregas de ração",preco:"Preços"}[aba]}</h2><div class="abas">${ab.map(([k,t])=>`<button data-aba="${k}" aria-pressed="${k===aba}">${t}</button>`).join("")}<button data-sair>Sair</button></div></div>${c}`}
+const linha=a=>esc([SERV[a.serv],PORTES[a.porte].n.toLowerCase(),a.pelo==="longo"?"pelo longo":"",...EXTRAS.filter(e=>a.extras.includes(e[0])).map(e=>e[1].toLowerCase()),a.nome,a.tel?mascara(a.tel):"",a.freq?"a cada "+a.freq+" dias":"",brl(a.v)].filter(Boolean).join(", "));
+const cartao=a=>`<article class="pc"><div class="ft">${foto(a.porte,'alt=""')}</div><div><b>${esc(a.pet)}</b><p>${hm(a.h)}, pronto ${hm(a.h+a.min)}</p><p>${esc(a.nome)}</p></div><p class="lg">${linha({...a,nome:""})}</p>${a.end?`<p class="lg">Buscar em: ${esc(a.end)}</p>`:""}${a.obs?`<p class="lg al">${esc(a.obs)}</p>`:""}<button class="btn esc p" data-av="${esc(a.id)}">${ACAO[a.et]}</button></article>`;
+$("#adm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.aba){aba=d.aba;painel();$(`[data-aba=${aba}]`).focus()}
+ if("sair" in d){S.dentro=false;salvar();painel()}
+ if(d.av){const a=S.ag.find(x=>x.id===d.av);a.et++;salvar();tudo();if(a.et===3)janela(`<h2 id="dTit">${esc(a.pet)} está pronto para ir embora</h2><p>No sistema de verdade, esta mensagem sai sozinha para ${esc(a.nome)}:</p><p class="zap">Oi, ${esc(a.nome.replace(" (exemplo)",""))}! O banho de ${esc(a.pet)} terminou${a.extras.includes("bus")?" e já estamos levando para casa":". Pode vir buscar"}. O total ficou em ${brl(a.v)}.</p><button class="btn esc" data-fecha>Fechar</button>`);else $(`[data-av="${a.id}"]`)?.focus()}
+ if(d.ent){S.rac.find(r=>r.id===d.ent).ok=true;salvar();painel()}
+ if(d.des){const a=S.ag.find(x=>x.id===d.des);janela(`<h2 id="dTit">Desmarcar ${esc(a.pet)}?</h2><p>O horário das ${hm(a.h)} volta a ficar livre no site.</p><div class="row"><button class="btn esc" id="simD">Desmarcar</button><button class="link" data-fecha>Manter marcado</button></div>`);$("#simD").onclick=()=>{S.ag=S.ag.filter(x=>x!==a);if(S.meu===a.id)S.meu=null;salvar();dlg.close();tudo()}}});
+$("#adm").addEventListener("change",e=>{const d=e.target.dataset;if(d.pr){const v=Math.round(+e.target.value);if(v>=1&&v<=2000){S.preco[d.pr][+d.i]=v;salvar();form();precos()}e.target.value=S.preco[d.pr][+d.i]}});
+
+/* ===== cliente ou petshop ===== */
+function modo(p){$("#site").hidden=p;$("#adm").hidden=!p;$("#vC").setAttribute("aria-pressed",!p);$("#vL").setAttribute("aria-pressed",p);history.replaceState(null,"",p?"#painel":location.pathname+location.search);if(p){painel()}else{mede()}scrollTo({top:0,behavior:"instant"})}
+$("#vC").onclick=()=>modo(false);$("#vL").onclick=()=>modo(true);
+$("#reset").onclick=()=>{S=novo();salvar();F.reset();V.porte="pequeno";V.h=null;$("[name=porte][value=pequeno]").checked=true;suja();diz("Rolou na lama de novo?","Passe o sabonete nele. O resto a gente resolve aqui no petshop.");tudo();modo(false)};
+function tudo(){form();acomp();precos();if(!$("#adm").hidden&&!$("#adm").contains(document.activeElement?.closest("input")))painel()}
+/* no celular, o botão de agendar acompanha a página, menos na abertura e no próprio agendamento */
+const visto={topo:true,agendar:false},olho=new IntersectionObserver(es=>{es.forEach(e=>visto[e.target.id]=e.isIntersecting);$("#fixo").classList.toggle("on",!visto.topo&&!visto.agendar)});
+olho.observe($("#topo"));olho.observe($("#agendar"));
+/* exemplos de um dia que já passou voltam para hoje, para o painel nunca abrir vazio */
+if(S.ag.some(a=>/^F[1-6]$/.test(a.id)&&a.dia<iso(dia(0)))){const n=novo();S.ag=[...n.ag,...S.ag.filter(a=>!/^F[1-6]$/.test(a.id)&&a.dia>=iso(dia(0)))];if(!S.ag.some(a=>a.id===S.meu))S.meu=null;salvar()}
+racao();tudo();if(location.hash==="#painel")modo(true);
+addEventListener("hashchange",()=>{if(location.hash==="#painel")modo(true)});
+</script>
+</body>
+</html>
