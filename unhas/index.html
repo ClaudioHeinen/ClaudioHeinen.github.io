@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Garra Nail Studio | Demonstração</title>
+<meta name="description" content="Demonstração de site para nail designer: a cliente pinta a unha na tela, vê preço e tempo e marca o horário.">
+<meta name="theme-color" content="#f794ae">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/limelight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fotos/dedos.webp" as="image">
+<link rel="stylesheet" href="unhas.css">
+</head>
+<body>
+<div class="demo" role="group" aria-label="Demonstração">
+  <button type="button" id="vC" aria-pressed="true"><span class="lg">Ver como </span>cliente</button>
+  <button type="button" id="vP" aria-pressed="false"><span class="lg">Ver como </span>nail designer</button>
+  <button type="button" id="zera">Recomeçar</button>
+</div>
+
+<div id="cliente">
+<header class="banca">
+  <h1 class="vh">Garra Nail Studio</h1>
+  <div class="palco">
+    <svg id="mao" viewBox="190 95 1470 1275" role="group" aria-label="Mão para pintar: toque em uma unha para mudar só ela">
+      <text class="garra" x="905" y="1335" text-anchor="middle" aria-hidden="true">Garra</text>
+      <rect class="trave" x="425" y="1186" width="105" height="30" rx="4"/>
+      <image class="smb" href="fotos/sombra.webp" width="1800" height="1350" preserveAspectRatio="none"/>
+      <g id="sombras"></g>
+      <image id="dedos" href="fotos/dedos.webp" x="180" y="100" width="1500" height="1120"/>
+      <g id="unhas"></g>
+    </svg>
+  </div>
+  <div class="fala">
+    <p class="lema">Pinte a sua e já deixe marcada.</p>
+    <p class="dica" id="dica" aria-live="polite"></p>
+    <div class="grupo" data-aba="formato"><h2>Formato</h2><div class="formas" id="formas"></div>
+      <h2>Comprimento</h2><div class="chips" id="tams"></div></div>
+    <div class="grupo pele"><h2>Sua pele</h2><div class="peles" id="peles"></div></div>
+  </div>
+  <div class="mesa">
+    <div class="abas" role="group" aria-label="O que mudar"></div>
+    <div class="grupo" data-aba="cor"><h2>Cor</h2><div class="cores" id="cores"></div></div>
+    <div class="grupo" data-aba="arte"><h2>Desenho</h2><div class="artes" id="artes"></div></div>
+    <div class="grupo" data-aba="brilho"><h2>Acabamento</h2><div class="chips" id="brilhos"></div></div>
+  </div>
+</header>
+
+<div class="conta" id="conta">
+  <div><b id="cPreco"></b><span id="cTempo"></span></div>
+  <a class="bt" href="#marcar">Quero essa</a>
+</div>
+
+<main>
+<section class="prontas" aria-labelledby="hp">
+  <h2 id="hp">Sem ideia? Prove uma pronta.</h2>
+  <div class="tiras" id="prontas"></div>
+</section>
+
+<section class="fotos" aria-labelledby="hf">
+  <div class="txt"><h2 id="hf">Viu uma foto e quer igual?</h2>
+  <p>Toque na foto ou envie a sua. Ela vai junto com o seu horário e a Bia já separa o material.</p>
+  <label class="bt envia">Enviar minha foto<input type="file" id="arq" accept="image/*" class="vh"></label>
+  <p id="refmsg" role="status"></p></div>
+  <div class="mural" id="mural"></div>
+</section>
+
+<section class="volta" aria-labelledby="hm">
+  <div class="zoom"><svg id="cresce" viewBox="700 95 420 640" role="img" aria-label="Unha crescendo com os dias"><defs><radialGradient id="mg"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="mk"><ellipse cx="905" cy="400" rx="200" ry="315" fill="url(#mg)"/></mask><clipPath id="so"><path d="M720 90H1030V440L1000 560H880L790 470L720 300Z"/></clipPath></defs><image class="smb" mask="url(#mk)" href="fotos/sombra.webp" width="1800" height="1350" preserveAspectRatio="none"/><g id="cs"></g><g clip-path="url(#so)"><image href="fotos/dedos.webp" id="dedo2" x="180" y="100" width="1500" height="1120"/></g><g id="cu"></g></svg></div>
+  <div class="txt"><h2 id="hm">Já está na hora da manutenção?</h2>
+  <p>Arraste até bater com a sua unha.</p>
+  <label class="dias" for="dias"><output id="diasN" for="dias"></output> dias desde a última vez</label>
+  <input type="range" id="dias" min="0" max="45" value="21">
+  <p class="vered" id="vered" aria-live="polite"></p>
+  <button type="button" class="bt" id="btManut"></button></div>
+</section>
+
+<section class="marcar" id="marcar" aria-labelledby="hq" tabindex="-1"><div id="fluxo"></div></section>
+
+<section class="combinado" aria-labelledby="hc">
+  <h2 id="hc">Combinado não sai caro</h2>
+  <dl>
+    <div><dt>Atraso</dt><dd>Espero 15 minutos. Depois disso, a gente remarca para não apertar quem vem em seguida.</dd></div>
+    <div><dt>Sinal</dt><dd>R$ 40 por Pix para segurar o horário. O valor é descontado no dia.</dd></div>
+    <div><dt>Desmarcar</dt><dd>Avisando até a véspera, o sinal fica valendo para a próxima data.</dd></div>
+    <div><dt>Quebrou?</dt><dd>Conserto sem custo nos primeiros 7 dias.</dd></div>
+  </dl>
+</section>
+</main>
+<footer><b>Garra</b><p>Demonstração. Estúdio, pessoas, preços e regras são fictícios. Nada é enviado nem cobrado, e os dados ficam só neste aparelho. Fotos: Unsplash.</p></footer>
+</div>
+
+<main id="painel" hidden></main>
+<script src="unhas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
