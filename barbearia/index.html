@@ -19,7 +19,7 @@ body{background:var(--ink);color:var(--bone)}
 button{cursor:pointer;border:0;border-radius:var(--r);min-height:44px;padding:0 16px;font-weight:700}
 svg{display:block}
 .demo{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--mute);padding:8px 12px;font-size:14px}
-.demo a{margin-right:auto;font-weight:700;color:var(--bone);text-decoration:none;padding:10px 4px}
+.demo button:first-of-type{margin-left:auto}
 .demo button{background:none;color:var(--mute);padding:0 12px;font-size:14px;white-space:nowrap}
 .demo button::first-letter{text-transform:uppercase}
 .demo button:hover{color:#fff}
@@ -199,7 +199,7 @@ main{padding:56px 48px 90px}
 
 </head>
 <body>
-<div class="demo"><a href="../">← Heinen</a>
+<div class="demo">
 <button id="vC" type="button" aria-pressed="true"><span class="lg">Ver como </span>cliente</button>
 <button id="vB" type="button" aria-pressed="false"><span class="lg">Ver como </span>barbeiro</button>
 <button id="reset" type="button">Recomeçar<span class="lg"> demo</span></button>
