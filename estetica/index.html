@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poro Clínica de Estética | Demonstração</title>
+<meta name="description" content="Demonstração de site para clínica de estética: a cliente passa a lupa no rosto, marca o que incomoda e agenda a avaliação.">
+<meta name="theme-color" content="#c8b5f5">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fotos/rosto.webp" as="image">
+<link rel="stylesheet" href="estetica.css">
+</head>
+<body>
+<div class="demo" role="group" aria-label="Demonstração">
+  <button type="button" id="vC" aria-pressed="true"><span class="lg">Ver como </span>cliente</button>
+  <button type="button" id="vP" aria-pressed="false"><span class="lg">Ver como </span>clínica</button>
+  <button type="button" id="zera">Recomeçar</button>
+</div>
+
+<div id="cliente">
+<header class="abre" id="abre">
+  <nav aria-label="Seções"><a class="nome" href="#abre">Poro</a><a href="#tratamentos">Tratamentos</a><a href="#depois">Cuidados depois</a><a href="#avaliacao">A avaliação</a><a class="ir" href="#marcar">Marcar</a></nav>
+  <div class="diz">
+    <h1><span class="dia">Olhe de&nbsp;perto.</span><span class="noi">E no escuro?</span></h1>
+    <p class="sub"><span class="dia">Passe a lupa pelo rosto e toque no que incomoda. A avaliação começa aqui.</span><span class="noi">A lâmpada de Wood mostra à clínica manchas e oleosidade que a luz comum esconde.</span></p>
+    <div class="luz" role="group" aria-label="Luz da lupa"><button type="button" data-luz="branca" aria-pressed="true">Luz branca</button><button type="button" data-luz="wood" aria-pressed="false">Luz de Wood</button></div>
+  </div>
+  <div class="palco"><div class="rosto" id="rosto">
+    <img class="base" src="fotos/rosto.webp" width="1400" height="1460" alt="Rosto de uma mulher de cabelo preso, sem maquiagem pesada, olhando para a câmera" draggable="false">
+    <div id="pontos"></div>
+    <svg class="braco" id="braco" aria-hidden="true"><path class="s"/><path class="t"/><path class="t"/><circle class="j"/><circle class="j"/></svg>
+    <div class="lupa" id="lupa" role="slider" tabindex="0" aria-label="Lupa: use as setas para trocar a parte do rosto" aria-valuemin="1" aria-valuemax="7" aria-valuenow="4">
+      <div class="vidro"><img class="branca" src="fotos/rosto.webp" alt="" draggable="false"><img class="wood" alt="" draggable="false"></div>
+    </div>
+  </div></div>
+  <section class="achei" aria-live="polite" aria-labelledby="zona"><h2 id="zona"></h2><p>O que incomoda aqui?</p><div class="chips" id="queixas" role="group" aria-label="O que incomoda aqui?"></div></section>
+  <small class="sim">Imagem tratada para imitar a cor da lâmpada. Não é um exame.</small>
+</header>
+
+<div class="conta" id="conta"><p id="contaT"></p><a class="bt" href="#marcar">Marcar avaliação</a></div>
+
+<main>
+<section class="trat" id="tratamentos" aria-labelledby="ht">
+  <div class="cab"><h2 id="ht">O que acontece na&nbsp;sala</h2>
+  <div class="cond"><h3>Algo disso é com você hoje?</h3><div class="chips" id="cond" role="group" aria-label="Algo disso é com você hoje?"></div><p id="condT" aria-live="polite"></p></div></div>
+  <div class="dois"><ul id="lista"></ul><article id="ficha" aria-live="polite"></article></div>
+</section>
+
+<section class="depois" id="depois" aria-labelledby="hd">
+  <div class="reg">
+    <h2 id="hd">E depois, já&nbsp;posso?</h2>
+    <label for="qual">Fiz</label><select id="qual"></select>
+    <p class="quando"><output id="diaN" for="dia"></output></p>
+    <input type="range" id="dia" min="0" max="30" value="1" aria-label="Dias depois da sessão">
+    <div class="marcos" aria-hidden="true"><span>no dia</span><span>10 dias</span><span>20 dias</span><span>30 dias</span></div>
+    <p class="pele" id="pele"></p>
+  </div>
+  <div><ul class="posso" id="posso"></ul><p class="obs">Prazos de exemplo. Cada clínica põe aqui a orientação da sua equipe.</p></div>
+</section>
+
+<section class="aval" id="avaliacao" aria-labelledby="ha">
+  <img src="fotos/avaliacao.webp" width="963" height="1300" loading="lazy" alt="Profissional de luvas cor-de-rosa limpa o rosto de uma cliente deitada na maca">
+  <div class="txt"><h2 id="ha">Quarenta minutos antes de qualquer&nbsp;agulha</h2>
+  <ol>
+    <li><b>Conversa</b><span>Você conta o que incomoda, o que já fez e os remédios que usa. O que marcou na lupa já está na ficha.</span></li>
+    <li><b>Pele limpa e luz</b><span>A profissional examina com a lupa e, se precisar, com a luz de Wood.</span></li>
+    <li><b>Plano por escrito</b><span>Quais sessões, com que intervalo, os cuidados e o valor. Você leva para casa e decide com calma.</span></li>
+  </ol>
+  <div class="quem"><p><b>Lívia Prates</b>Biomédica esteta, responsável técnica<br>CRBM 0000 (registro de exemplo)</p><p><b>Tainara Dorn</b>Esteticista<br>Limpeza de pele e drenagem</p></div></div>
+</section>
+
+<section class="marcar" id="marcar" aria-labelledby="hq" tabindex="-1"><div id="fluxo"></div></section>
+</main>
+<footer><b>Poro</b><p>Demonstração. Clínica, profissionais, registros, prazos e orientações são fictícios e não substituem uma avaliação. Nada é enviado, e os dados ficam só neste aparelho. As pessoas das fotos são modelos (Unsplash) e não são pacientes nem equipe.</p></footer>
+</div>
+
+<main id="painel" hidden></main>
+<script src="app.js"></script>
+</body>
+</html>
