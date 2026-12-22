@@ -211,6 +211,40 @@ textarea:focus{border-color:#f2efe9;box-shadow:0 0 0 4px rgba(242,239,233,.1);ou
 .lock input{font-size:17px}.lock input[type=password]{letter-spacing:.2em}
 .lock .cta{margin-top:10px}
 .volta-site{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:999px;text-decoration:none;font-weight:700}
+
+/* agenda em páginas (como agenda de papel) */
+.pgsel{display:flex;align-items:center;gap:8px;margin:18px 0 10px}
+.pgsel span{font-size:13px;color:var(--ink-2);margin-right:auto}
+.pgsel .seg3{display:flex;padding:3px;border-radius:999px;background:#151515;border:1px solid #262626}
+.pgsel .seg3 button{min-height:36px;padding:0 14px;border-radius:999px;background:none;border:0;color:#a9a39a;font-weight:700;font-size:14px}
+.pgsel .seg3 button[aria-pressed=true]{background:#f2efe9;color:#111}
+.pags{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g,10px);touch-action:pan-x pan-y;margin-top:6px}
+.pag{background:#f4efe4;color:#1a1916;border-radius:6px 14px 14px 6px;box-shadow:inset 6px 0 0 #d8cfbd,0 18px 40px -22px rgba(0,0,0,.9);padding:0 0 10px;min-width:0;overflow:hidden}
+.pag.hoje{box-shadow:inset 6px 0 0 #b3261e,0 18px 40px -22px rgba(0,0,0,.9)}
+.pag.fech{opacity:.55}
+.ph{display:block;width:100%;text-align:left;background:#1a1916;color:#f4efe4;border:0;border-radius:0;padding:10px 12px 9px 16px;min-height:0;font:800 var(--hf)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph small{display:block;font:600 calc(var(--hf)*.5)/1.3 var(--text);text-transform:none;letter-spacing:0;color:#b9b3a8;margin-top:3px}
+.ln{display:grid;grid-template-columns:var(--tw) minmax(0,1fr);align-items:center;gap:6px;width:100%;min-height:var(--lh);padding:0 8px 0 14px;background:none;border:0;border-radius:0;text-align:left;color:inherit;font:500 var(--fs)/1.15 var(--text)}
+.ln{height:var(--lh);border-bottom:1px solid #ddd3c0}.ln:last-child{border-bottom:0}
+.ln .q span.tg{display:inline-block;width:auto;height:auto;min-height:0;line-height:1;align-self:auto}
+.ln .h{font-weight:800;font-variant-numeric:tabular-nums;color:#1a1916}
+.ln .q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ln.oc .q b{font-weight:800}.ln.oc .q i{font-style:normal;color:#6b655b}
+.ln.oc{background:rgba(26,25,22,.06)}
+.ln.oc .h{color:#b3261e}
+.ln.lv .h{color:#8a8274;font-weight:600}.ln.lv .q{color:#a39a8a;font-style:italic}
+.ln.lv:hover .q,.ln.lv:focus-visible .q{color:#1f9d5c}
+.ln .tg{display:inline-block;font:800 9px/1 var(--text);letter-spacing:.06em;padding:3px 5px;border-radius:4px;background:#1a1916;color:#f4efe4;margin-left:6px;vertical-align:1px}
+.pag .vz{padding:14px 16px;color:#8a8274;font-size:var(--fs)}
+.n1{--lh:46px;--fs:16px;--hf:24px;--tw:58px;--top:62px}
+.n3{--lh:34px;--fs:12.5px;--hf:15px;--tw:40px;--top:44px;--g:6px}
+.n7{--lh:24px;--fs:9.5px;--hf:11px;--tw:28px;--top:32px;--g:4px}
+.n7 .ln{padding:0 4px 0 8px;gap:3px}.n7{--tw:31px}.ln .h{white-space:nowrap;letter-spacing:-.02em}.n7 .ln.oc,.n3 .ln.oc{background:#1a1916}.n7 .ln.oc .h,.n3 .ln.oc .h{color:#a8e03a}.n7 .ln.oc .q b,.n3 .ln.oc .q b{color:#f4efe4}.n3 .ln.oc .q i{color:#b9b3a8}.n7 .ph{padding:7px 6px 6px 10px}.n7 .tg{display:none}
+.n3 .ln{padding:0 6px 0 11px}.n3 .ln .q span.tg,.n7 .ln .q span.tg{display:none}
+.pdet{margin-top:14px}
+.pdet .bk{margin-bottom:10px}
+.dica{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;text-align:center}
+@media (min-width:900px){.n7{--lh:32px;--fs:12.5px;--hf:15px;--tw:40px;--top:44px}.n7 .tg{display:inline-block}.n3{--lh:40px;--fs:14.5px;--hf:20px;--tw:50px;--top:54px}}
 </style>
 </head>
 <body>
@@ -260,12 +294,24 @@ app.innerHTML=`${AV.length?`<div class="warn" role="status" style="display:flex;
 <div class="pular"><label for="irdia">Ir para o dia</label><input id="irdia" type="date" value="${S.dia}"><button type="button" class="ghost" data-sem="28">+1 mês</button></div>
 <div class="row">${dias.map(d=>{const n=doDia(d).length;return`<button type="button" class="opt ${d===S.dia?'sel':''}" aria-pressed="${d===S.dia}" data-dia="${d}"><span>${WDs[parse(d).getDay()]}</span><b>${pad(parse(d).getDate())}/${pad(parse(d).getMonth()+1)}</b><small>${n?n+' marc.':'—'}</small></button>`}).join('')}</div>
 ${S.dia!==today?`<button type="button" class="ghost" data-dia="${today}" style="margin-top:4px">Voltar para hoje</button>`:''}
-<h2>${WD[parse(S.dia).getDay()]}, ${pad(parse(S.dia).getDate())}/${pad(parse(S.dia).getMonth()+1)}</h2>
 ${S.msg?`<p class="warn okmsg">${esc(S.msg)}</p>`:''}
-${fech&&!lista.length?'<div class="empty">Fechado.</div>':''}
-${lista.map(o=>`<div class="bk"><div class="t">${o.hora}</div><div><b>${esc(o.nome)}</b>${o.site?`<span class="fx site">PELO SITE${o.pago?' · PAGO':''}</span>`:''}${o.fixo?`<span class="fx">FIXO · ${o.cada===1?'toda semana':'a cada '+o.cada+' sem.'}</span>`:''}<br><span>${sv(o.serv).n} · R$ ${sv(o.serv).p}</span></div>
-<div class="acts"><a class="wa" href="${wa(o)}" target="_blank" rel="noopener">Lembrete no WhatsApp</a><button type="button" class="ghost" data-ed="${o.id}" data-d="${o.dia}" data-fixo="${o.fixo}">${o.fixo?'Editar só este dia':'Editar'}</button>${o.fixo?`<button type="button" class="ghost" data-edfixo="${o.id}">Editar fixo</button>`:''}<button type="button" class="danger" data-tirar="${o.id}" data-d="${o.dia}" data-fixo="${o.fixo}">${o.fixo?'Desmarcar só este dia':'Desmarcar'}</button></div></div>`).join('')}
-${liv.length?`<h2 style="font-size:22px">Horários livres</h2>${liv.map(h=>`<div class="free"><span>${h}</span><button type="button" data-marcar="${h}">Marcar aqui</button></div>`).join('')}`:''}`;S.msg=''}
+<div class="pgsel"><span>Ver na tela</span><div class="seg3" role="group" aria-label="Quantos dias ver">${[[1,'1 dia'],[3,'3 dias'],[7,'Semana']].map(([n,t])=>`<button type="button" data-pg="${n}" aria-pressed="${PG()===n}">${t}</button>`).join('')}</div></div>
+${paginas()}
+${PG()===1?detalhes():''}`;S.msg=''}
+const PGK='leison-agenda-pg';
+function PG(){const n=+(S.pg||localStorage.getItem(PGK)||1);return[1,3,7].includes(n)?n:1}
+function curto(id){return({c:'Corte',b:'Barba',cb:'Corte + barba',s:'Sobrancelha'})[id]||sv(id).n}
+function linhas(d){const fech=!expediente(d);const oc=doDia(d).map(o=>({h:o.hora,o}));const lv=fech?[]:livres(d).map(h=>({h}));return[...oc,...lv].sort((a,b)=>hm(a.h)-hm(b.h)||(a.o?-1:1))}
+function diasPg(){const n=PG();if(n===1)return[S.dia];if(n===3)return[S.dia,addD(S.dia,1),addD(S.dia,2)];const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));return[...Array(7)].map((_,i)=>addD(ini,i)).filter(d=>expediente(d)||doDia(d).length)}
+function paginas(){const n=PG(),ds=diasPg();
+return`<div class="pags n${n}" id="pags" style="--n:${ds.length}">${ds.map(d=>{const L=linhas(d),fech=!expediente(d),dt=parse(d);
+const tit=n===1?WD[dt.getDay()]+', '+pad(dt.getDate())+'/'+pad(dt.getMonth()+1):WDs[dt.getDay()]+' '+pad(dt.getDate())+'/'+pad(dt.getMonth()+1);
+const nm=doDia(d).length;
+return`<section class="pag${d===today?' hoje':''}${fech&&!nm?' fech':''}" aria-label="${WD[dt.getDay()]} ${br(d)}"><button type="button" class="ph" data-dia="${d}" data-pg="1">${tit}<small>${fech?'Fechado':nm?nm+(nm>1?' marcados':' marcado'):'Livre'}</small></button>
+${L.length?L.map(x=>x.o?`<button type="button" class="ln oc" data-dia="${d}" data-pg="1" data-foco="${x.o.id}"><span class="h">${x.h}</span><span class="q"><b>${esc(n===7?x.o.nome.split(' ')[0]:x.o.nome)}</b> <i>${curto(x.o.serv)}</i>${x.o.fixo?'<span class="tg">FIXO</span>':''}${x.o.site?'<span class="tg">SITE</span>':''}</span></button>`:`<button type="button" class="ln lv" data-marcar="${x.h}" data-d="${d}" aria-label="Marcar ${x.h} de ${br(d)}"><span class="h">${x.h}</span><span class="q">livre</span></button>`).join(''):`<p class="vz">${fech?'Fechado.':'Nenhum horário.'}</p>`}
+</section>`}).join('')}</div><p class="dica">${n===1?'Toque num horário livre para marcar. Junte dois dedos na agenda para ver mais dias.':'Toque no dia ou num cliente para abrir. Abra dois dedos para aproximar.'}</p>`}
+function detalhes(){const lista=doDia(S.dia);if(!lista.length)return'';return`<div class="pdet"><h2 style="font-size:22px">Clientes do dia</h2>${lista.map(o=>`<div class="bk" id="bk-${o.id}"><div class="t">${o.hora}</div><div><b>${esc(o.nome)}</b>${o.site?`<span class="fx site">PELO SITE${o.pago?' · PAGO':''}</span>`:''}${o.fixo?`<span class="fx">FIXO · ${o.cada===1?'toda semana':'a cada '+o.cada+' sem.'}</span>`:''}<br><span>${sv(o.serv).n} · R$ ${sv(o.serv).p}</span></div>
+<div class="acts"><a class="wa" href="${wa(o)}" target="_blank" rel="noopener">Lembrete no WhatsApp</a><button type="button" class="ghost" data-ed="${o.id}" data-d="${o.dia}" data-fixo="${o.fixo}">${o.fixo?'Editar só este dia':'Editar'}</button>${o.fixo?`<button type="button" class="ghost" data-edfixo="${o.id}">Editar fixo</button>`:''}<button type="button" class="danger" data-tirar="${o.id}" data-d="${o.dia}" data-fixo="${o.fixo}">${o.fixo?'Desmarcar só este dia':'Desmarcar'}</button></div></div>`).join('')}</div>`}
 function vNovo(){const f=S.form||(S.form={mode:'novo',id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:'09:00',cada:0,meses:12});const M=f.mode||'novo';
 const c=f.dia&&f.hora?conflito(f.dia,f.hora,f.serv,f.id):null;
 app.innerHTML=`<h2>${{novo:'Marcar horário',avulso:'Editar horário',dia:'Editar só este dia',fixo:'Editar cliente fixo'}[M]}</h2>${M==='dia'?`<p class="note" style="margin-top:0">Muda só ${br(f.orig)}. O fixo continua igual nas outras datas.</p>`:''}${M==='fixo'?`<p class="note" style="margin-top:0">Muda este cliente fixo a partir da data escolhida.</p>`:''}${M==='novo'?`<div class="voz"><div class="vrow"><button type="button" id="mic" class="mic${S.ouvindo?' on':''}" aria-label="Falar o agendamento">${S.ouvindo?IC.stop:IC.mic}</button><input id="vtxt" placeholder="Ex.: João quarta dia 12 às 9h30, corte" value="${esc(S.vtxt||'')}"><button type="button" id="vok" class="ghost">Preencher</button></div><p class="vmsg">${S.ouvindo?'Ouvindo… fale o nome, o dia e a hora.':S.vmsg||'Toque no microfone e fale, ou digite a frase.'}</p></div>`:''}<form id="nf">
@@ -395,11 +441,20 @@ else if(+f.cada)db.fixos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,ini
 else db.avulsos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,dia:f.dia,hora:f.hora});
 save();S.dia=f.dia;S.msg=M==='fixo'?'Cliente fixo atualizado.':M!=='novo'?'Alterações salvas.':(+f.cada?'Cliente fixo marcado para os próximos '+f.meses+' meses.':'Horário marcado.');S.form=null;S.tab='dia';render()}});
 app.addEventListener('change',e=>{if(e.target.closest('#nf')){ler();if(e.target.id!=='nome'&&e.target.id!=='fone')vNovo()}});
+
+// pinça na agenda: juntar os dedos mostra mais dias, abrir mostra menos
+(()=>{let d0=0,feito=false;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+const passo=(n,m)=>{const o=[1,3,7],i=o.indexOf(n);return o[Math.max(0,Math.min(2,i+m))]};
+app.addEventListener('touchstart',e=>{if(e.touches.length===2&&e.target.closest('#pags')){d0=dist(e.touches);feito=false}},{passive:true});
+app.addEventListener('touchmove',e=>{if(!d0||e.touches.length!==2||feito)return;e.preventDefault();const r=dist(e.touches)/d0;let m=0;if(r<.75)m=1;else if(r>1.33)m=-1;if(m){const n=passo(PG(),m);if(n!==PG()){S.pg=n;try{localStorage.setItem(PGK,n)}catch(x){}render()}feito=true}},{passive:false});
+app.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0},{passive:true});
+document.addEventListener('gesturestart',e=>{if(e.target.closest&&e.target.closest('#pags'))e.preventDefault()});})();
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(t.id==='avok'){db.avisos=[];save();render();return}
 if(d.sem){S.dia=addD(S.dia,+d.sem);render()}
+else if(d.pg){S.pg=+d.pg;try{localStorage.setItem(PGK,d.pg)}catch(e){}if(d.dia)S.dia=d.dia;render();if(d.foco){const b=document.getElementById('bk-'+d.foco);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.add('just')}}}
 else if(d.dia){S.dia=d.dia;render()}
-else if(d.marcar){S.form={id:null,nome:'',fone:'',serv:'c',dia:S.dia,hora:d.marcar,cada:0,meses:12};S.tab='novo';render()}
+else if(d.marcar){S.form={id:null,nome:'',fone:'',serv:'c',dia:d.d||S.dia,hora:d.marcar,cada:0,meses:12};S.tab='novo';render()}
 else if(d.tirar){const id=+d.tirar;if(d.fixo==='true'){const f=db.fixos.find(x=>x.id===id);f.excl.push(d.d);S.msg='Desmarcado só neste dia. O fixo continua nas próximas datas.'}else{db.avulsos=db.avulsos.filter(a=>a.id!==id);S.msg='Horário desmarcado.'}save();render()}
 else if(d.ed){const id=+d.ed;if(d.fixo==='true'){const s=db.fixos.find(x=>x.id===id);S.form={mode:'dia',id,orig:d.d,nome:s.nome,fone:s.fone,serv:s.serv,dia:d.d,hora:s.hora,cada:0,meses:12}}else{const o=db.avulsos.find(x=>x.id===id);S.form={mode:'avulso',id,nome:o.nome,fone:o.fone,serv:o.serv,dia:o.dia,hora:o.hora,cada:0,meses:12}}S.tab='novo';render()}
 else if(d.edfixo){const s=db.fixos.find(x=>x.id===+d.edfixo);S.form={mode:'fixo',id:s.id,nome:s.nome,fone:s.fone,serv:s.serv,dia:proximos(s,1)[0]||s.inicio,hora:s.hora,cada:s.cada,meses:12};S.tab='novo';render()}
