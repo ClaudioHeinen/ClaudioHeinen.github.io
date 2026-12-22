@@ -245,13 +245,44 @@ textarea:focus{border-color:#f2efe9;box-shadow:0 0 0 4px rgba(242,239,233,.1);ou
 .pdet .bk{margin-bottom:10px}
 .dica{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;text-align:center}
 @media (min-width:900px){.n7{--lh:32px;--fs:12.5px;--hf:15px;--tw:40px;--top:44px}.n7 .tg{display:inline-block}.n3{--lh:40px;--fs:14.5px;--hf:20px;--tw:50px;--top:54px}}
+
+/* livro caixa */
+.cxsub{display:flex;margin:6px 0 18px}.cxsub .seg3{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
+.seg3 button[aria-pressed=true]{background:#f2efe9;color:#111}
+.cxk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.cxk div{background:linear-gradient(180deg,#1a1a1a,#141414);border:1px solid #262626;border-radius:14px;padding:12px}
+.cxk small{display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px}
+.cxk b{font:800 clamp(17px,4.6vw,26px)/1 var(--display);white-space:nowrap}
+.cxk .e b{color:#7ee2a8}.cxk .s b{color:#ff8f80}
+.cxl{border:1px solid #262626;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.cxl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid #222}
+.cxl>div:last-child{border-bottom:0}
+.cxl .d{min-width:0}.cxl .d b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cxl .d span{font-size:13px;color:var(--ink-2)}
+.cxl .v{font:800 20px/1 var(--display);text-align:right}.cxl .v.e{color:#7ee2a8}.cxl .v.s{color:#ff8f80}
+.cxl .ac{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.cxl .ac button{min-height:38px;padding:0 12px;font-size:14px}
+.cxf{background:linear-gradient(180deg,#191919,#141414);border:1.5px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:20px}
+.cxf .tp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.cxf .tp button{min-height:44px;border-radius:12px;border:1.5px solid #333;background:none;color:#a9a39a;font-weight:800}
+.cxf .tp button[aria-pressed=true].e{background:#123d27;border-color:#1f9d5c;color:#7ee2a8}
+.cxf .tp button[aria-pressed=true].s{background:#3d1612;border-color:#c8322b;color:#ff8f80}
+.cxf .fm{display:flex;gap:6px;flex-wrap:wrap}.cxf .fm button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #333;background:none;color:#c9c3b8;font-weight:700}
+.cxf .fm button[aria-pressed=true]{background:#f2efe9;color:#111;border-color:#f2efe9}
+.cxt{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
+.cxt th,.cxt td{padding:10px 6px;border-bottom:1px solid #222;text-align:right;white-space:nowrap}
+.cxt th:first-child,.cxt td:first-child{text-align:left}.cxt th{font-size:12px;color:var(--ink-2);font-weight:600}
+.cxt .e{color:#7ee2a8}.cxt .s{color:#ff8f80}
+.cxq{display:flex;align-items:center;gap:8px}.cxq b{min-width:2.2em;text-align:center;font:800 20px/1 var(--display)}
+.cxq button{min-height:38px;width:38px;padding:0;border-radius:999px;border:1.5px solid #3a3a3a;background:none;color:#f2efe9;font-size:20px;line-height:1}
+.cxrec{display:flex;gap:6px;flex-wrap:wrap}.cxrec button{min-height:38px;padding:0 12px;font-size:14px}
+.ok2{color:#7ee2a8;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
 <header><div class="pole" aria-hidden="true"></div><div class="hin">
-<div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes, preços e produtos</span></div></div>
+<div class="top"><img src="../logo.jpg" width="500" height="500" alt=""><div><b>Área do barbeiro</b><span>Agenda, clientes, produtos e caixa</span></div></div>
 </div></header>
-<div class="tabs" id="tabs" hidden><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="produtos" aria-pressed="false">Produtos</button><button type="button" data-tab="pedidos" aria-pressed="false">Pedidos<span class="cnt" id="ljn" hidden></span></button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><button type="button" data-tab="copia" aria-pressed="false">Cópia e senha</button><span class="sep" aria-hidden="true"></span><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div></div>
+<div class="tabs" id="tabs" hidden><div class="seg"><span class="ind" aria-hidden="true"></span><button type="button" data-tab="novo" aria-pressed="false">+ Marcar</button><button type="button" data-tab="dia" aria-pressed="true">Agenda</button><button type="button" data-tab="fixos" aria-pressed="false">Clientes fixos</button><button type="button" data-tab="contatos" aria-pressed="false">Contatos</button><button type="button" data-tab="precos" aria-pressed="false">Preços</button><button type="button" data-tab="produtos" aria-pressed="false">Produtos</button><button type="button" data-tab="pedidos" aria-pressed="false">Pedidos<span class="cnt" id="ljn" hidden></span></button><button type="button" data-tab="caixa" aria-pressed="false">Caixa</button><button type="button" data-tab="horas" aria-pressed="false">Horários</button><button type="button" data-tab="copia" aria-pressed="false">Cópia e senha</button><span class="sep" aria-hidden="true"></span><a class="sitebtn" href="../">Ver site</a><button type="button" data-tab="sair" aria-pressed="false">Sair</button></div></div>
 <main id="app" aria-live="polite"></main>
 <script src="dados.js"></script>
 <script src="../../lib/supabase-2.120.1.js"></script>
@@ -286,7 +317,7 @@ function render0(){tabs.hidden=!S.auth;tabs.querySelectorAll('button').forEach(b
 if(S.rec){app.innerHTML=`<form class="lock" id="rsn"><h2>Senha nova</h2><label for="nn1">Nova senha (mínimo 6)</label><input id="nn1" type="password" minlength="6" maxlength="72" autocomplete="new-password" autocapitalize="none" required><label for="nn2">Repita a senha</label><input id="nn2" type="password" minlength="6" maxlength="72" autocomplete="new-password" autocapitalize="none" required><p class="err" role="alert">${esc(S.lmsg||'')}</p><button class="cta" type="submit">Salvar senha nova</button></form>`;return}
 if(!S.auth&&S.esq){app.innerHTML=`<form class="lock" id="rf"><h2>Esqueci a senha</h2><p class="note" style="margin-top:0">Digite seu e-mail. Mandamos um link para criar uma senha nova.</p><label for="remail">E-mail</label><input id="remail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(S.lemail||'')}"><p class="err" role="alert">${esc(S.lmsg||'')}</p><button class="cta" type="submit">Mandar link</button><button class="ghost" type="button" id="volta" style="width:100%;margin-top:10px">Voltar</button></form>`;return}
 if(!S.auth){const bm=bloqMin();app.innerHTML=`<form class="lock" id="lf"><h2>Entrar</h2><label for="lemail">E-mail</label><input id="lemail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(S.lemail||'')}"${bm?' disabled':''}><label for="pin">Senha</label><input id="pin" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password"${bm?' disabled':''}><p class="err" id="err" role="alert">${bm?`Muitas tentativas. Tente de novo em ${bm} min.`:(S.lmsg||'')}</p><button class="cta" type="submit"${bm?' disabled':''}>Entrar</button><button class="ghost" type="button" id="esq" style="width:100%;margin-top:10px">Esqueci a senha</button><a class="ghost volta-site" href="../">Voltar ao site</a></form>`;return}
-if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia();if(S.tab==='produtos')return vProdutos();if(S.tab==='pedidos')return vPedidos()}
+if(S.tab==='dia')return vDia();if(S.tab==='novo')return vNovo();if(S.tab==='fixos')return vFixos();if(S.tab==='precos')return vPrecos();if(S.tab==='contatos')return vContatos();if(S.tab==='horas')return vHoras();if(S.tab==='copia')return vCopia();if(S.tab==='produtos')return vProdutos();if(S.tab==='pedidos')return vPedidos();if(S.tab==='caixa')return vCaixa()}
 function vDia(){const ini=addD(S.dia,-((parse(S.dia).getDay()+6)%7));const dias=[...Array(7)].map((_,i)=>addD(ini,i));
 const lista=doDia(S.dia),fech=!expediente(S.dia);const liv=fech?[]:livres(S.dia);
 const AV=db.avisos||[];
@@ -442,6 +473,84 @@ else db.avulsos.push({id,nome:f.nome.trim(),fone:f.fone,serv:f.serv,dia:f.dia,ho
 save();S.dia=f.dia;S.msg=M==='fixo'?'Cliente fixo atualizado.':M!=='novo'?'Alterações salvas.':(+f.cada?'Cliente fixo marcado para os próximos '+f.meses+' meses.':'Horário marcado.');S.form=null;S.tab='dia';render()}});
 app.addEventListener('change',e=>{if(e.target.closest('#nf')){ler();if(e.target.id!=='nome'&&e.target.id!=='fone')vNovo()}});
 
+
+// ===== livro caixa: entradas, saídas, totais e estoque (fica em db.caixa e db.itens, na nuvem junto da agenda) =====
+const CX={v:'lanc',per:'dia',ref:today,dia:today,f:null,del:null,rec:null,msg:''};
+const CATE=['Atendimento','Venda de produto','Outra entrada'],CATS=['Compra de estoque','Material','Aluguel','Luz, água, internet','Retirada','Outra saída'];
+const FORMAS={din:'Dinheiro',pix:'Pix',car:'Cartão',out:'Outro'};
+const cxL=()=>db.caixa||(db.caixa=[]),cxI=()=>db.itens||(db.itens=[]);
+const cxId=()=>Date.now()*100+Math.floor(Math.random()*100);
+const soma=(L,t)=>L.filter(x=>x.tipo===t).reduce((a,x)=>a+(+x.valor||0),0);
+function cxPer(){const r=CX.ref;if(CX.per==='dia')return[r,r,WD[parse(r).getDay()]+', '+br(r).slice(4)];
+if(CX.per==='semana'){const a=addD(r,-((parse(r).getDay()+6)%7)),b=addD(a,6);return[a,b,br(a).slice(4)+' a '+br(b).slice(4)]}
+const d=parse(r),a=ymd(new Date(d.getFullYear(),d.getMonth(),1)),b=ymd(new Date(d.getFullYear(),d.getMonth()+1,0));const M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return[a,b,M[d.getMonth()]+' de '+d.getFullYear()]}
+function cxMove(m){const r=parse(CX.ref);if(CX.per==='dia')CX.ref=addD(CX.ref,m);else if(CX.per==='semana')CX.ref=addD(CX.ref,7*m);else CX.ref=ymd(new Date(r.getFullYear(),r.getMonth()+m,1))}
+const kpis=L=>{const e=soma(L,'e'),sa=soma(L,'s');return`<div class="cxk"><div class="e"><small>Entradas</small><b>${real(e)}</b></div><div class="s"><small>Saídas</small><b>${real(sa)}</b></div><div><small>Saldo</small><b>${real(e-sa)}</b></div></div>`};
+const linha=x=>`<div><div class="d"><b>${esc(x.desc||x.cat)}</b><span>${br(x.dia)} · ${esc(x.cat)}${x.forma?' · '+FORMAS[x.forma]:''}${x.qtd?' · '+x.qtd+' un.':''}</span></div><div class="v ${x.tipo}">${x.tipo==='s'?'−':''}${real(x.valor)}</div><div class="ac"><button type="button" class="${CX.del===x.id?'danger':'ghost'}" data-cxdel="${x.id}">${CX.del===x.id?'Toque de novo para apagar':'Apagar'}</button></div></div>`;
+function vCaixa(){const sub=`<div class="cxsub"><div class="seg3" role="group" aria-label="Livro caixa">${[['lanc','Lançar'],['resumo','Resumo'],['estoque','Estoque']].map(([k,t])=>`<button type="button" data-cxv="${k}" aria-pressed="${CX.v===k}">${t}</button>`).join('')}</div></div>`;
+const msg=CX.msg?`<p class="warn okmsg" role="status">${esc(CX.msg)}</p>`:'';CX.msg='';
+app.innerHTML=`<h2>Livro caixa</h2>${sub}${msg}${CX.v==='lanc'?cxLanc():CX.v==='resumo'?cxResumo():cxEstoqueV()}`}
+function cxLanc(){const d=CX.dia,L=cxL().filter(x=>x.dia===d).sort((a,b)=>b.id-a.id);const f=CX.f||(CX.f={tipo:'e',cat:'Atendimento',forma:'pix',valor:'',desc:'',prod:'',qtd:1});
+const ag=doDia(d);const refs=new Set(cxL().map(x=>x.ref).filter(Boolean));
+const cats=f.tipo==='e'?CATE:CATS;const comProd=f.cat==='Venda de produto'||f.cat==='Compra de estoque';
+const prods=[...(LJ.p||[]).map(p=>({k:'p'+p.id,n:p.nome,pr:+p.preco||0,q:+p.estoque||0})),...cxI().map(i=>({k:'i'+i.id,n:i.nome,pr:0,q:+i.qtd||0}))];
+return`<div class="pular"><label for="cxdia">Dia</label><input id="cxdia" type="date" value="${d}">${d!==today?`<button type="button" class="ghost" data-cxhoje="1">Hoje</button>`:''}</div>
+${kpis(L)}
+${ag.length?`<h2 style="font-size:20px;margin-top:8px">Atendimentos do dia</h2><div class="cxl">${ag.map(o=>{const r='ag:'+o.id+'@'+d,feito=cxL().find(x=>x.ref===r);return`<div><div class="d"><b>${o.hora} · ${esc(o.nome)}</b><span>${sv(o.serv).n}</span></div><div class="v">${real(sv(o.serv).p)}</div><div class="ac">${feito?`<span class="ok2">Recebido no ${FORMAS[feito.forma]||'caixa'}</span>`:CX.rec===r?`<div class="cxrec">${Object.entries(FORMAS).slice(0,3).map(([k,t])=>`<button type="button" class="ghost" data-cxrec="${r}" data-cxf="${k}">${t}</button>`).join('')}</div>`:`<button type="button" class="ghost" data-cxrec="${r}">Recebi</button>`}</div></div>`}).join('')}</div>`:''}
+<h2 style="font-size:20px">Novo lançamento</h2>
+<form class="cxf" id="cxf"><div class="tp"><button type="button" class="e" data-cxt="e" aria-pressed="${f.tipo==='e'}">Entrada</button><button type="button" class="s" data-cxt="s" aria-pressed="${f.tipo==='s'}">Saída</button></div>
+<label for="cxcat">Tipo</label><select id="cxcat">${cats.map(c=>`<option ${c===f.cat?'selected':''}>${c}</option>`).join('')}</select>
+${comProd?`<div class="two"><div><label for="cxprod">Item</label><select id="cxprod"><option value="">Escolha</option>${prods.map(p=>`<option value="${p.k}" ${p.k===f.prod?'selected':''}>${esc(p.n)} (${p.q} em estoque)</option>`).join('')}</select></div><div><label for="cxqtd">Quantidade</label><input id="cxqtd" inputmode="numeric" value="${f.qtd}"></div></div>${prods.length?'':'<p class="note">Cadastre itens na aba Produtos ou em Estoque.</p>'}`:''}
+<label for="cxval">Valor (R$)</label><input id="cxval" inputmode="decimal" placeholder="0,00" value="${esc(f.valor)}" required>
+<label for="cxdesc">Descrição (opcional)</label><input id="cxdesc" maxlength="80" value="${esc(f.desc)}" placeholder="${f.tipo==='e'?'Ex.: corte do João':'Ex.: lâminas, conta de luz'}">
+<label>Forma</label><div class="fm">${Object.entries(FORMAS).map(([k,t])=>`<button type="button" data-cxfm="${k}" aria-pressed="${f.forma===k}">${t}</button>`).join('')}</div>
+<p class="err" id="cxerr" role="alert"></p><button class="cta" type="submit">Salvar ${f.tipo==='e'?'entrada':'saída'}</button></form>
+<h2 style="font-size:20px">Lançamentos do dia</h2>${L.length?`<div class="cxl">${L.map(linha).join('')}</div>`:'<div class="empty">Nada lançado neste dia.</div>'}`}
+function cxResumo(){const[a,b,t]=cxPer();const L=cxL().filter(x=>x.dia>=a&&x.dia<=b);
+const per=`<div class="seg3" role="group" aria-label="Período" style="margin-bottom:10px;display:grid;grid-template-columns:repeat(3,1fr)">${[['dia','Dia'],['semana','Semana'],['mes','Mês']].map(([k,x])=>`<button type="button" data-cxper="${k}" aria-pressed="${CX.per===k}">${x}</button>`).join('')}</div>
+<div class="nav"><button type="button" data-cxmov="-1" aria-label="Anterior">${IC.prev}</button><strong>${t}</strong><button type="button" data-cxmov="1" aria-label="Próximo">${IC.next}</button></div>`;
+const porF=Object.entries(FORMAS).map(([k,n])=>[n,L.filter(x=>x.tipo==='e'&&x.forma===k).reduce((s,x)=>s+(+x.valor||0),0)]).filter(x=>x[1]);
+const porC=[...new Set(L.map(x=>x.tipo+'|'+x.cat))].map(k=>{const[tp,c]=k.split('|');return[tp,c,L.filter(x=>x.tipo===tp&&x.cat===c).reduce((s,x)=>s+(+x.valor||0),0)]}).sort((x,y)=>x[0].localeCompare(y[0])||y[2]-x[2]);
+const dias=[...new Set(L.map(x=>x.dia))].sort();
+return`${per}${kpis(L)}${L.length?`
+${porF.length?`<h2 style="font-size:20px">Entradas por forma</h2><table class="cxt"><tbody>${porF.map(([n,v])=>`<tr><td>${n}</td><td class="e">${real(v)}</td></tr>`).join('')}</tbody></table>`:''}
+<h2 style="font-size:20px">Por tipo</h2><table class="cxt"><tbody>${porC.map(([tp,c,v])=>`<tr><td>${esc(c)}</td><td class="${tp}">${tp==='s'?'−':''}${real(v)}</td></tr>`).join('')}</tbody></table>
+${CX.per!=='dia'?`<h2 style="font-size:20px">Dia a dia</h2><table class="cxt"><thead><tr><th>Dia</th><th>Entradas</th><th>Saídas</th><th>Saldo</th></tr></thead><tbody>${dias.map(d=>{const D=L.filter(x=>x.dia===d),e=soma(D,'e'),sa=soma(D,'s');return`<tr><td>${br(d)}</td><td class="e">${real(e)}</td><td class="s">${real(sa)}</td><td>${real(e-sa)}</td></tr>`}).join('')}</tbody></table>`:''}
+<h2 style="font-size:20px">Lançamentos</h2><div class="cxl">${L.sort((x,y)=>y.dia.localeCompare(x.dia)||y.id-x.id).map(linha).join('')}</div>`:'<div class="empty">Nada lançado neste período.</div>'}`}
+function cxEstoqueV(){const P=LJ.p,I=cxI();const tot=(P||[]).reduce((s,p)=>s+(+p.preco||0)*(+p.estoque||0),0);
+return`<h2 style="font-size:20px;margin-top:0">Produtos à venda</h2>${!P?'<div class="empty">Carregando produtos…</div>':P.length?`<div class="cxl">${P.map(p=>`<div><div class="d"><b>${esc(p.nome)}</b><span>${real(p.preco)} cada</span></div><div class="cxq"><button type="button" data-cxpq="-1" data-cxpid="${p.id}" aria-label="Tirar 1 de ${esc(p.nome)}">−</button><b>${+p.estoque||0}</b><button type="button" data-cxpq="1" data-cxpid="${p.id}" aria-label="Pôr 1 em ${esc(p.nome)}">+</button></div></div>`).join('')}</div><p class="note">Valor do estoque à venda: <b>${real(tot)}</b>. Mudar aqui também muda no site.</p>`:'<div class="empty">Nenhum produto. Cadastre na aba Produtos.</div>'}
+<h2 style="font-size:20px">Itens da barbearia</h2><p class="note" style="margin-top:0">Lâminas, toalhas, capas, o que você usa e não vende.</p>
+<form class="cxf" id="cxif"><div class="two"><div><label for="cxin">Item</label><input id="cxin" maxlength="60" required placeholder="Ex.: lâminas"></div><div><label for="cxiq">Quantidade</label><input id="cxiq" inputmode="numeric" value="1"></div></div><button class="cta" type="submit">Adicionar item</button></form>
+${I.length?`<div class="cxl">${I.map(i=>`<div><div class="d"><b>${esc(i.nome)}</b></div><div class="cxq"><button type="button" data-cxiq="-1" data-cxiid="${i.id}" aria-label="Tirar 1">−</button><b>${+i.qtd||0}</b><button type="button" data-cxiq="1" data-cxiid="${i.id}" aria-label="Pôr 1">+</button></div><div class="ac"><button type="button" class="${CX.del==='i'+i.id?'danger':'ghost'}" data-cxidel="${i.id}">${CX.del==='i'+i.id?'Toque de novo para apagar':'Apagar item'}</button></div></div>`).join('')}</div>`:'<div class="empty">Nenhum item ainda.</div>'}`}
+async function cxProd(id,dq){const p=(LJ.p||[]).find(x=>String(x.id)===String(id));if(!p)return false;const n=Math.max(0,(+p.estoque||0)+dq);if(n===+p.estoque)return true;const antes=p.estoque;p.estoque=n;if(S.tab==='caixa')render();const r=await NUVEM.salvarProduto(p);if(r)Object.assign(p,r);else{p.estoque=antes;CX.msg=navigator.onLine?'Estoque do produto não salvou. Tente de novo.':'Sem internet: estoque do produto não salvou.'}if(S.tab==='caixa')render();return!!r}
+function cxItem(id,dq){const i=cxI().find(x=>x.id===+id);if(i){i.qtd=Math.max(0,(+i.qtd||0)+dq);save()}}
+function cxLe(){const f=CX.f;if(!f)return;const g=id=>document.getElementById(id);if(g('cxval'))f.valor=g('cxval').value;if(g('cxdesc'))f.desc=g('cxdesc').value;if(g('cxqtd'))f.qtd=g('cxqtd').value}
+tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.dataset.tab==='caixa'&&!LJ.p)ljProdutos().then(()=>{if(S.tab==='caixa')render()})});
+app.addEventListener('change',e=>{if(S.tab!=='caixa')return;const id=e.target.id;if(id==='cxdia'&&e.target.value){CX.dia=e.target.value;CX.rec=null;render()}
+else if(id==='cxcat'){cxLe();CX.f.cat=e.target.value;CX.f.prod='';render()}
+else if(id==='cxprod'||id==='cxqtd'){cxLe();if(id==='cxprod')CX.f.prod=e.target.value;const f=CX.f,p=(LJ.p||[]).find(x=>'p'+x.id===f.prod);const q=Math.max(1,parseInt(f.qtd)||1);if(p&&f.cat==='Venda de produto'){f.valor=precoTxt(p.preco*q);if(!f.desc)f.desc=p.nome}else if(f.prod&&!f.desc){const it=[...(LJ.p||[]).map(x=>['p'+x.id,x.nome]),...cxI().map(x=>['i'+x.id,x.nome])].find(x=>x[0]===f.prod);if(it)f.desc=it[1]}render()}});
+app.addEventListener('click',e=>{if(S.tab!=='caixa')return;const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.cxv){CX.v=d.cxv;CX.del=null;if(d.cxv==='estoque'&&!LJ.p)ljProdutos().then(()=>{if(S.tab==='caixa')render()});render()}
+else if(d.cxhoje){CX.dia=today;render()}
+else if(d.cxper){CX.per=d.cxper;CX.ref=today;render()}
+else if(d.cxmov){cxMove(+d.cxmov);render()}
+else if(d.cxt){cxLe();CX.f.tipo=d.cxt;CX.f.cat=d.cxt==='e'?CATE[0]:CATS[0];CX.f.prod='';render()}
+else if(d.cxfm){cxLe();CX.f.forma=d.cxfm;render()}
+else if(d.cxrec&&!d.cxf){CX.rec=d.cxrec;render()}
+else if(d.cxrec&&d.cxf){const[,rest]=d.cxrec.split(':'),[oid,dia]=rest.split('@');const o=doDia(dia).find(x=>String(x.id)===oid);if(o&&!cxL().some(x=>x.ref===d.cxrec)){cxL().push({id:cxId(),dia,tipo:'e',cat:'Atendimento',valor:sv(o.serv).p,desc:o.nome.split(' ')[0]+' · '+sv(o.serv).n,forma:d.cxf,ref:d.cxrec});save()}CX.rec=null;render()}
+else if(d.cxdel){const id=+d.cxdel;if(CX.del===id){db.caixa=cxL().filter(x=>x.id!==id);CX.del=null;save();CX.msg='Lançamento apagado.'}else CX.del=id;render()}
+else if(d.cxpq){cxProd(d.cxpid,+d.cxpq)}
+else if(d.cxiq){cxItem(d.cxiid,+d.cxiq);render()}
+else if(d.cxidel){const k='i'+d.cxidel;if(CX.del===k){db.itens=cxI().filter(x=>x.id!==+d.cxidel);CX.del=null;save()}else CX.del=k;render()}});
+app.addEventListener('submit',async e=>{if(e.target.id==='cxif'){e.preventDefault();const n=document.getElementById('cxin').value.trim().slice(0,60);const q=Math.max(0,parseInt(document.getElementById('cxiq').value)||0);if(!n)return;cxI().push({id:cxId(),nome:n,qtd:q});save();CX.msg='Item adicionado.';render();return}
+if(e.target.id!=='cxf')return;e.preventDefault();cxLe();const f=CX.f,v=lerPreco(f.valor),err=document.getElementById('cxerr');
+if(!(v>0)){err.textContent='Digite o valor, por exemplo 50 ou 12,90.';return}
+const comProd=f.cat==='Venda de produto'||f.cat==='Compra de estoque';const q=Math.max(1,parseInt(f.qtd)||1);
+if(comProd&&!f.prod){err.textContent='Escolha o item.';return}
+const L={id:cxId(),dia:CX.dia,tipo:f.tipo,cat:f.cat,valor:v,desc:String(f.desc||'').trim().slice(0,80),forma:f.forma};if(comProd){L.item=f.prod;L.qtd=q}
+cxL().push(L);save();CX.msg=(f.tipo==='e'?'Entrada':'Saída')+' de '+real(v)+' salva.';
+if(comProd){const dq=f.cat==='Venda de produto'?-q:q;if(f.prod[0]==='i')cxItem(f.prod.slice(1),dq);else await cxProd(f.prod.slice(1),dq)}
+CX.f={tipo:f.tipo,cat:f.cat,forma:f.forma,valor:'',desc:'',prod:'',qtd:1};render()});
 // pinça na agenda: juntar os dedos mostra mais dias, abrir mostra menos
 (()=>{let d0=0,feito=false;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 const passo=(n,m)=>{const o=[1,3,7],i=o.indexOf(n);return o[Math.max(0,Math.min(2,i+m))]};
