@@ -35,7 +35,7 @@ Shown on Heinen's phone during visits, or opened from a WhatsApp/Instagram link.
 
 ## Brand Commitments
 
-Name in use: "Heinen". Demo shop "Navalha Barbearia" is fictional.
+Name in use: "Heinen". Demo shop "Navalha Barbearia" is fictional. Demos and client sites never show a "← Heinen" link or button (rule from Heinen, 2026-12-22).
 
 ## Evidence on Hand
 

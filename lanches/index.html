@@ -27,7 +27,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .b.full{width:100%}
 
 .demo{position:relative;z-index:6;display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;padding:4px max(16px,calc((100vw - 1120px)/2));font-size:15px}
-.demo a{margin-right:auto;font-weight:700;text-decoration:none;padding:10px 0}
+.demo button:first-of-type{margin-left:auto}
 .demo button{padding:0 14px;border-radius:9px;color:#fff}
 .demo button[aria-pressed=true]{background:var(--mos);color:var(--ink)}
 .demo :focus-visible{outline-color:#fff}
@@ -199,7 +199,7 @@ input[type=checkbox]:checked{background:var(--ket) url("data:image/svg+xml,%3Csv
 </style>
 </head>
 <body>
-<div class="demo"><a href="../">← Heinen</a>
+<div class="demo">
 <button id="vC" type="button" aria-pressed="true"><span class="lg">Ver como </span>cliente</button>
 <button id="vB" type="button" aria-pressed="false"><span class="lg">Ver como </span>cozinha</button>
 <button id="reset" type="button">Recomeçar</button></div>
