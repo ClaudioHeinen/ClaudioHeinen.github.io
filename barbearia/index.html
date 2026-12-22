@@ -8,80 +8,215 @@
 <meta name="theme-color" content="#0b5d4f">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-body{background:var(--tile)}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
-.demo{background:var(--enamel-deep);color:var(--on-enamel-2);font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px}
-.demo a{color:var(--on-enamel);font-weight:700;margin-right:auto;text-decoration:none}
-.demo button{min-height:38px;background:transparent;color:var(--on-enamel);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px}
-.demo button[aria-pressed=true]{background:var(--signal);color:var(--ink);border-color:var(--signal)}
-header{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:hidden}
-.pole{position:absolute;right:20px;top:18px;bottom:18px;width:22px;border-radius:11px;background:repeating-linear-gradient(135deg,var(--pole) 0 10px,#fff 10px 20px,#1f4fd1 20px 30px,#fff 30px 40px);box-shadow:0 0 0 4px var(--enamel-deep)}
-.hin{max-width:960px;margin:auto;padding:26px 64px 26px 20px}
-h1{font-size:clamp(44px,9vw,72px);text-transform:uppercase;margin:0 0 8px;line-height:.92}
-.hin p{margin:0;color:var(--on-enamel-2)}
-main{max-width:960px;margin:auto;padding:12px 16px 64px}
-h2{font-size:30px;text-transform:uppercase;margin:30px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.opt{background:var(--paper);border:2px solid var(--line);color:var(--ink);text-align:left;padding:14px 16px;border-radius:var(--r);display:flex;flex-direction:column;gap:2px;height:auto;transition:border-color .15s,background-color .15s}
-.opt:hover:not(:disabled){border-color:var(--enamel)}
-.opt b{font-size:17px}.opt span{color:var(--ink-2);font-size:14px;font-weight:500}
-.opt.sel{border-color:var(--enamel);background:var(--enamel);color:var(--on-enamel)}
-.opt.sel span{color:var(--on-enamel-2)}
-.opt:disabled{background:transparent;border-style:dashed;color:#6d807a;cursor:not-allowed;text-decoration:line-through}
-.row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
-.row .opt{flex:none;width:86px;align-items:center;text-align:center;scroll-snap-align:start}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
-.slots .opt{align-items:center;padding:10px}
-.slots .opt b{font:800 22px/1 var(--display)}
-label{display:block;font-weight:700;margin:14px 0 6px}
-input{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
-input:focus{border-color:var(--enamel)}
-.cta{background:var(--signal);color:var(--ink);width:100%;font-size:18px;margin-top:22px;min-height:56px;border-radius:999px}
-.cta:disabled{background:#dfe6e3;color:#5f716b;cursor:not-allowed}
-.sum{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:20px}
-.sum div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
-.sum .tot{border-top:1.5px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:19px}
-.pix{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;align-items:center}
-@media(max-width:560px){.pix{grid-template-columns:minmax(0,1fr)}.pix svg{max-width:200px;margin:auto}}
-.pix svg{width:100%;background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--line)}
-.code{font-size:13px;word-break:break-all;background:var(--tile);border:1.5px dashed var(--line);padding:8px 10px;border-radius:8px}
-.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px}
-.ok{background:var(--ok);color:#fff}
-.done{text-align:center;padding:34px 10px}
-.done .big{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
-.done .big svg{width:40px;height:40px}
-.done h2{font-size:40px}
-.note{font-size:14px;color:var(--ink-2);margin-top:24px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
-.stat b{display:block;font:800 clamp(24px,6vw,38px)/1 var(--display);white-space:nowrap}
-.stat span{color:var(--ink-2);font-size:14px}
-.stat.money{background:var(--enamel);border-color:var(--enamel);color:var(--on-enamel)}
-.stat.money span{color:var(--on-enamel-2)}
-.bk{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px}
-.bk.cancel{opacity:.55;border-style:dashed}
-.bk .t{font:800 30px/1 var(--display)}
-.bk .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.bk .acts button,.bk .acts a{min-height:42px;font-size:14px;padding:0 14px;border-radius:999px}
+@font-face{font-family:"Permanent Marker";font-display:swap;src:url("../assets/fonts/permanent-marker-latin.woff2") format("woff2")}
+/* A página é o poste do barbeiro: vermelho, branco e azul em blocos inteiros. */
+:root{--red:#cf1f17;--red-d:#8d100b;--blue:#1c3fc4;--bone:#f4ede1;--ink:#0f0b0b;--coal:#1b1514;--coal-2:#261e1c;--line:#40332f;--mute:#c2b5ac;--ok:#1b8a50;
+--ink-2:var(--mute);--paper:var(--coal);--r:4px;--ease:cubic-bezier(.16,1,.3,1);--signal:var(--bone)}
+html{overflow-x:clip;background:var(--ink);color-scheme:dark;scrollbar-color:var(--red) var(--ink);scroll-padding-top:0}
+body{background:var(--ink);color:var(--bone)}
+::selection{background:var(--blue);color:#fff}
+:focus-visible,main :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:2px}
+button{cursor:pointer;border:0;border-radius:var(--r);min-height:44px;padding:0 16px;font-weight:700}
+svg{display:block}
+.demo{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--mute);padding:8px 12px;font-size:14px}
+.demo a{margin-right:auto;font-weight:700;color:var(--bone);text-decoration:none;padding:10px 4px}
+.demo button{background:none;color:var(--mute);padding:0 12px;font-size:14px;white-space:nowrap}
+.demo button::first-letter{text-transform:uppercase}
+.demo button:hover{color:#fff}
+.demo button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+@media(max-width:560px){.demo .lg{display:none}.demo{padding:6px 8px;gap:2px}.demo button{padding:0 10px}}
+
+/* ---------- topo ---------- */
+header{position:relative;overflow:hidden;background:var(--red);isolation:isolate;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(780px,calc(100svh - 118px))}
+.vit{position:absolute;inset:-12% -8% -12% -8%;z-index:-2;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transform:rotate(-6deg);mix-blend-mode:multiply}
+.vit div{display:grid;gap:10px;align-content:start;animation:sobe 46s linear infinite}
+.vit div:nth-child(2){animation-direction:reverse;animation-duration:58s}
+.vit img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15) brightness(1.25)}
+@keyframes sobe{to{transform:translateY(calc(-50% - 5px))}}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--red) 30%,rgba(207,31,23,.0) 74%)}
+.poste{position:absolute;right:0;top:0;bottom:0;width:20px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px);background-size:100% 79.2px;animation:poste 2.4s linear infinite;box-shadow:-6px 0 18px rgba(40,0,0,.35)}
+@keyframes poste{to{background-position:0 79.2px}}
+.hin{width:100%;max-width:1320px;margin:0 auto;padding:0 36px 58px 16px}
+h1{margin:0;color:#fff;font-weight:900;letter-spacing:0}
+/* a palavra cortada pela navalha */
+.corte{position:relative;display:block;width:max-content;font-size:min(26.6vw,240px);line-height:.8;padding:.03em 0}
+.corte b{display:block;font-weight:900;color:var(--bone)}
+.corte .a{clip-path:polygon(-6% -30%,112% -30%,112% 22%,-6% 78%);transform:translate(-.022em,-.045em)}
+.corte .z{position:absolute;inset:0;padding:inherit;clip-path:polygon(-6% 78%,112% 22%,112% 140%,-6% 140%);transform:translate(.03em,.045em)}
+.nav{position:absolute;width:.98em;left:81%;top:-17%;transform:rotate(-8deg);filter:drop-shadow(0 .03em .04em rgba(50,0,0,.55))}
+.nome2{display:block;font-size:min(9.6vw,64px);line-height:1;margin-top:.24em;letter-spacing:.02em}
+#sub{margin:10px 0 0;font-size:18px;font-weight:600;line-height:1.35;max-width:30ch}
+.ir{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
+.go{display:inline-flex;align-items:center;gap:14px;min-height:62px;padding:0 26px;background:var(--ink);color:#fff;font:900 26px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;border-radius:var(--r);transition:background-color .2s,color .2s}
+.go svg{width:24px;height:24px;transition:transform .35s var(--ease)}
+.go:hover{background:var(--bone);color:var(--ink)}.go:hover svg{transform:translateY(5px)}
+.ab{font-weight:700;font-size:15px}
+.selo{display:none}
+@media(prefers-reduced-motion:no-preference){
+.corte .a{animation:ca .9s .75s var(--ease) both}.corte .z{animation:cz .9s .75s var(--ease) both}
+.nav{animation:risca .95s .15s cubic-bezier(.7,0,.2,1) both}
+@keyframes ca{from{transform:none}}@keyframes cz{from{transform:none}}
+@keyframes risca{from{left:-45%;top:46%}}
+}
+@media(prefers-reduced-motion:reduce){.vit div,.poste,.fita div,.selo g{animation:none}}
+/* faixa */
+.fita{position:relative;z-index:2;background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;transform:rotate(-1.6deg);margin:-24px -12px 0}.fx{overflow-x:clip;position:relative;z-index:2}
+.fita div{display:inline-flex;align-items:center;font:900 30px/1 var(--display);text-transform:uppercase;padding:12px 0;animation:corre 30s linear infinite}
+.fita span{margin:0 18px}.fita svg{width:46px;height:20px;flex:none}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* painel: topo baixo */
+.p header{min-height:0}.p .vit,.p .fx,.p .ir,.p .selo{display:none}.p header::before{display:none}
+.p .hin{padding:20px 40px 20px 16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.p .corte{font-size:64px}.p .nome2{display:none}.p .nav{animation:none}.p #sub{margin:0}
+
+/* ---------- conteúdo ---------- */
+main{max-width:1320px;margin:auto;padding:34px 16px 72px}
+h2{font-size:clamp(34px,8vw,48px);font-weight:900;text-transform:uppercase;margin:52px 0 14px;line-height:.95}
+#app>h2:first-child,.passos>h2:first-child,.narrow>h2:first-child{margin-top:12px}
+h2 small{font:500 15px/1.4 var(--text);text-transform:none;letter-spacing:0;color:var(--mute);display:block;margin-top:6px}
+.narrow{max-width:640px;margin:auto}
+/* serviços: lista de preços da parede */
+.lista{border-top:3px solid var(--bone)}
+.lista button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;width:100%;min-height:76px;padding:10px 12px 10px 0;background:none;color:var(--bone);text-align:left;border-radius:0;border-bottom:1px solid var(--line);transition:background-color .2s,padding .35s var(--ease)}
+.lista b{font:900 clamp(32px,8.6vw,52px)/.95 var(--display);text-transform:uppercase}
+.lista span{grid-row:2;font-size:14px;font-weight:500;color:var(--mute)}
+.lista i{grid-row:1/3;grid-column:2;font:900 clamp(36px,9.6vw,58px)/1 var(--display);font-style:normal}
+.lista i small{font-size:.42em;margin-right:4px;vertical-align:.75em}
+.lista button:hover{background:var(--coal);padding-left:12px}
+.lista .sel,.lista .sel:hover{background:var(--red);padding-left:16px;border-color:var(--red)}.lista .sel span{color:#fff}
+/* fotos coladas com fita */
+.mural{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:20px 20px 24px;scrollbar-width:none}
+.mural::-webkit-scrollbar{display:none}
+.foto{flex:none;position:relative;width:164px;height:auto;padding:8px 8px 10px;background:var(--bone);color:var(--ink);border-radius:2px;scroll-snap-align:center;transform:rotate(var(--g));transition:transform .4s var(--ease),background-color .2s;box-shadow:0 14px 26px -12px #000}
+.foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)}
+.foto span{display:block;font:400 17px/1.15 "Permanent Marker",cursive;margin-top:9px;white-space:nowrap}
+.foto::before{content:"";position:absolute;z-index:1;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(28,63,196,.88);transform:rotate(-3deg)}
+.foto:hover{transform:rotate(0) translateY(-4px)}
+.foto.sel{background:var(--red);color:#fff;transform:rotate(0) scale(1.05)}
+/* escolha */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{background:var(--coal);border:2px solid var(--line);color:var(--bone);text-align:left;padding:14px 16px;border-radius:var(--r);display:flex;flex-direction:column;gap:2px;height:auto;transition:border-color .15s,background-color .15s,transform .3s var(--ease)}
+.opt:hover:not(:disabled){border-color:var(--bone)}.opt:active:not(:disabled){transform:scale(.97)}
+.opt b{font-size:17px}.opt span{color:var(--mute);font-size:14px;font-weight:500}
+.opt.sel{background:var(--red);border-color:var(--red);color:#fff}.opt.sel span{color:#fff}
+.opt:disabled{background:none;border-color:transparent;color:#8d7f78;cursor:not-allowed;text-decoration:line-through}
+.barbs .opt b{font:900 40px/.95 var(--display);text-transform:uppercase}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.row .opt{flex:1 0 78px;align-items:center;text-align:center;padding:12px 4px}
+.row .opt b{font:900 28px/1 var(--display)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slots .opt{align-items:center;justify-content:center;padding:8px;min-height:52px}
+.slots .opt b{font:800 24px/1 var(--display)}
+/* bilhete */
+.bil{position:sticky;bottom:0;z-index:4;margin:28px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bone);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.bil h3,.bil dl{display:none}
+.bil .res{font-size:14px;font-weight:600;line-height:1.3}
+.bil .res b{display:block;font:900 26px/1 var(--display)}
+.bil .cta{margin:0;width:auto;padding:0 22px;font-size:22px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input{width:100%;font-size:18px;padding:14px;border-radius:var(--r);border:2px solid var(--line);background:var(--coal);color:var(--bone);caret-color:var(--red)}
+input::placeholder{color:#9c8f87}
+input:focus{border-color:var(--bone);outline:0}
+.cta{background:var(--red);color:#fff;width:100%;font:900 24px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-top:22px;min-height:60px;transition:background-color .2s,transform .3s var(--ease)}
+.cta:hover:not(:disabled){background:var(--blue)}.cta:active:not(:disabled){transform:scale(.98)}
+.cta:disabled{background:#d8cec0;color:#655a53;cursor:not-allowed}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--bone)}.ghost:hover{border-color:var(--bone)}
+.ok,.cta.ok{background:var(--ok);color:#fff}
+.sum{background:var(--coal);border-radius:var(--r);padding:18px;margin-top:20px}
+.tick{background:var(--bone);color:var(--ink)}
+.sum>div:not(.code){display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.sum .tot{border-top:2px dashed currentColor;margin-top:10px;padding-top:12px!important;font:900 30px/1 var(--display)}
+.sum.pix{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:center}
+.sum.pix>div{display:block!important}
+.pix svg{width:100%;background:#fff;border-radius:var(--r);padding:10px}
+@media(max-width:560px){.sum.pix{grid-template-columns:minmax(0,1fr)}.pix svg{max-width:210px;margin:auto}}
+.code{font-size:13px;word-break:break-all;background:var(--ink);border:1px dashed var(--mute);padding:10px;border-radius:var(--r)}
+.note{font-size:14px;color:var(--mute);margin-top:22px;max-width:68ch}
+/* confirmado: bilhete cortado */
+.done{max-width:520px;margin:auto;text-align:center}
+.done>h2{font-size:clamp(46px,13vw,76px);margin:8px 0 22px;line-height:.86}
+.bt{background:var(--bone);color:var(--ink);text-align:left;padding:22px 24px}
+.bt.c1{clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%);padding-bottom:46px}
+.bt.c2{clip-path:polygon(0 34px,100% 0,100% 100%,0 100%);padding-top:44px;margin-top:-22px;transform:translateX(8px) rotate(.8deg);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bt .h{font:900 clamp(84px,25vw,132px)/.8 var(--display);display:block;margin:6px 0 14px}
+.bt .d{font:900 32px/1 var(--display);text-transform:uppercase}
+.bt .d,.bt .h{white-space:nowrap}.bt p{margin:0;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.enter .bt.c2{animation:solta .9s .45s var(--ease) both}@keyframes solta{from{transform:translateY(-12px)}}
+.enter .bt.c1{animation:entra .6s var(--ease) both}@keyframes entra{from{transform:translateY(-30px)}}}
+.done .ghost{width:100%;margin-top:12px}
+/* painel */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:0;justify-content:space-between;border-block:3px solid var(--bone);padding:16px 0;margin-top:18px}
+.stat b{display:block;font:900 clamp(30px,8.6vw,64px)/.95 var(--display);white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}
+.bk{border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.bk.cancel{opacity:.6}.bk.cancel .t{text-decoration:line-through}
+.bk .t{font:900 40px/.95 var(--display)}
+.bk .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bk .acts button,.bk .acts a{min-height:44px;font-size:14px;padding:0 14px;border-radius:var(--r)}
+.bref{margin:0;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.3;grid-column:2/-1;margin-top:8px}
+.bref img{object-fit:cover;filter:grayscale(1);border:3px solid var(--bone);width:52px;height:65px}
 .wa{background:#25d366;color:#06301a;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tile);margin:6px 4px 0 0}
-.tag.p{background:#d6f0e1;color:#0d5b33}.tag.w{background:#fdebc8;color:#7a4700}
-.lock{max-width:380px;margin:40px auto;text-align:center}
-.empty{color:var(--ink-2);padding:20px;text-align:center;background:var(--paper);border-radius:var(--r);border:1.5px dashed var(--line)}
-.err{color:var(--pole);min-height:1.5em;font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:2px;background:var(--coal-2);color:var(--bone);margin:6px 4px 0 0}
+.tag.p{background:var(--ok);color:#fff}.tag.w{background:#ffd23f;color:#2b1d00}
+.lock{max-width:400px;margin:20px auto}
+.empty{color:var(--mute);padding:22px 0}
+.err{color:#ff9187;min-height:1.5em;font-weight:600;margin:8px 0 0}
+
+@media(prefers-reduced-motion:no-preference){.enter .passos,.enter .narrow{animation:chega .6s var(--ease)}@keyframes chega{from{transform:translateY(22px)}}}
+
+@media(min-width:900px){
+header{min-height:min(760px,calc(100svh - 104px))}
+.vit{inset:-20% -4% -20% 40%;gap:14px}.vit div{gap:14px}
+header::before{background:linear-gradient(90deg,var(--red) 36%,rgba(207,31,23,0) 66%),linear-gradient(0deg,var(--red) 4%,rgba(207,31,23,0) 34%)}
+.poste{width:34px;background-size:100% 79.2px}
+.hin{padding:0 90px 78px 48px}
+.corte{font-size:min(25vw,360px,46svh)}.nav{left:85%}
+.nome2{font-size:min(6vw,84px)}
+#sub{font-size:21px}
+.selo{display:block;position:absolute;right:92px;bottom:92px;width:190px;height:190px}
+.selo text{font:900 19px var(--display);letter-spacing:.09em;fill:var(--ink)}
+.selo g{transform-origin:100px 100px;animation:gira 18s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.fita div{font-size:44px;padding:14px 0}.fita svg{width:66px;height:28px}
+.p .hin{padding:22px 90px 22px 48px}.p .corte{font-size:84px}
+main{padding:56px 48px 90px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:72px;align-items:start}
+.mural{margin:0;padding:20px 6px 26px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;overflow:visible}
+.foto{width:auto;padding:6px 6px 8px}.foto span{font-size:clamp(11px,1.1vw,15px)}
+.foto::before{width:50px;margin-left:-25px;height:18px}
+.slots{grid-template-columns:repeat(7,minmax(0,1fr))}
+.bil{top:24px;bottom:auto;margin:12px 0 0;padding:26px 24px 24px;display:block;transform:rotate(1.2deg);box-shadow:0 30px 50px -24px #000}
+.bil h3{display:block;font-size:40px;font-weight:900;text-transform:uppercase;margin-bottom:12px}
+.bil dl{display:block;margin:0}.bil dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #cfc3b3}
+.bil dt{color:#5f544d}.bil dd{margin:0;font-weight:700;text-align:right}
+.bil .res{display:none}.bil .big{display:flex!important;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--ink)!important;font:900 46px/1 var(--display);padding-top:16px!important;margin-top:4px}
+.bil .big dt{color:inherit;font-size:28px}.bil .big dd{font-weight:900}
+.bil .cta{width:100%;margin-top:18px;font-size:26px}
+.bk{grid-template-columns:124px minmax(0,1fr) auto auto;align-items:center}.bk .t{font-size:52px}
+.bk .acts{grid-column:auto;grid-row:1;grid-column-start:4;margin:0;max-width:460px;justify-content:flex-end}.bref{grid-column:3;grid-row:1;margin:0}
+}
 </style>
 
 </head>
 <body>
-<div class="demo"><a href="../">← Heinen</a>Demonstração:
-<button id="vC" type="button" aria-pressed="true">Ver como cliente</button>
-<button id="vB" type="button" aria-pressed="false">Ver como barbeiro</button>
-<button id="reset" type="button">Recomeçar demo</button>
+<div class="demo"><a href="../">← Heinen</a>
+<button id="vC" type="button" aria-pressed="true"><span class="lg">Ver como </span>cliente</button>
+<button id="vB" type="button" aria-pressed="false"><span class="lg">Ver como </span>barbeiro</button>
+<button id="reset" type="button">Recomeçar<span class="lg"> demo</span></button>
 </div>
-<header><div class="pole" aria-hidden="true"></div><div class="hin">
-<h1>Navalha Barbearia</h1>
+<header>
+<div class="vit" id="vit" aria-hidden="true"></div>
+<div class="poste" aria-hidden="true"></div>
+<svg class="selo" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#f4ede1"/><path id="cc" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" fill="none"/><g><text><textPath href="#cc" textLength="452">AGENDE ONLINE · PAGUE POR PIX · </textPath></text></g><use href="#navalha" x="38" y="78" width="124" height="46"/></svg>
+<div class="hin">
+<h1 aria-label="Navalha Barbearia"><span class="corte" aria-hidden="true"><b class="a">NAVALHA</b><b class="z">NAVALHA</b>
+<svg class="nav" viewBox="0 0 270 100"><g id="nvg"><path d="M118 47C160 60 214 54 262 22c6-4 10 3 6 8-40 44-104 56-156 34-8-4-6-20 6-17z" fill="#0f0b0b"/><path d="M4 28L104 34c10 1 16 6 20 14l-8 15c-8 3-16 1-24-2L8 58C2 57 0 31 4 28z" fill="#e9edf0"/><path d="M3 47l89 7c10 1 18 4 26 6l-2 3c-8 3-16 1-24-2L8 58c-3 0-4-6-5-11z" fill="#98a3ab"/><circle cx="120" cy="54" r="4.500" fill="#d8a94a"/><circle cx="238" cy="42" r="3.500" fill="#d8a94a"/></g></svg></span>
+<span class="nome2" aria-hidden="true">BARBEARIA</span></h1>
 <p id="sub">Agende seu horário em 1 minuto e pague por Pix.</p>
+<div class="ir"><a class="go" href="#app" id="go">Agendar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v15M5 12.500l7 7 7-7"/></svg></a><span class="ab" id="ab"></span></div>
 </div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="navalha" viewBox="0 0 270 100"><use href="#nvg"/></symbol><symbol id="navb" viewBox="0 0 270 100"><path fill="#f4ede1" d="M118 47C160 60 214 54 262 22c6-4 10 3 6 8-40 44-104 56-156 34L8 58C2 57 0 31 4 28l100 6c10 1 14 6 14 13z"/></symbol></svg>
+<div class="fx"><div class="fita" aria-hidden="true"><div id="fita"></div></div></div>
 <main id="app" aria-live="polite"></main>
 <script>
 {
@@ -93,8 +228,10 @@ const money=v=>'R$ '+v.toFixed(2).replace('.',',');
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REF=[{id:'1',n:'Degradê'},{id:'2',n:'Mullet'},{id:'3',n:'Topete'},{id:'4',n:'Máquina'},{id:'5',n:'Cacheado'},{id:'6',n:'Risco na nuca'}];
+const rf=id=>REF.find(r=>r.id===id);
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const days=[];{const d=new Date();for(let i=0;days.length<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==0)days.push(x)}}
+const days=[];{const d=new Date();for(let i=d.getHours()*60+d.getMinutes()>=1110?1:0;days.length<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==0)days.push(x)}}
 const KEY='navalha-demo-v1';
 let mem=null;
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem};
@@ -104,13 +241,15 @@ const seed=()=>{const t=ymd(days[0]);return[
 {id:2,dia:t,hora:'10:30',serv:'c',barb:'j',nome:'Lucas Schmidt',fone:'55992223344',pag:'local',pago:false,st:'ok'},
 {id:3,dia:t,hora:'14:00',serv:'b',barb:'m',nome:'Rafael Kunz',fone:'55993334455',pag:'pix',pago:true,st:'ok'},
 {id:4,dia:ymd(days[1]),hora:'11:00',serv:'c',barb:'m',nome:'Pedro Hahn',fone:'55994445566',pag:'cartao',pago:true,st:'ok'}]};
-let bks=load()||seed();save(bks);
-let S={step:'escolha',serv:null,barb:null,dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};
+let bks=load()||seed();if(!bks.some(b=>b.dia>=ymd(days[0])))bks=seed();save(bks);
+let S={step:'escolha',serv:null,barb:null,dia:ymd(days[0]),hora:null,ref:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};
 const hot=window.claude?.hot;
 const snap=()=>hot?.snapshot?.(()=>({...S,auth:false}));
 const app=document.getElementById('app');
 const sv=id=>SERV.find(s=>s.id===id),bb=id=>BARB.find(b=>b.id===id);
-const taken=(dia,barb)=>bks.filter(b=>b.dia===dia&&b.barb===barb&&b.st!=='cancel').map(b=>b.hora);
+const need=id=>id?sv(id).d/30:1;
+const taken=(dia,barb)=>bks.filter(b=>b.dia===dia&&b.barb===barb&&b.st!=='cancel').flatMap(b=>{const i=HRS.indexOf(b.hora);return HRS.slice(i,i+need(b.serv))});
+const isFree=(dia,barb,h,serv)=>{const tk=taken(dia,barb),i=HRS.indexOf(h),n=need(serv);return i+n<=HRS.length&&!nowPast(dia,h)&&HRS.slice(i,i+n).every(x=>!tk.includes(x))};
 const nowPast=(dia,h)=>{const d=new Date();if(dia!==ymd(d))return false;const[hh,mm]=h.split(':').map(Number);return hh*60+mm<=d.getHours()*60+d.getMinutes()};
 const dLabel=s=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d);return WD[x.getDay()]+' '+pad(d)+'/'+pad(m)};
 function qr(seedStr){let h=0;for(const c of seedStr)h=(h*31+c.charCodeAt(0))>>>0;const n=25;let r='';const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)%100};
@@ -120,22 +259,29 @@ return `<svg viewBox="0 0 ${n} ${n}" aria-label="QR code Pix de exemplo" fill="#
 function client(){
 const s=S;
 if(s.step==='escolha'){
-const tk=s.barb?taken(s.dia,s.barb):[];
-const ok=s.serv&&s.barb&&s.hora;
-app.innerHTML=`
+const x=s.serv&&sv(s.serv);
+const falta=!s.serv?'Escolha o serviço':!s.barb?'Escolha o barbeiro':!s.hora?'Escolha o horário':'';
+app.innerHTML=`<div class="flow"><div class="passos">
 <h2>1. Escolha o serviço</h2>
-<div class="grid">${SERV.map(x=>`<button type="button" class="opt ${s.serv===x.id?'sel':''}" aria-pressed="${s.serv===x.id?'true':'false'}" data-serv="${x.id}"><b>${x.n}</b><span>${money(x.p)} · ${x.d} min</span></button>`).join('')}</div>
-<h2>2. Com quem?</h2>
-<div class="grid">${BARB.map(x=>`<button type="button" class="opt ${s.barb===x.id?'sel':''}" aria-pressed="${s.barb===x.id?'true':'false'}" data-barb="${x.id}"><b>${x.n}</b><span>Barbeiro</span></button>`).join('')}</div>
-<h2>3. Dia</h2>
-<div class="row">${days.map(d=>{const k=ymd(d);return`<button type="button" class="opt ${s.dia===k?'sel':''}" aria-pressed="${s.dia===k?'true':'false'}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
-<h2>4. Horário</h2>
-${s.barb?`<div class="slots">${HRS.map(h=>{const off=tk.includes(h)||nowPast(s.dia,h);return`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h?'true':'false'}" data-hora="${h}" ${off?'disabled':''}><b>${h}</b></button>`}).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
-<button type="button" class="cta" id="next" ${ok?'':'disabled'}>Continuar</button>`;
+<div class="lista">${SERV.map(x=>`<button type="button" class="${s.serv===x.id?'sel':''}" aria-pressed="${s.serv===x.id}" data-serv="${x.id}"><b>${x.n}</b><span>${x.d} min</span><i><small>R$</small>${x.p}</i></button>`).join('')}</div>
+<h2>2. Quer um corte assim?<small>Opcional. Toque na foto e o barbeiro já recebe a referência.</small></h2>
+<div class="mural">${REF.map((r,i)=>`<button type="button" class="foto ${s.ref===r.id?'sel':''}" style="--g:${[-2.5,1.8,-1.2,2.4,-1.8,1.4][i]}deg" aria-pressed="${s.ref===r.id}" data-ref="${r.id}"><img src="cortes/${r.id}.jpg" alt="" width="400" height="500"><span>${r.n}</span></button>`).join('')}</div>
+<h2>3. Com quem?</h2>
+<div class="grid barbs">${BARB.map(x=>`<button type="button" class="opt ${s.barb===x.id?'sel':''}" aria-pressed="${s.barb===x.id}" data-barb="${x.id}"><b>${x.n}</b><span>Barbeiro</span></button>`).join('')}</div>
+<h2>4. Dia</h2>
+<div class="row">${days.map(d=>{const k=ymd(d);return`<button type="button" class="opt ${s.dia===k?'sel':''}" aria-pressed="${s.dia===k}" data-dia="${k}"><span>${WD[d.getDay()]}</span><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join('')}</div>
+<h2>5. Horário</h2>
+${s.barb?`<div class="slots">${HRS.map(h=>`<button type="button" class="opt ${s.hora===h?'sel':''}" aria-pressed="${s.hora===h}" data-hora="${h}" ${isFree(s.dia,s.barb,h,s.serv)?'':'disabled'}><b>${h}</b></button>`).join('')}</div>`:`<div class="empty">Escolha o barbeiro para ver os horários livres.</div>`}
+<p class="note">Demonstração: barbearia, nomes e fotos são fictícios. As fotos foram criadas por computador.</p>
+</div>
+<aside class="bil"><h3>Seu horário</h3>
+<dl><div><dt>Serviço</dt><dd>${x?x.n:'a escolher'}</dd></div>${s.ref?`<div><dt>Referência</dt><dd>${rf(s.ref).n}</dd></div>`:''}<div><dt>Barbeiro</dt><dd>${s.barb?bb(s.barb).n:'a escolher'}</dd></div><div><dt>Quando</dt><dd>${dLabel(s.dia)}${s.hora?' às '+s.hora:''}</dd></div><div class="big"><dt>Total</dt><dd>${x?money(x.p):'R$ 0'}</dd></div></dl>
+<div class="res"><b>${x?money(x.p):'Seu horário'}</b>${[x&&x.n,s.barb&&bb(s.barb).n,s.hora&&dLabel(s.dia)+' '+s.hora].filter(Boolean).join(' · ')||'Leva 1 minuto'}</div>
+<button type="button" class="cta" id="next" ${falta?'disabled':''}>${falta||'Continuar'}</button></aside></div>`;
 }else if(s.step==='dados'){
 const x=sv(s.serv);
 app.innerHTML=`
-<h2>Seus dados</h2>
+<div class="narrow"><h2>Seus dados</h2>
 <form id="f">
 <label for="nome">Nome</label><input id="nome" autocomplete="name" required value="${esc(s.nome)}">
 <label for="fone">WhatsApp (com DDD)</label><input id="fone" inputmode="tel" autocomplete="tel" required placeholder="55 99999-9999" value="${esc(s.fone)}">
@@ -143,13 +289,13 @@ app.innerHTML=`
 <div class="grid">
 ${[['pix','Pix agora','Confirmação na hora'],['cartao','Cartão agora','Crédito ou débito'],['local','Na barbearia','Dinheiro, Pix ou cartão lá']].map(([k,a,b])=>`<button type="button" class="opt ${s.pag===k?'sel':''}" aria-pressed="${s.pag===k?'true':'false'}" data-pag="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}
 </div>
-<div class="sum"><div><span>${x.n} com ${bb(s.barb).n}</span><span>${money(x.p)}</span></div><div><span>${dLabel(s.dia)} às ${s.hora}</span><span></span></div><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
+<div class="sum tick"><div><span>${x.n} com ${bb(s.barb).n}</span><span>${money(x.p)}</span></div><div><span>${dLabel(s.dia)} às ${s.hora}</span><span></span></div>${s.ref?`<div><span>Referência: ${rf(s.ref).n}</span><span></span></div>`:''}<div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
 <button class="cta" type="submit">${s.pag==='local'?'Confirmar agendamento':'Ir para pagamento'}</button>
 <button class="ghost" type="button" id="back" style="width:100%;margin-top:10px">Voltar</button>
-</form>`;
+</form></div>`;
 }else if(s.step==='pagar'){
 const x=sv(s.serv);
-app.innerHTML=s.pag==='pix'?`
+app.innerHTML='<div class="narrow">'+(s.pag==='pix'?`
 <h2>Pague com Pix</h2>
 <div class="sum pix">${qr(s.nome+s.hora+s.dia)}<div>
 <p style="margin-top:0">Abra o app do seu banco, escolha <b>Pix &gt; Ler QR code</b> ou use o código abaixo.</p>
@@ -159,19 +305,19 @@ app.innerHTML=s.pag==='pix'?`
 <p class="note">Na versão real, a confirmação chega sozinha pelo Mercado Pago ou Asaas, e o dinheiro cai na conta da barbearia.</p>`:`
 <h2>Pague com cartão</h2>
 <div class="sum"><p style="margin:0">Na versão real aqui abre o checkout seguro do Mercado Pago. Nesta demonstração, nenhum dado de cartão é pedido.</p><div class="tot"><span>Total</span><span>${money(x.p)}</span></div></div>
-<button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>`;
+<button class="cta ok" type="button" id="paid">Simular pagamento aprovado</button>`)+'</div>';
 }else if(s.step==='ok'){
 const b=bks.find(z=>z.id===s.last)||{};const x=sv(b.serv)||SERV[0];
-app.innerHTML=`<div class="done"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h2 style="margin:0 0 6px">Horário confirmado!</h2>
-<p>${esc(b.nome||'')}, te esperamos ${dLabel(b.dia)} às <b>${b.hora}</b> com ${bb(b.barb).n}.</p>
-<p>${x.n} · ${money(x.p)} · ${b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Pagar na barbearia</span>'}</p>
-<p class="note">Você vai receber um lembrete no WhatsApp no dia anterior e 1 hora antes.</p>
-<button class="ghost" type="button" id="again">Fazer outro agendamento</button>
-<button class="cta" type="button" id="toB" style="max-width:360px">Agora veja o painel do barbeiro</button></div>`;
+app.innerHTML=`<div class="done"><h2>Horário confirmado!</h2>
+<div class="bt c1"><span class="d">${dLabel(b.dia)}</span><span class="h">${b.hora}</span>
+<p>${esc(b.nome||'')}, ${bb(b.barb).n} te espera.</p></div>
+<div class="bt c2"><p>${x.n}${b.ref?`<br>Referência: ${rf(b.ref).n}`:''}<br><span class="tag ${b.pago?'p':'w'}">${b.pago?'Pago':'Pagar na barbearia'}</span></p><span class="d">${money(x.p)}</span></div>
+<p class="note">Na versão completa, o cliente recebe um lembrete no WhatsApp no dia anterior e 1 hora antes.</p>
+<button class="cta" type="button" id="toB">Agora veja o painel do barbeiro</button>
+<button class="ghost" type="button" id="again">Fazer outro agendamento</button></div>`;
 }
 }
-function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),pag:S.pag,pago,st:'ok'});save(bks);S.last=id;S.step='ok';render()}
+function finish(pago){const id=Date.now();bks.push({id,dia:S.dia,hora:S.hora,serv:S.serv,barb:S.barb,ref:S.ref,nome:S.nome.trim(),fone:S.fone.replace(/\D/g,''),pag:S.pag,pago,st:'ok'});save(bks);S.last=id;S.step='ok';render()}
 function waLink(b,tipo){const x=sv(b.serv);const txt=tipo==='lembrete'?`Olá ${b.nome.split(' ')[0]}! Lembrete da ${SHOP.nome}: ${x.n} ${dLabel(b.dia)} às ${b.hora} com ${bb(b.barb).n}. ${b.pago?'Pagamento já confirmado.':'Pagamento na barbearia: '+money(x.p)+'.'} Até lá!`:`Olá ${b.nome.split(' ')[0]}, aqui é da ${SHOP.nome}.`;let f=b.fone;if(f.length<=11)f='55'+f;return'https://wa.me/'+f+'?text='+encodeURIComponent(txt)}
 function barber(){
 if(!S.auth){app.innerHTML=`<div class="lock"><h2>Painel do barbeiro</h2><p>Área privada. Na demonstração a senha é <b>1234</b>.</p>
@@ -182,7 +328,7 @@ const rec=act.filter(b=>b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
 const pend=act.filter(b=>!b.pago).reduce((t,b)=>t+sv(b.serv).p,0);
 const PL={pix:'Pix',cartao:'Cartão',local:'Na barbearia'};
 app.innerHTML=`
-<h2 style="margin-top:4px">Agenda</h2>
+<h2>Agenda</h2>
 <div class="row">${days.map(d=>{const k=ymd(d);const n=bks.filter(b=>b.dia===k&&b.st!=='cancel').length;return`<button type="button" class="opt ${S.pdia===k?'sel':''}" aria-pressed="${S.pdia===k?'true':'false'}" data-pdia="${k}"><span>${WD[d.getDay()]} ${pad(d.getDate())}</span><b>${n}</b></button>`}).join('')}</div>
 <div class="stats" style="margin-top:14px">
 <div class="stat"><b>${act.length}</b><span>agendamentos</span></div>
@@ -191,8 +337,9 @@ app.innerHTML=`
 <h2>${dLabel(S.pdia)}</h2>
 ${list.length?list.map(b=>{const x=sv(b.serv);const cls=b.st==='cancel'?'cancel':b.st==='fin'?'fin':b.pago?'paid':'';return`<div class="bk ${cls}">
 <div class="t">${b.hora}</div>
-<div><b>${esc(b.nome)}</b><br>${x.n} · ${bb(b.barb).n} · ${money(x.p)}<br>
+<div><b>${esc(b.nome)}</b><br>${x.n} · ${bb(b.barb).n} · <span style="white-space:nowrap">${money(x.p)}</span><br>
 ${b.st==='cancel'?'<span class="tag">Cancelado</span>':b.pago?'<span class="tag p">Pago</span>':'<span class="tag w">Não pago</span>'}<span class="tag">${PL[b.pag]}</span>${b.st==='fin'?'<span class="tag">Atendido</span>':''}</div>
+${b.ref&&rf(b.ref)?`<figure class="bref"><img src="cortes/${b.ref}.jpg" alt="" width="60" height="75"><figcaption>Quer assim:<br><b>${rf(b.ref).n}</b></figcaption></figure>`:''}
 ${b.st==='cancel'?'':`<div class="acts">
 <a class="wa" href="${waLink(b,'lembrete')}" target="_blank" rel="noopener">Enviar lembrete</a>
 ${b.pago?'':`<button type="button" class="ok" data-pay="${b.id}">Marcar pago</button>`}
@@ -201,12 +348,30 @@ ${b.st==='fin'?'':`<button type="button" class="ghost" data-fin="${b.id}">Atendi
 </div>`}).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}
 <p class="note">Na versão real, os lembretes saem sozinhos no WhatsApp do cliente e do barbeiro, sem precisar tocar no botão. Nomes e telefones aqui são de exemplo.</p>`;
 }
-function render(){const b=location.hash==='#painel';document.getElementById('vC').setAttribute('aria-pressed',!b);document.getElementById('vB').setAttribute('aria-pressed',b);document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto e pague por Pix.';b?barber():client();snap()}
+let tela='';
+const topo=()=>app.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function render(){const b=location.hash==='#painel';document.body.classList.toggle('p',b);
+document.getElementById('vC').setAttribute('aria-pressed',!b);document.getElementById('vB').setAttribute('aria-pressed',b);
+document.getElementById('sub').textContent=b?'Painel privado do barbeiro':'Agende seu horário em 1 minuto e pague por Pix.';
+const agora=b?'painel'+S.auth:S.step,muda=agora!==tela;
+/* guarda foco e rolagem lateral, porque a tela é redesenhada a cada toque */
+const f=document.activeElement,at=f&&app.contains(f)&&[...f.attributes].find(a=>a.name.startsWith('data-'));
+const rol=muda?[]:[...app.querySelectorAll('.mural,.row')].map(e=>e.scrollLeft);
+b?barber():client();
+if(muda){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');if(tela){b?scrollTo(0,0):topo()}}
+else{app.classList.remove('enter');app.querySelectorAll('.mural,.row').forEach((e,i)=>e.scrollLeft=rol[i]||0);if(at)app.querySelector(`[${at.name}="${at.value}"]`)?.focus({preventScroll:true})}
+tela=agora;snap()}
+{const col=o=>{const h=o.map(i=>`<img src="cortes/${i}.jpg" alt="" width="400" height="500">`).join('');return`<div>${h}${h}</div>`};
+document.getElementById('vit').innerHTML=col([1,4,5])+col([3,6,2])+col([5,2,4]);
+const t=['Corte','Barba','Corte + barba','Sobrancelha','Pague por Pix','Hora marcada'].map(x=>`<span>${x}</span><svg><use href="#navb"/></svg>`).join('');document.getElementById('fita').innerHTML=t+t+t+t;
+const n=new Date(),m=n.getHours()*60+n.getMinutes();document.getElementById('ab').textContent=n.getDay()&&m>=540&&m<1140?'Aberto agora, fecha às 19h':'Seg a sáb, das 9h às 19h';
+document.getElementById('go').onclick=e=>{e.preventDefault();topo()}}
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-if(d.serv){S.serv=d.serv}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
+if(d.serv){S.serv=d.serv;if(S.hora&&S.barb&&!isFree(S.dia,S.barb,S.hora,S.serv))S.hora=null}
+else if(d.ref){S.ref=S.ref===d.ref?null:d.ref}else if(d.barb){S.barb=d.barb;S.hora=null}else if(d.dia){S.dia=d.dia;S.hora=null}else if(d.hora){S.hora=d.hora}
 else if(d.pag){S.pag=d.pag;const n=document.getElementById('nome'),f=document.getElementById('fone');if(n){S.nome=n.value;S.fone=f.value}}
 else if(t.id==='next'){S.step='dados'}else if(t.id==='back'){S.step='escolha'}
-else if(t.id==='paid'){finish(true);return}else if(t.id==='again'){S={...S,step:'escolha',serv:null,barb:null,hora:null,nome:'',fone:''}}
+else if(t.id==='paid'){finish(true);return}else if(t.id==='again'){S={...S,step:'escolha',serv:null,barb:null,hora:null,ref:null,nome:'',fone:''}}
 else if(t.id==='toB'){S.pdia=bks.find(z=>z.id===S.last)?.dia||S.pdia;location.hash='painel';return}
 else if(d.pdia){S.pdia=d.pdia}
 else if(d.pay){bks.find(b=>b.id==d.pay).pago=true;save(bks)}
@@ -220,7 +385,7 @@ if(S.pag==='local'){finish(false)}else{S.step='pagar';render()}}
 else if(e.target.id==='lf'){if(document.getElementById('pin').value===SHOP.pin){S.auth=true;render()}else document.getElementById('err').textContent='Senha errada. Use 1234.'}});
 document.getElementById('vC').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);render()};
 document.getElementById('vB').onclick=()=>{location.hash='painel'};
-document.getElementById('reset').onclick=()=>{bks=seed();save(bks);S={step:'escolha',serv:null,barb:null,dia:ymd(days[0]),hora:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};render()};
+document.getElementById('reset').onclick=()=>{bks=seed();save(bks);S={step:'escolha',serv:null,barb:null,dia:ymd(days[0]),hora:null,ref:null,nome:'',fone:'',pag:'pix',last:null,auth:false,pdia:ymd(days[0])};render()};
 addEventListener('hashchange',render);
 const start=d=>{if(d&&d.step)S={...S,...d,auth:false};render()};
 hot?.ready?hot.ready(start):start(hot?.data);
