@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hot Dog da Marta | Xis, hot dog e prensados em Santo Cristo</title>
+<meta name="description" content="Cardápio e pedidos do Hot Dog da Marta, na Praça da Prefeitura de Santo Cristo. Tele-entrega e encomendas pelo WhatsApp (55) 99977-8675.">
+<!-- Prévia para a Marta aprovar: tirar o noindex quando ela fechar. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffbd59">
+<meta property="og:title" content="Hot Dog da Marta">
+<meta property="og:description" content="Veja o cardápio e peça pelo WhatsApp.">
+<meta property="og:image" content="https://claudioheinen.github.io/hotdogdamarta/capa.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<link rel="preload" href="../assets/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="marta.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="i-menos" viewBox="0 0 24 24"><path d="M4 12h16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.6 8.2c.5-.9 1.2-.8 1.5-.1l.6 1.3c.2.5-.6 1-.6 1.4.5 1.3 1.7 2.4 3 2.9.5.1.9-.9 1.4-.7l1.4.7c.7.4.6 1-.1 1.6-2.7 1.900-8.4-3.5-7.2-7.1z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<main id="loja">
+<header class="topo lar"><div class="w">
+ <div class="linha"><a class="marca" href="#" aria-label="Hot Dog da Marta, início"><img class="r" src="fotos/rosto.webp" width="547" height="600" alt=""><img class="n" src="fotos/nome.webp" width="620" height="228" alt="Hot Dog da Marta"></a>
+ <a class="area" href="#painel">Área da Marta</a></div>
+ <div class="heroi">
+  <div class="comida"><img class="x" src="fotos/xis.webp" width="1000" height="635" alt="Xis da Marta, com pão tostado na chapa, hambúrguer, queijo e alface"><img class="d" src="fotos/dog.webp" width="900" height="466" alt="Super dog da Marta coberto de batata palha"></div>
+  <div class="dizer"><h1 class="grito">O melhor xis da cidade</h1>
+  <p>Hot dog, xis e prensadão na Praça da Prefeitura. Escolha aqui e o pedido vai pronto para o WhatsApp da Marta.</p>
+  <div class="acoes"><a class="b" href="#c-xis" data-vai>Fazer meu pedido</a></div>
+  <p class="hora" id="hora"></p></div>
+ </div></div>
+</header>
+<svg class="onda" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1200V22C1080 4 960 14 820 40S520 84 360 66 120 34 0 50Z"/></svg>
+<nav class="cats" aria-label="Cardápio"><div class="w" id="cats"></div></nav>
+<div id="lista"></div>
+<svg class="onda sobe" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 80H1200V44C1060 62 940 52 800 30S500-6 330 14 110 52 0 34Z"/></svg>
+<section class="onde lar" id="onde"><div class="w">
+ <figure><img src="fotos/xis-de-verdade.webp" width="938" height="664" loading="lazy" alt="Xis da Marta na embalagem de entrega"><figcaption>Xis saindo para entrega. Foto do Instagram da Marta.</figcaption></figure>
+ <div><h2>Na praça ou na sua casa</h2>
+ <address>Praça da Prefeitura<br>Av. Dom Pedro II, 2542, Centro<br>Santo Cristo, RS</address>
+ <dl><div><dt>Todas as noites</dt><dd>18:00 às 22:30</dd></div><div><dt>Meio-dia, terça a sábado</dt><dd>11:00 às 13:30</dd></div><div><dt>Tele-entrega</dt><dd>cidade e interior</dd></div></dl>
+ <div class="acoes"><a class="b es" href="https://wa.me/5555999778675" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>(55) 99977-8675</a><a class="b vz" href="https://www.google.com/maps/search/?api=1&query=Hot+Dog+da+Marta+Av.+Dom+Pedro+II+2542+Santo+Cristo+RS" target="_blank" rel="noopener">Como chegar</a></div></div>
+</div></section>
+<footer class="fim"><div class="w"><span>Hot Dog da Marta, 7 anos em Santo Cristo</span><a href="https://www.instagram.com/dog.da.marta/" target="_blank" rel="noopener">Instagram @dog.da.marta</a></div></footer>
+<div class="barra" id="barra" hidden><button type="button" id="abre"></button></div>
+</main>
+
+<main id="enviado" class="tela lar" hidden></main>
+<main id="coz" class="tela lar" hidden></main>
+
+<dialog id="item" aria-labelledby="itN"></dialog>
+<dialog id="cesta" aria-labelledby="ceN">
+ <button class="fx" type="button" data-fecha aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+ <h2 class="cab" id="ceN">Seu pedido</h2>
+ <form class="rola" id="fecha" novalidate><div class="cp" style="padding-top:4px"><div id="linhas"></div>
+ <div id="dados">
+ <fieldset><legend>Como quer receber?</legend><div class="seg"><label><input type="radio" name="modo" value="entrega" checked><span>Tele-entrega</span></label><label><input type="radio" name="modo" value="retira"><span>Busco na praça</span></label></div></fieldset>
+ <div id="ende"><label class="cx">Rua e número<input name="rua" autocomplete="street-address" maxlength="90"></label><label class="cx">Bairro ou localidade<input name="bairro" maxlength="60"></label></div>
+ <label class="cx">Para quando?<select name="quando"></select></label>
+ <label class="cx">Seu nome<input name="nome" autocomplete="name" maxlength="50"></label>
+ <fieldset><legend>Como vai pagar?</legend><div class="seg tres"><label><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pag" value="Cartão"><span>Cartão</span></label><label><input type="radio" name="pag" value="Dinheiro"><span>Dinheiro</span></label></div></fieldset>
+ <label class="cx" id="troco" hidden>Troco para quanto? <input name="troco" inputmode="decimal" maxlength="7" placeholder="Deixe vazio se não precisa"></label>
+ <div class="tot" id="tot"></div><p class="er" id="er" role="alert" hidden></p></div></div></form>
+ <div class="rod" id="ceR"><button class="b" type="submit" form="fecha" id="manda"></button></div>
+</dialog>
+<script src="arte.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
