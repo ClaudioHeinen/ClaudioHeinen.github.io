@@ -1,11 +1,13 @@
 import { criaCozinha, ACABAMENTOS } from './cozinha.js';
+import { criaToque } from './toque.js';
 
 const ZAP = '5555981103107';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const raiz = document.documentElement, palco = $('#cozinha'), painel = $('#painel');
 const metros = v => v.toFixed(2).replace('.', ',') + ' m';
 const calmo = matchMedia('(prefers-reduced-motion:reduce)');
-let cor = 'verde', larg = innerWidth < 760 ? 2.6 : 3.4, coz = null, mexeuLargura = false, voltaFoco = null;
+const url = new URLSearchParams(location.search), limite = v => Math.min(4.4, Math.max(2.2, v));
+let cor = Object.hasOwn(ACABAMENTOS, url.get('cor') || '') ? url.get('cor') : 'verde', larg = limite(parseFloat(url.get('largura'))) || (innerWidth < 760 ? 2.6 : 3.4), coz = null, mexeuLargura = false, voltaFoco = null;
 
 const PARTES = {
   chapa: { ponto: 'Chapa', tit: 'Chapa de MDF de 18 mm', txt: 'O MDF é fibra de madeira prensada. A melamina cobre as faces e já traz a cor ou o desenho da madeira.',
@@ -110,14 +112,17 @@ $('#form').onsubmit = e => {
   $('#erro').textContent = ''; f.nome.removeAttribute('aria-invalid');
   const l = [`Olá, Juliano! Me chamo ${nome} e quero um orçamento de móvel sob medida.`, `Ambiente: ${$('#amb [aria-pressed=true]').textContent}`, `Acabamento: ${f.acab.value}`];
   if (f.larg.value.trim()) l.push(`Largura da parede: ${f.larg.value.trim()}`); if (f.ideia.value.trim()) l.push(`Ideia: ${f.ideia.value.trim()}`);
+  // o link reabre a cozinha do jeito que a pessoa deixou
+  l.push(`Modelo que montei: ${location.origin}${location.pathname}?cor=${cor}&largura=${larg.toFixed(2)}`);
   location.href = `https://wa.me/${ZAP}?text=${encodeURIComponent(l.join('\n'))}`;
 };
 
 /* início */
+criaToque($('#toque'));
 botoesCor($('[data-cores=todas]')); pinta(cor); $('#acab').selectedIndex = 0; mostraLarg();
 document.fonts.ready.then(() => {
   try {
     coz = criaCozinha($('#tela'), { regiao, aoTocar: abre, aoMover, parado: () => calmo.matches });
-    coz.comeca(larg); palco.classList.add('pronto'); window.LJ = coz;
+    coz.acabamento(cor); coz.comeca(larg); palco.classList.add('pronto'); window.LJ = coz;
   } catch (e) { console.warn(e); palco.classList.add('sem3d'); $('#carrega').textContent = ''; }
 });

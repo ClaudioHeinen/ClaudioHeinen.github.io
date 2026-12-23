@@ -16,6 +16,7 @@
 <link rel="modulepreload" href="../lib/three-0.188.0.min.js">
 <link rel="modulepreload" href="cozinha.js">
 <link rel="stylesheet" href="lj.css">
+<link rel="stylesheet" href="toque.css">
 </head>
 <body>
 <section class="palco" id="cozinha" aria-label="Cozinha em 3D">
@@ -24,7 +25,7 @@
 
   <header class="topo">
     <a class="nome" href="#cozinha" aria-label="LJ Móveis Sob Medida, início"><b>LJ</b><span>Móveis<br>Sob Medida</span></a>
-    <nav aria-label="Seções"><a href="#chapas">Chapas</a><a href="#ficha">O que vai dentro</a><a href="#projetos">Projetos</a></nav>
+    <nav aria-label="Seções"><a href="#toque">Materiais</a><a href="#ficha">O que vai dentro</a><a href="#projetos">Projetos</a></nav>
     <a class="bt cheio" href="#orcamento">Pedir orçamento</a>
   </header>
 
@@ -50,6 +51,26 @@
 </section>
 
 <main>
+<section class="toque" id="toque" aria-labelledby="toqueTit">
+  <div class="toque-abre"><h2 id="toqueTit">Passe a mão.</h2>
+  <p>A luz baixa mostra o que uma foto de frente esconde: o veio, a fibra, a pintura e o polimento.</p></div>
+  <div class="toque-mesa">
+    <div class="toque-luz" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas></canvas></div>
+    <div class="toque-nomes" role="group" aria-label="Escolha o material">
+      <button type="button" aria-pressed="true"><b>Amadeirado</b><span>Seco ao toque, com desenho de madeira na melamina.</span></button>
+      <button type="button" aria-pressed="false"><b>Laca</b><span>Lisa e contínua. A cor é pintada na peça.</span></button>
+      <button type="button" aria-pressed="false"><b>Miolo do MDF</b><span>Fibra de madeira prensada, fosca e fechada.</span></button>
+      <button type="button" aria-pressed="false"><b>Pedra</b><span>Fria e polida. Quem faz são os parceiros da LJ.</span></button>
+    </div>
+    <p class="toque-frase" aria-live="polite"></p>
+  </div>
+  <div class="toque-pe">
+    <label class="toque-regua"><span>Posição da luz</span><input type="range" min="0" max="100" step="1" value="12"></label>
+    <p class="toque-dica">Arraste para mover a luz</p>
+    <small>Representação digital. Veja a amostra de perto antes de escolher.</small>
+  </div>
+</section>
+
 <section class="chapas" id="chapas">
   <div class="texto"><h2>A chapa vem de quem é referência em&nbsp;MDF.</h2>
   <p>Todo móvel começa na chapa. A LJ trabalha com MDF de 18&nbsp;mm em melamina, de marcas conhecidas pela qualidade.</p></div>
