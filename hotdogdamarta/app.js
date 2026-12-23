@@ -23,7 +23,7 @@ const ITENS=[
  {i:'sand',c:'san',n:'Sanduíche',p:18,r:[],l:['especial','tomate','alface','presunto','queijo','mostarda','maionese','ketchup'],pao:'forma'},
  {i:'sandfrango',c:'san',n:'Sanduíche de frango',p:25,r:['frango'],l:['especial','tomate','alface','presunto','queijo','mostarda','maionese'],pao:'forma',rn:{frango:'Frango desfiado temperado'}},
  beb('lata','Refri lata',7),beb('r600','Refri 600 ml',10),beb('r2l','Refri 2 litros',15),beb('energ','Energético',15),beb('agua','Água mineral',5),beb('kappo','Suco Kappo',6),beb('sucol','Suco litro',15),beb('suq','Suquinho',7),beb('pote','Pote de maionese',3),beb('choco','Barra de chocolate',9)];
-const CATS=[['xis','Xis','xis'],['dog','Hot dog','dog'],['pre','Prensados','prensado'],['vap','Dog a vapor','vapor'],['tor','Torradão','torradao'],['san','Sanduíche','sanduiche'],['beb','Bebidas','bebidas']];
+const CATS=[['xis','Xis','xis-p'],['dog','Hot dog','dog'],['pre','Prensados','prensado'],['vap','Dog a vapor','vapor'],['tor','Torradão','torradao'],['san','Sanduíche','sanduiche'],['beb','Bebidas','bebidas']];
 const it=i=>ITENS.find(x=>x.i===i),nm=(o,k)=>o.rn&&o.rn[k]||({salsicha:'Salsicha',salsichaCal:'Salsicha calabresa'})[k]||NOME[k];
 const PAO={forma:'Pão de sanduíche'};
 const desc=o=>{const a=[PAO[o.pao]||'Pão',...o.r.map(k=>nm(o,k)),...o.l.map(k=>nm(o,k))].map((t,n)=>n?t.toLowerCase():t);return a.slice(0,-1).join(', ')+' e '+a.at(-1)+'.'};
@@ -134,20 +134,21 @@ function enviado(){const p=D.pedidos.find(x=>x.n===D.meu),m=$('#enviado');
 /* ---------- área da Marta (prévia: senha e dados só neste aparelho) ---------- */
 let dentro=false,aba='fila',conf=0;try{dentro=sessionStorage.getItem(CHAVE)==='1'}catch{}
 const PROX=p=>['Pôr na chapa',p.modo==='entrega'?'Saiu para entrega':'Está pronto',p.modo==='entrega'?'Entregue':'Retirado'][p.st];
+const ETAPAS=[['Novos',0],['Na chapa',1],['Saindo',2],['Entregues',3]];
 const haQuanto=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'agora':m<60?`há ${m} min`:m<1440?`há ${m/60|0} h`:`há ${m/1440|0} d`};
 const cPreco=(k,v,rot)=>`<label class="val">R$<input inputmode="decimal" maxlength="6" data-p="${k}" value="${v==null?'':RN(v)}" aria-label="${rot}"></label>`;
 function coz(){const m=$('#coz');
  if(!dentro){m.innerHTML=`<div class="w">${topoT}<form class="entra"><h1>Área da Marta</h1><p>Aqui ficam os pedidos e os preços. Nesta prévia a senha é <b>1234</b>.</p><label class="cx">Senha<input type="password" name="s" inputmode="numeric" autocomplete="off"></label><p class="er" role="alert" hidden>Senha errada. Nesta prévia é 1234.</p><button class="b es">Entrar</button></form></div>`;
   m.querySelector('form').onsubmit=e=>{e.preventDefault();if(e.target.s.value===SENHA){dentro=true;try{sessionStorage.setItem(CHAVE,'1')}catch{}coz()}else{m.querySelector('.er').hidden=false;e.target.s.select()}};return}
- const a=D.pedidos,cols=[['Novos',0],['Na chapa',1],['Saindo',2]];
+ const a=D.pedidos,cols=ETAPAS;
  m.innerHTML=`<div class="w">${topoT}<h1>Pedidos</h1><p class="aviso">Prévia: aparecem aqui os pedidos feitos neste aparelho, mais três de exemplo. Os clientes já conseguem pedir pelo WhatsApp de qualquer celular.</p>
  <div class="nums"><span><b>${a.filter(p=>p.st<3).length}</b> abertos</span><span><b>${R(a.reduce((t,p)=>t+soma(p.l),0))}</b> em pedidos</span></div>
  <div class="abas"><button type="button" data-a="fila" aria-pressed="${aba==='fila'}">Pedidos</button><button type="button" data-a="card" aria-pressed="${aba==='card'}">Cardápio e preços</button></div>
- ${aba==='fila'?`<div class="fila">${cols.map(([n,s])=>{const l=a.filter(p=>p.st===s).sort((x,y)=>x.em-y.em);return`<section class="col"><h2>${n} (${l.length})</h2>${l.map(p=>`<article class="com"><header><b>${esc(p.nome)}</b><span>${haQuanto(p.em)}</span></header>${linhasC(p)}<p>${esc(onde(p))}</p>${p.quando!=='O quanto antes'?`<p><span class="tag">${esc(p.quando)}</span></p>`:''}<p><b>${R(soma(p.l))}</b>, ${esc(paga(p))}</p><div class="ac"><button class="b es" type="button" data-av="${p.n}">${PROX(p)}</button><button class="b vz" type="button" data-can="${p.n}">Cancelar</button></div></article>`).join('')||'<p class="nada">Nenhum pedido aqui.</p>'}</section>`}).join('')}</div>`
+ ${aba==='fila'?`<p class="dica">Arraste o pedido para mudar de etapa. Passou sem querer? Arraste de volta.</p><div class="fila">${cols.map(([n,s])=>{const l=a.filter(p=>p.st===s).sort((x,y)=>x.em-y.em);return`<section class="col" data-st="${s}"><h2>${n} (${l.length})</h2>${l.map(p=>`<article class="com" data-ped="${p.n}"><header><b>${esc(p.nome)}</b><span>${haQuanto(p.em)}</span><span class="pega" title="Arraste para outra etapa">${ic('pega')}</span></header>${linhasC(p)}<p>${esc(onde(p))}</p>${p.quando!=='O quanto antes'?`<p><span class="tag">${esc(p.quando)}</span></p>`:''}<p><b>${R(soma(p.l))}</b>, ${esc(paga(p))}</p><div class="ac">${s<3?`<button class="b es" type="button" data-av="${p.n}">${PROX(p)}</button>`:''}${s?`<button class="b vz" type="button" data-vo="${p.n}">${ic('volta')}Voltar etapa</button>`:`<button class="b vz" type="button" data-can="${p.n}">Cancelar</button>`}</div></article>`).join('')||'<p class="nada">Nenhum pedido aqui.</p>'}</section>`}).join('')}</div>`
  :`<div class="liga"><p style="padding-top:14px">Mude um preço ou marque o que acabou. O cardápio do site muda na hora.</p>${CATS.map(c=>`<h2>${c[1]}</h2>${ITENS.filter(o=>o.c===c[0]).map(o=>`<div class="op"><span>${o.n}</span><div>${cPreco(o.i,preco(o),'Preço de '+o.n)}${o.p2?`<div style="height:6px"></div>${cPreco(o.i+':2',preco2(o),'Preço de '+o.n+' com 2 salsichas')}`:''}</div><label class="tem"><input type="checkbox" data-f="${o.i}" ${D.fora[o.i]?'':'checked'} aria-label="Tem ${o.n}"><span>${D.fora[o.i]?'Acabou':'Tem'}</span></label></div>`).join('')}`).join('')}</div>`}</div>`}
 $('#coz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset;
  if(g.a){aba=g.a;coz();$(`[data-a="${aba}"]`).focus()}
- if(g.av){D.pedidos.find(x=>x.n==g.av).st++;grava();coz();($(`[data-av="${g.av}"]`)||$('#coz [data-a]')).focus({preventScroll:true})}
+ const mv=g.av||g.vo;if(mv){const p=D.pedidos.find(x=>x.n==mv);p.st=Math.min(3,Math.max(0,p.st+(g.av?1:-1)));grava();coz();($(`[data-ped="${mv}"] .ac button`)||$('#coz [data-a]')).focus({preventScroll:true})}
  if(g.can){if(conf!==g.can){conf=g.can;b.textContent='Certeza?';setTimeout(()=>{if(conf===g.can){conf=0;if(b.isConnected)b.textContent='Cancelar'}},4000);return}
   conf=0;D.pedidos=D.pedidos.filter(x=>x.n!=g.can);grava();coz();$('#coz [data-a]').focus({preventScroll:true})}});
 $('#coz').addEventListener('change',e=>{const{f,p}=e.target.dataset;
@@ -156,6 +157,25 @@ $('#coz').addEventListener('change',e=>{const{f,p}=e.target.dataset;
   if(e.target.value.trim()&&v>0&&v<1000)D.preco[p]=v;
   else if(!e.target.value.trim()&&o.p==null)delete D.preco[p];
   const at=p.endsWith(':2')?preco2(o):preco(o);e.target.value=at==null?'':RN(at);grava()}});
+
+/* Arrastar o pedido entre as etapas. Mouse: o cartão inteiro. Toque: os pontinhos, para não atrapalhar a rolagem.
+   No celular as etapas ficam uma embaixo da outra, então aparece uma barra com as quatro para soltar. */
+let A=null;
+function alvo(x,y){for(const e of document.elementsFromPoint(x,y)){const z=e.closest('[data-st]');if(z)return z}return null}
+$('#coz').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-ped]');if(!c||A||e.button||e.target.closest('button,a')||(e.pointerType!=='mouse'&&!e.target.closest('.pega')))return;
+ A={c,n:c.dataset.ped,x:e.clientX,y:e.clientY,id:e.pointerId,on:false}});
+function largaPedido(){if(!A)return;cancelAnimationFrame(A.raf);A.f?.remove();A.b?.remove();A.c.classList.remove('saiu');document.body.classList.remove('arrasta');document.querySelectorAll('.sobre').forEach(z=>z.classList.remove('sobre'));A=null}
+addEventListener('pointermove',e=>{if(!A||e.pointerId!==A.id)return;const dx=e.clientX-A.x,dy=e.clientY-A.y;
+ if(!A.on){if(Math.hypot(dx,dy)<6)return;A.on=true;const r=A.c.getBoundingClientRect(),f=A.f=A.c.cloneNode(true);f.removeAttribute('data-ped');f.className='com voa';f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`;document.body.append(f);
+  A.c.classList.add('saiu');document.body.classList.add('arrasta');getSelection().removeAllRanges();
+  if(!matchMedia('(min-width:960px)').matches){A.b=document.createElement('div');A.b.className='solta';A.b.innerHTML=ETAPAS.map(([n,s])=>`<div data-st="${s}">${n}</div>`).join('');document.body.append(A.b)}
+  const rola=()=>{if(!A)return;const h=innerHeight,v=A.b?0:A.cy>h-70?12:A.cy<70?-12:0;if(v)scrollBy(0,v);A.raf=requestAnimationFrame(rola)};A.cy=e.clientY;rola()}
+ A.cy=e.clientY;A.f.style.transform=`translate(${dx}px,${dy}px) rotate(1.5deg)`;
+ const z=alvo(e.clientX,e.clientY);document.querySelectorAll('.sobre').forEach(q=>q!==z&&q.classList.remove('sobre'));z?.classList.add('sobre')});
+addEventListener('pointerup',e=>{if(!A||e.pointerId!==A.id)return;const z=A.on&&alvo(e.clientX,e.clientY),n=A.n;largaPedido();if(!z)return;
+ const p=D.pedidos.find(x=>x.n==n),s=+z.dataset.st;if(p&&p.st!==s){p.st=s;grava();const y=scrollY;coz();scrollTo(0,y)}});
+addEventListener('pointercancel',largaPedido);
+addEventListener('keydown',e=>{if(e.key==='Escape')largaPedido()});
 
 /* ---------- telas ---------- */
 let tela='';
@@ -167,5 +187,5 @@ function rota(){const h=location.hash,t=h==='#painel'?'coz':h==='#pedido'?'envia
 addEventListener('hashchange',rota);
 setInterval(hora,60000);
 /* Duas abas no mesmo aparelho conversam: preço mudado no painel aparece no cardápio. */
-addEventListener('storage',e=>{if(e.key!==CHAVE)return;le();if(tela==='coz'){if(dentro)coz()}else if(tela==='loja'){lista();barra()}});
+addEventListener('storage',e=>{if(e.key!==CHAVE)return;le();if(tela==='coz'){if(dentro){largaPedido();coz()}}else if(tela==='loja'){lista();barra()}});
 rota();
