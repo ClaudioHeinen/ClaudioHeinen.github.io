@@ -35,10 +35,10 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
   // sem placa de vídeo o navegador desenha pelo processador: já começa no modo leve
   const semPlaca = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); g.getExtension('WEBGL_lose_context')?.loseContext(); return /swiftshader|llvmpipe|software|basic render/i.test(n); } catch { return false; } })();
   let leve = semPlaca;
-  const rend = new T.WebGLRenderer({ canvas, antialias: !semPlaca, powerPreference: 'high-performance' });
+  const rend = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   rend.toneMapping = T.NeutralToneMapping; rend.toneMappingExposure = .94;
   rend.shadowMap.enabled = true; rend.shadowMap.type = T.PCFShadowMap; rend.shadowMap.autoUpdate = false;
-  const cena = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 40);
+  const cena = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .2, 120);
   const ambiente = () => { const pm = new T.PMREMGenerator(rend); cena.environment?.dispose(); cena.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose(); }; ambiente();
 
   /* ---------- materiais ---------- */
@@ -49,19 +49,22 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
     fresta: { color: '#1b1d1d', roughness: .8 }, cuba: { color: '#b9bdbe', fosco: '#8f9495', metalness: .75, roughness: .38 }, vidro: { color: '#0c0f10', roughness: .06, metalness: .2 }, louca: { color: '#f1eee6', roughness: .32, side: T.DoubleSide }, limao: { color: '#e8bd2c', roughness: .5 },
     folha: { color: '#4d7040', roughness: .7 }, barro: { color: '#b5694a', roughness: .85 }, parede: { roughness: .92 }, piso: { color: '#cdb89c', roughness: .5 }, branca: { color: '#f4f4f1', roughness: .5 },
   };
-  const M = {}, mapas = {};
-  function materiais() {
-    for (const k in CORES) {
-      M[k]?.dispose(); const { fosco, ...c } = CORES[k], { roughness, metalness, envMapIntensity, ...l } = c;
-      M[k] = leve ? new T.MeshLambertMaterial({ ...l, ...(fosco && { color: fosco }) }) : new T.MeshStandardMaterial(c); // sem reflexo, o metal precisa de um cinza próprio
-      if (mapas[k]) { M[k].map = mapas[k].t; M[k].color.set(mapas[k].tom); }
-    }
+  // dois jogos: o completo, e um rápido que só aparece enquanto um aparelho fraco está em movimento
+  const JOGOS = [{}, {}], M = {}; let fino = !leve;
+  for (const k in CORES) {
+    const { fosco, ...c } = CORES[k], { roughness, metalness, envMapIntensity, ...l } = c;
+    JOGOS[0][k] = new T.MeshStandardMaterial(c); JOGOS[1][k] = new T.MeshLambertMaterial({ ...l, ...(fosco && { color: fosco }) }); // sem reflexo, o metal precisa de um cinza próprio
+    for (const j of JOGOS) j[k].userData.k = k;
   }
-  materiais();
+  function usa(completo) {
+    if (completo === fino && M.laca) return false; fino = completo; Object.assign(M, JOGOS[fino ? 0 : 1]);
+    cena.traverse(o => { const k = o.material?.userData.k; if (k) o.material = M[k]; }); return true;
+  }
+  usa(fino);
   const carr = new T.TextureLoader(), base = new URL('fotos/tx/', import.meta.url);
   const poe = (k, arq, metros, tom) => carr.load(new URL(arq + '.webp', base).href, t => {
-    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1 / metros, 1 / metros); t.anisotropy = leve ? 1 : 4; t.colorSpace = T.SRGBColorSpace;
-    mapas[k] = { t, tom }; M[k].map = t; M[k].color.set(tom); M[k].needsUpdate = true; acorda();
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1 / metros, 1 / metros); t.anisotropy = 4; t.colorSpace = T.SRGBColorSpace;
+    for (const j of JOGOS) { j[k].map = t; j[k].color.set(tom); j[k].needsUpdate = true; } acorda();
   });
   poe('dentro', 'carvalho-cor', .6, '#d9c2a4'); poe('piso', 'piso-cor', 1.7, '#c9b8a4'); poe('pedra', 'pedra-cor', 1.6, '#dedbd6'); poe('mdf', 'mdf-cor', .3, '#fff');
   const luzQuente = '#ffd3a0';
@@ -74,8 +77,8 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
 
   /* ---------- ambiente ---------- */
   const plano = (w, h, m, x, y, z, rx = 0, pai = cena) => { const p = new T.Mesh(new T.PlaneGeometry(w, h), m); p.position.set(x, y, z); p.rotation.x = rx; p.receiveShadow = !m.isMeshBasicMaterial; pai.add(p); return p; };
-  const chaoParede = [plano(24, 9, M.parede, 0, 4.5, 0), plano(24, 14, M.piso, 0, 0, 7, -Math.PI / 2)]; for (const q of chaoParede) { const u = q.geometry.attributes.uv, { width: a, height: b } = q.geometry.parameters; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * a, u.getY(i) * b); }
-  const rod = new T.Mesh(new T.BoxGeometry(24, .09, .015), M.parede); rod.position.set(0, .045, .008); cena.add(rod); chaoParede.push(rod);
+  const chaoParede = [plano(90, 14, M.parede, 0, 7, 0), plano(90, 40, M.piso, 0, 0, 20, -Math.PI / 2)]; for (const q of chaoParede) { const u = q.geometry.attributes.uv, { width: a, height: b } = q.geometry.parameters; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * a, u.getY(i) * b); }
+  const rod = new T.Mesh(new T.BoxGeometry(90, .09, .015), M.parede); rod.position.set(0, .045, .008); cena.add(rod); chaoParede.push(rod); for (const o of chaoParede) o.renderOrder = 1; // por último: o que o móvel cobre não é pintado duas vezes
 
   const hemi = new T.HemisphereLight('#fdfbf4', '#b9a58c', 1.15), sol = new T.SpotLight('#fff1dd', 4.2, 0, .36, .12, 0), enche = new T.DirectionalLight('#e8f0ff', .75);
   sol.position.set(-5.4, 5.7, 7.6); sol.target.position.set(.45, 1.15, .1); enche.position.set(3, 2.5, 5);
@@ -116,14 +119,13 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
     caixa(w - 2 * E, h - 2 * E, .006, M.branca, x + w / 2, y + h / 2, .006);
     for (let i = 1; i <= prats; i++) caixa(w - 2 * E, E, d - .05, mat, x + w / 2, y + h * i / (prats + 1), d / 2 - .02);
   }
-  let todas = false; const alvoDe = k => ({ g0: .45, g1: .72, g2: 1 })[k] || .89;
+  let todas = false; const alvoDe = k => ({ g0: .45, g1: .72, g2: 1, tp: 0 })[k] ?? .89;
   const mover = (k, tipo, obj, extra) => { const v = est[k] || { a: todas ? alvoDe(k) : 0, alvo: todas ? alvoDe(k) : 0 }; est[k] = v; moveis.set(k, { tipo, obj, v, extra }); };
 
   function porta(k, x, y, w, h, d, { puxador = true, parte = 'dobradica', mat = frente() } = {}) {
     const p = new T.Group(), f = .0014; p.position.set(x + f, y + f, d + .002); G.add(p);
     const pw = w - 2 * f, ph = h - 2 * f;
     marca(canto(pw, ph, FRENTE, mat, pw / 2, ph / 2, FRENTE / 2, p), { parte, k });
-    caixa(pw - .004, ph - .004, .001, M.branca, pw / 2, ph / 2, -.0006, p).castShadow = false;
     caixa(w - .0002, h - .0002, .001, M.fresta, pw / 2, ph / 2, .0012, p).castShadow = false; // fresta escura entre as frentes
     if (puxador) canto(.15, .009, .022, M.aco, pw - .1, ph - .035, FRENTE + .011, p, .003);
     for (const yy of [.09, ph - .09]) {
@@ -181,22 +183,25 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
     const chapa = o => marca(o, { parte: 'chapa' });
 
     /* torre */
-    corpo(x0, .1, TORRE, .78, FUNDO, 1); porta('t1', x0, .1, TORRE, .78, FUNDO);
-    corpo(x0, 1.5, TORRE, .7, FUNDO, 1); porta('t2', x0, 1.5, TORRE, .7, FUNDO, { puxador: false });
-    corpo(x0, .88, TORRE, .62, FUNDO, 0, frente());
-    chapa(caixa(.004, ALT - .1, FUNDO + .02, frente(), x0 - .002, .1 + (ALT - .1) / 2, (FUNDO + .02) / 2)); chapa(caixa(.004, ALT - .1, FUNDO + .02, frente(), xb + .002, .1 + (ALT - .1) / 2, (FUNDO + .02) / 2));
+    // caixa branca de 18 mm por dentro e tamponamento de 18 mm por fora, rente às portas: 36 mm
+    const xt0 = x0 + E, wt = TORRE - 2 * E, F = FUNDO + .002 + FRENTE;
+    corpo(xt0, .1, wt, .78, FUNDO, 1); porta('t1', xt0, .1, wt, .78, FUNDO);
+    corpo(xt0, 1.5, wt, .7 - E, FUNDO, 1); porta('t2', xt0, 1.5, wt, .7 - E, FUNDO, { puxador: false });
+    corpo(xt0, .88, wt, .62, FUNDO, 0);
+    for (const x of [x0 + E / 2, xb - E / 2]) chapa(caixa(E, ALT - .1, F, frente(), x, .1 + (ALT - .1) / 2, F / 2));
+    chapa(caixa(wt, E, F, frente(), x0 + TORRE / 2, ALT - E / 2, F / 2));
     const fo = (o) => marca(o, { parte: 'pedra' });
-    fo(canto(TORRE - .03, .585, .03, M.escuro, x0 + TORRE / 2, 1.19, FUNDO + .005)); fo(canto(TORRE - .09, .36, .008, M.vidro, x0 + TORRE / 2, 1.12, FUNDO + .022));
+    fo(canto(wt - .006, .6, .03, M.escuro, x0 + TORRE / 2, 1.19, FUNDO + .005)); fo(canto(wt - .06, .36, .008, M.vidro, x0 + TORRE / 2, 1.12, FUNDO + .022));
     canto(TORRE - .14, .014, .02, M.aco, x0 + TORRE / 2, 1.345, FUNDO + .045); for (const s of [-1, 0, 1]) { const b = cil(.016, .02, M.aco, x0 + TORRE / 2 + s * .12, 1.43, FUNDO + .028); b.rotation.x = Math.PI / 2; }
 
     /* balcão */
-    caixa(W - .02, .1, .02, M.escuro, 0, .05, FUNDO - .06);
+    chapa(caixa(W, .0985, FUNDO, frente(), 0, .04925, FUNDO / 2)); // rodapé na cor do móvel: fecha o vão na frente e nas laterais
     for (let i = 0; i < n; i++) {
       const g = i === n - 2; corpo(xm(i), .1, w, .76, FUNDO, g ? 0 : 1, M.branca, i > 0);
       if (g) { const hs = [.3, .26, .2]; let y = .1; hs.forEach((h, j) => { gaveta('g' + j, xm(i), y, w, h, FUNDO); y += h; }); }
       else porta('b' + i, xm(i), .1, w, .76, FUNDO);
     }
-    chapa(caixa(E, .76, FUNDO + .02, frente(), W / 2 - E / 2, .48, (FUNDO + .02) / 2));
+    const tp = new T.Group(); G.add(tp); marca(caixa(E, .76, F, frente(), W / 2 - E / 2, .48, F / 2, tp), { parte: 'tampo', k: 'tp' }); mover('tp', 'tampa', tp);
     const mP = o => marca(o, { parte: 'pedra' });
     const xs = xm(0) + w / 2 + .04, x1 = xb + B + E + .012, zt = FUNDO + .045, cx = .19, z1 = .16, z2 = .46, yt = .876;
     mP(caixa(xs - cx - xb, .032, zt, M.pedra, (xb + xs - cx) / 2, yt, zt / 2)); mP(caixa(x1 - xs - cx, .032, zt, M.pedra, (x1 + xs + cx) / 2, yt, zt / 2));
@@ -212,16 +217,17 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
 
     /* aéreos + nicho */
     const DA = .34;
-    for (let i = 0; i < n - 1; i++) { corpo(xm(i), 1.5, w, .7, DA, 1); porta('a' + i, xm(i), 1.5, w, .7, DA, { puxador: false, mat: M.dentro }); }
-    const xn = xm(n - 1), wn = w + E; corpo(xn, 1.5, wn, .7, DA, 1, M.dentro);
-    chapa(caixa(.004, .7, DA + .02, M.dentro, W / 2 + .002, 1.85, (DA + .02) / 2)); caixa(B + E, .004, DA + .02, M.dentro, xb + (B + E) / 2, 2.202, (DA + .02) / 2);
-    marca(caixa(wn - .04, .66, .002, M.dentro, xn + wn / 2, 1.85, .012), { parte: 'led' });
+    const FA = DA + .002 + FRENTE, ya = 1.5 + E, ha = .7 - 2 * E;
+    for (let i = 0; i < n - 1; i++) { corpo(xm(i), ya, w, ha, DA, 1); porta('a' + i, xm(i), ya, w, ha, DA, { puxador: false, mat: M.dentro }); }
+    const xn = xm(n - 1), wn = w; corpo(xn, ya, wn, ha, FA, 1, M.dentro);
+    chapa(caixa(E, .7, FA, M.dentro, W / 2 - E / 2, 1.85, FA / 2)); for (const y of [1.5 + E / 2, 2.2 - E / 2]) chapa(caixa(B, E, FA, M.dentro, xb + B / 2, y, FA / 2));
+    marca(caixa(wn - .04, .62, .002, M.dentro, xn + wn / 2, 1.85, .012), { parte: 'led' });
     caixa(w - .06, .02, DA - .03, M.escuro, xc, 1.489, DA / 2);
 
     /* LED: fita embaixo dos aéreos, spots no nicho */
     const lf = B - .04; const f1 = caixa(lf, .006, .012, fita, xb + B / 2, 1.496, DA - .05); f1.castShadow = false; marca(f1, { parte: 'led' });
     plano(B, .6, gParede, xb + B / 2, 1.19, .0155, 0, G).renderOrder = 2; const gp = plano(B, FUNDO, gPedra, xb + B / 2, .8935, FUNDO / 2 + .02, -Math.PI / 2, G); gp.renderOrder = 2;
-    for (const y of [2.18, 1.838]) for (const s of [.28, .72]) {
+    for (const y of [2.162, 1.838]) for (const s of [.28, .72]) {
       const d = cil(.022, .004, fita, xn + wn * s, y, .17); d.castShadow = false;
       const a = plano(.26, .32, gFoco, xn + wn * s, y - .163, .0145, 0, G); a.renderOrder = 2;
     }
@@ -237,7 +243,7 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
     const tab = canto(.26, .4, .02, M.dentro, xf + .06, 1.085, .06, G, .01); tab.rotation.x = -.13;
     const yn = 1.859, xq = xn + wn / 2; cil(.045, .12, M.louca, xq - .13, yn + .06, .18); cil(.035, .09, M.louca, xq - .03, yn + .045, .2); cil(.05, .09, M.barro, xq + .13, yn + .045, .18, G, .062);
     for (let i = 0; i < 22; i++) { const l = new T.Mesh(new T.SphereGeometry(.032, 8, 6), M.folha), a = i * 2.4, r = .015 + (i % 5) * .013; l.scale.set(.75, .22, 1.35); l.position.set(xq + .13 + Math.cos(a) * r, yn + .1 + (i % 7) * .014, .18 + Math.sin(a) * r); l.rotation.set(Math.sin(a) * .8, -a + 1.57, Math.cos(a) * .5); l.castShadow = true; G.add(l); }
-    for (let i = 0; i < 5; i++) cil(.075, .01, M.louca, xq - .09, 1.523 + i * .012, .18); for (let i = 0; i < 2; i++) cil(.036, .075, M.barro, xq + .06 + i * .085, 1.556, .19, G, .042);
+    for (let i = 0; i < 5; i++) cil(.075, .01, M.louca, xq - .09, 1.541 + i * .012, .18); for (let i = 0; i < 2; i++) cil(.036, .075, M.barro, xq + .06 + i * .085, 1.574, .19, G, .042);
 
     /* o que se guarda dentro: aparece ao abrir */
     const xg = xm(n - 1) + w / 2;
@@ -252,12 +258,12 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
 
     /* amostra da chapa, ampliada */
     amostra = new T.Group(); amostra.position.set(W / 2 + .12, .78, 1.05); amostra.rotation.set(-.42, .5, 0); G.add(amostra);
-    const pf = canto(.42, .3, .005, fin.tipo === 'laca' ? M.branca : frente(), 0, 0, 0, amostra, .002), nu = canto(.42, .3, .062, M.mdf, 0, 0, 0, amostra, .001), pt = canto(.42, .3, .005, M.branca, 0, 0, 0, amostra, .002); camadas = [pf, nu, pt];
+    const pf = canto(.42, .3, .005, fin.tipo === 'laca' ? M.branca : frente(), 0, 0, 0, amostra, .002), nu = canto(.42, .3, .062, M.mdf, 0, 0, 0, amostra, .001), pt = canto(.42, .3, .005, fin.tipo === 'laca' ? M.branca : frente(), 0, 0, 0, amostra, .002); camadas = [pf, nu, pt];
     [pf, nu, pt].forEach(chapa); amostra.scale.setScalar(Math.max(.001, vis.am)); amostra.visible = vis.am > .01; poeAmostra();
 
     ancoras = {
       laca: new V(xm(n > 3 ? 1 : 0) + w * .5, .5, FUNDO + .02), medida: new V(x0 + TORRE / 2, 2.08, FUNDO + .02), led: new V(xq, 1.86, .3),
-      pedra: new V(xm(1) + w * .15, 1.2, .02), gaveta: new V(xc, .71, FUNDO + .03), dobradica: new V(xm(n - 1) + w * .5, .5, FUNDO + .03), interior: new V(x0 + TORRE / 2, .5, FUNDO + .02), chapa: new V(W / 2, .24, .3),
+      pedra: new V(xm(1) + w * .15, 1.2, .02), gaveta: new V(xc, .71, FUNDO + .03), dobradica: new V(xm(n - 1) + w * .5, .5, FUNDO + .03), interior: new V(x0 + TORRE / 2, .5, FUNDO + .02), tampo: new V(W / 2, .72, .3), chapa: new V(W / 2, .24, .3),
       topo: new V(0, 2.31, FUNDO), am: amostra.position.clone(), xd: xm(n - 1), w, xc, n,
     };
     for (const k in est) if (!moveis.has(k)) delete est[k];
@@ -265,7 +271,7 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
     rend.shadowMap.needsUpdate = true;
   }
   function poeAmostra() { const s = vis.ex; camadas[0].position.z = .034 + s * .11; camadas[2].position.z = -.034 - s * .11; }
-  const aplica = m => { for (const o of m.obj.children) if (o.material === M.fresta) o.visible = m.v.a < .02; if (m.tipo === 'porta') { m.obj.rotation.y = -m.v.a * 1.75; m.obj.position.x = m.extra + .02 * Math.min(1, m.v.a / .5); } else { m.obj.position.z = m.v.a * .43; m.extra.position.z = m.v.a * .215; } };
+  const aplica = m => { for (const o of m.obj.children) if (o.material.userData.k === 'fresta') o.visible = m.v.a < .02; if (m.tipo === 'tampa') m.obj.position.x = m.v.a * .11; else if (m.tipo === 'porta') { m.obj.rotation.y = -m.v.a * 1.75; m.obj.position.x = m.extra + .02 * Math.min(1, m.v.a / .5); } else { m.obj.position.z = m.v.a * .43; m.extra.position.z = m.v.a * .215; } };
 
   /* ---------- câmera ---------- */
   const vis = { medida: false, am: 0, ex: 0 };
@@ -275,6 +281,7 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
     const a = ancoras, r = {
       medida: [new V(0, 1.2, .3), .12, .06, W * 1.1, 2.6], chapa: [a.am, .1, .1, .85, .72], gaveta: [new V(a.xc + .06, .7, .84), .8, .36, .85, .72],
       interior: [new V(-W / 2 + TORRE * .8, .52, .72), .42, .14, 1, 1.02],
+      tampo: [new V(W / 2 - .02, .62, .5), .52, .2, .62, .62],
       dobradica: [new V(a.xd + a.w * .32, .52, .72), .5, .16, .9, 1.05], laca: [new V(a.xd - a.w * .8, .62, .5), -.42, .12, 1.5, 1.1], led: [new V(a.xd - a.w * .1, 1.5, .3), .34, .02, 1.5, 1.5], pedra: [new V(a.xc + a.w * .1, 1.0, .3), .3, .24, 1.6, 1],
     }[parte];
     if (r && peca && moveis.has(peca)) { const o = moveis.get(peca).obj; if (parte === 'gaveta') r[0].y = o.position.y + .06; else if (parte === 'dobradica') { const alto = peca[0] === 'a' || peca === 't2'; r[0].x = o.position.x + a.w * .32; if (alto) { r[0].y = 1.84; r[0].z = .5; r[2] = -.06; } } }
@@ -300,30 +307,33 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
   const cP = new T.Color(), cPn = new T.Color(); const corF = new T.Color(fin.cor), corP = new T.Color(fin.parede);
   function luz() {
     const n = noite, dia = 1 - n;
-    sol.intensity = 2.9 * dia; hemi.intensity = (.75 + .3 * dia) * (leve ? 1.55 : 1); enche.intensity = .08 + .67 * dia; cena.environmentIntensity = .12 + .5 * dia;
+    sol.intensity = 2.9 * dia; hemi.intensity = (.75 + .3 * dia) * (fino ? 1 : 1.55); enche.intensity = .08 + .67 * dia; cena.environmentIntensity = .12 + .5 * dia;
     pontosLuz.forEach((p, i) => { p.visible = n > 0; p.intensity = n * [1.1, .5][i]; });
     for (const [m, f] of brilho) m.opacity = n * f;
     fita.color.set('#d9d7d0').lerp(cP.set('#fff1dc').multiplyScalar(1.15), n);
-    M.parede.color.copy(corP).multiplyScalar(1 - .35 * n); M.laca.color.copy(corF); M.lisa.color.copy(corF);
+    M.parede.color.copy(corP).multiplyScalar(1 - .35 * n); rend.setClearColor(cPn.copy(M.parede.color).multiplyScalar(.12 + .62 * dia)); M.laca.color.copy(corF); M.lisa.color.copy(corF);
   }
 
   /* ---------- laço: só desenha quando algo muda ---------- */
   /* nitidez que se ajusta ao aparelho: em movimento, só os pontos que ele aguenta; parado, a imagem inteira */
-  let escala = semPlaca ? .5 : 1, dprAtual = 0, espera = 0, sombraVelha = false, antes = 0, soma = 0, conta = 0, anterior = 0, semGanho = 0, travada = false;
-  const dprCheio = () => Math.min(devicePixelRatio || 1, leve ? 1.25 : W0 < 700 ? 2 : 1.5);
+  let escala = semPlaca ? .75 : 1, dprAtual = 0, espera = 0, sombraVelha = false, antes = 0, soma = 0, conta = 0, anterior = 0, semGanho = 0, travada = false;
+  const dprCheio = () => Math.min(devicePixelRatio || 1, W0 < 700 ? 2 : 1.5);
   function nitidez(mov) {
-    const d = dprCheio() * (mov ? escala : 1); if (Math.abs(d - dprAtual) < .01) return false;
+    const d = mov ? dprCheio() * escala : dprCheio(); if (Math.abs(d - dprAtual) < .01) return false;
     dprAtual = d; rend.setPixelRatio(d); rend.setSize(W0, H0, false); return true;
   }
+  const PISO = .5; // abaixo disso a imagem em movimento fica quadriculada
   function regula(t) {
     if (antes) { const q = t - antes; if (q < 1000) { soma += q; conta++; } } antes = t; if (conta < 6 || travada) return;
     const media = soma / conta; soma = conta = 0;
-    if (media < 26) { anterior = 0; return; }
+    if (media < 34) { anterior = 0; return; }
     if (anterior && media > anterior * .93 && ++semGanho > 1) { travada = true; if (media < 40) escala = 1; return; } // o limite não é o desenho (ex.: economia de bateria)
     anterior = media;
-    if (escala > .5) escala = Math.max(.5, escala * (media > 60 ? .6 : .8)); else if (!leve) simplifica(); else if (escala > .34) escala = .34; else travada = true;
+    if (!leve && escala <= .75) leve = true; else if (escala > PISO) escala = Math.max(PISO, escala * (media > 60 ? .75 : .87)); else travada = true;
   }
-  function simplifica() { leve = true; materiais(); chaoParede.forEach((o, i) => { o.material = i === 1 ? M.piso : M.parede; }); monta(); anterior = 0; }
+
+  // parou: refaz a imagem com todos os pontos e os materiais completos
+  function capricha() { if (rodando) return; const a = nitidez(false), b = usa(true); if (a || b) { luz(); rend.render(cena, cam); } }
 
   let ult = 0, rodando = false, visivel = true, pronto = false;
   function passo(t) {
@@ -342,10 +352,11 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
     const df = Math.max(...['r', 'g', 'b'].flatMap(c => [Math.abs(corF[c] - alvoF[c]), Math.abs(corP[c] - alvoP[c])]));
     if (df > .0015) { const k = jafoi ? 1 : 1 - Math.exp(-6 * dt); corF.lerp(alvoF, k); corP.lerp(alvoP, k); vivo = true; } else { corF.copy(alvoF); corP.copy(alvoP); }
     if (camera(jafoi ? Infinity : dt)) vivo = true;
+    if (vivo) usa(!leve);
     luz(); if (sm) sombraVelha = true; if (sombraVelha && (!leve || !vivo)) { rend.shadowMap.needsUpdate = true; sombraVelha = false; }
     if (vivo) { regula(t); nitidez(true); }
     rend.render(cena, cam); aoMover(tela2d, ancoras);
-    if (vivo && visivel) requestAnimationFrame(passo); else { rodando = false; antes = 0; clearTimeout(espera); espera = setTimeout(() => { if (!rodando && nitidez(false)) rend.render(cena, cam); }, 140); }
+    if (vivo && visivel) requestAnimationFrame(passo); else { rodando = false; antes = 0; clearTimeout(espera); espera = setTimeout(capricha, 160); }
   }
   const acorda = () => { if (!rodando && visivel && pronto) { rodando = true; ult = performance.now(); requestAnimationFrame(passo); } };
   const alvoF = new T.Color(fin.cor), alvoP = new T.Color(fin.parede);
@@ -370,16 +381,16 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
 
   const api = {
     get largura() { return W; }, get parte() { return parte; }, get medindo() { return vis.medida; }, get aceso() { return noiteAlvo === 1; }, get abertas() { return [...moveis.values()].some(m => m.v.alvo > 0); },
-    principal: p => p === 'gaveta' ? 'g2' : p === 'dobradica' ? 'b' + (ancoras.n - 1) : p === 'interior' ? 't1' : null,
+    principal: p => p === 'gaveta' ? 'g2' : p === 'dobradica' ? 'b' + (ancoras.n - 1) : p === 'interior' ? 't1' : p === 'tampo' ? 'tp' : null,
     aberto: k => moveis.get(k)?.v.alvo > 0,
     abre(k, sim) { const m = moveis.get(k); if (m) { m.v.alvo = sim ? 1 : 0; acorda(); } },
     abreTudo(sim) { todas = sim; for (const [k, m] of moveis) m.v.alvo = sim ? alvoDe(k) : 0; acorda(); },
-    mostra(p, k = null) { area = null; parte = p; peca = k; giro.az = giro.el = 0; vis.medida = medida.visible = p === 'medida'; acorda(); },
+    mostra(p, k = null) { area = null; const ult = moveis.get('b' + (ancoras.n - 1)).v; if (p === 'tampo') ult.alvo = 1; else if (parte === 'tampo' && !todas) ult.alvo = 0; parte = p; peca = k; giro.az = giro.el = 0; vis.medida = medida.visible = p === 'medida'; acorda(); },
     acende(sim) { noiteAlvo = sim ? 1 : 0; acorda(); },
     acabamento(id) { fin = ACABAMENTOS[id]; alvoF.set(fin.cor); alvoP.set(fin.parede); if (pronto) monta(); acorda(); },
     mede(m, ver = true) { W = m; if (ver) vis.medida = true; monta(); acorda(); },
     fimMedida() { if (parte !== 'medida') { vis.medida = medida.visible = false; acorda(); } },
-    comeca(m) { W = m; monta(); pronto = true; tamanho(); camera(Infinity); }, tamanho, acorda() { area = null; acorda(); }, get nivel() { return { leve, escala, desenhos: rend.info.render.calls }; }, gira(az, el) { giro.az = az; giro.el = el; acorda(); },
+    comeca(m) { W = m; monta(); pronto = true; tamanho(); camera(Infinity); }, tamanho, acorda() { area = null; acorda(); }, get nivel() { return { leve, fino, dpr: dprAtual, escala, desenhos: rend.info.render.calls }; }, gira(az, el) { giro.az = az; giro.el = el; acorda(); },
   };
   new ResizeObserver(tamanho).observe(canvas.parentElement);
   new IntersectionObserver(es => { visivel = es.at(-1).isIntersecting; acorda(); }).observe(canvas);

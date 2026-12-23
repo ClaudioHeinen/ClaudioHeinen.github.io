@@ -10,14 +10,16 @@ const url = new URLSearchParams(location.search), limite = v => Math.min(4.4, Ma
 let cor = Object.hasOwn(ACABAMENTOS, url.get('cor') || '') ? url.get('cor') : 'verde', larg = limite(parseFloat((url.get('largura') || '').replace(',', '.'))) || (innerWidth < 760 ? 2.6 : 3.4), coz = null, mexeuLargura = false, voltaFoco = null;
 
 const PARTES = {
-  chapa: { ponto: 'Chapa', tit: 'Chapa de MDF de 18 mm', txt: 'O MDF é fibra de madeira prensada. A melamina cobre as faces e já traz a cor ou o desenho da madeira.',
+  chapa: { ponto: 'Chapa', tit: 'Chapa de MDF de 18 mm', txt: 'O MDF é fibra de madeira prensada. A melamina cobre os dois lados com a mesma cor ou o mesmo desenho de madeira.',
     dl: [['Espessura', '18 mm'], ['Superfície', 'Melamina'], ['Marcas', 'Berneck, Eucatex, Duratex, Arauco e outras'], ['Também', 'Chapa impermeável, madeira e lâmina de madeira']], nota: 'Amostra ampliada para mostrar as camadas.' },
   interior: { ponto: 'Interior', tit: 'Por dentro, tudo branco', txt: 'O interior é de chapa branca, com melamina dos dois lados. Fica mais fácil enxergar, limpar e organizar o que você guarda.',
     dl: [['Fundos', 'Brancos, de 6 mm, com melamina dos dois lados'], ['Onde', 'Gavetas, armários, balcões e aéreos'], ['Umidade', 'Mais resistente. Não é à prova d’água']], acao: ['Fechar a porta', 'Abrir a porta'] },
+  tampo: { ponto: 'Caixa dupla', tit: 'Caixa dupla, 36 mm', txt: 'Por dentro vai a caixa branca. Por fora vai o tamponamento, na cor do móvel. Juntos, eles dobram a espessura da lateral.',
+    dl: [['Por dentro', 'MDF de 18 mm, branco'], ['Por fora', 'MDF de 18 mm, na cor do móvel'], ['Juntos', '36 mm']], acao: ['Encostar o tamponamento', 'Separar o tamponamento'] },
   gaveta: { ponto: 'Gavetas', tit: 'Corrediça telescópica', txt: 'Os trilhos de metal deslizam um dentro do outro. A gaveta corre firme e vem para fora, com o fundo à vista.',
     dl: [['Onde vai', 'Nas duas laterais da gaveta']], acao: ['Fechar a gaveta', 'Abrir a gaveta'] },
   dobradica: { ponto: 'Portas', tit: 'Dobradiça com amortecimento', txt: 'Solte a porta e repare no final: ela freia sozinha e encosta sem bater.',
-    dl: [['Onde vai', 'Nas portas dos móveis']], acao: ['Soltar a porta', 'Abrir a porta'] },
+    dl: [['Onde vai', 'Nas portas dos móveis'], ['Porta', 'A mesma cor dos dois lados']], acao: ['Soltar a porta', 'Abrir a porta'] },
   laca: { ponto: 'Pintura', tit: 'Pintura laca', txt: 'A laca é pintada na peça. O resultado é uma superfície lisa, de cor uniforme, sem o desenho da madeira.',
     dl: [], cores: true, nota: 'Cores de exemplo. A sua é definida no projeto, e o site muda junto com a cozinha.' },
   led: { ponto: 'LED', tit: 'LED já incluso no serviço', txt: 'A instalação da iluminação faz parte do móvel. Aqui a fita clareia a bancada e os spots destacam o nicho.',
