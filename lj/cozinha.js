@@ -1,0 +1,325 @@
+// Cozinha 3D da LJ: tudo é gerado por código e se refaz conforme a largura da parede.
+import * as T from '../lib/three-0.188.0.min.js';
+
+export const ACABAMENTOS = {
+  verde:    { nome: 'Laca verde',        tipo: 'laca',     cor: '#2f5140', parede: '#557563' },
+  azul:     { nome: 'Laca azul',         tipo: 'laca',     cor: '#28455f', parede: '#56748c' },
+  vinho:    { nome: 'Laca vinho',        tipo: 'laca',     cor: '#6a2433', parede: '#8c525a' },
+  areia:    { nome: 'Laca areia',        tipo: 'laca',     cor: '#cfc4ae', parede: '#d6cfbf' },
+  branco:   { nome: 'Melamina branca',   tipo: 'melamina', cor: '#e6e7e3', parede: '#c3cdcb' },
+  carvalho: { nome: 'Melamina amadeirada', tipo: 'melamina', cor: '#ffffff', parede: '#b9bfae', madeira: true },
+};
+
+const FUNDO = .58, FRENTE = .018, TORRE = .62, ALT = 2.2, V = T.Vector3;
+const suave = (a, b, k, dt) => T.MathUtils.damp(a, b, k, dt);
+
+/* ---------- texturas ---------- */
+function tela(w, h, f) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+let semente = 7;
+const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+// degradê branco -> transparente, de cima para baixo
+const texGrad = (pot = 2) => tela(4, 128, (g, w, h) => { for (let y = 0; y < h; y++) { g.fillStyle = `rgba(255,255,255,${(1 - y / h) ** pot})`; g.fillRect(0, y, w, 1); } });
+const texFoco = () => tela(128, 256, (g, w, h) => {
+  const im = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const v = y / h, ab = .12 + v * .8, d = Math.abs(x / w - .5) * 2 / ab, i = (y * w + x) * 4;
+    im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = 255 * Math.max(0, 1 - d * d) ** 1.5 * (1 - v) ** 1.3;
+  }
+  g.putImageData(im, 0, 0);
+});
+
+export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
+  const rend = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  rend.toneMapping = T.NeutralToneMapping; rend.toneMappingExposure = .94;
+  rend.shadowMap.enabled = true; rend.shadowMap.type = T.PCFShadowMap; rend.shadowMap.autoUpdate = false;
+  const cena = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 40);
+  const pm = new T.PMREMGenerator(rend); cena.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose();
+
+  /* ---------- materiais ---------- */
+  // [conjunto, metros por repetição, mapas]; as texturas entram quando chegam e a cozinha já aparece antes
+  const S = o => new T.MeshStandardMaterial(o), P = o => new T.MeshPhysicalMaterial(o);
+  const M = {
+    laca: P({ roughness: .46, clearcoat: .5, clearcoatRoughness: .16, envMapIntensity: .5 }), lisa: S({ roughness: .55, envMapIntensity: .8 }), dentro: S({ color: '#d4bc9d', roughness: .62 }), pedra: S({ color: '#ece9e3', roughness: .2 }),
+    mdf: S({ color: '#b99b74', roughness: .95 }), aco: S({ color: '#d6d8d8', metalness: 1, roughness: .26 }), escuro: S({ color: '#1b1d1d', roughness: .35, metalness: .3 }),
+    vidro: S({ color: '#0c0f10', roughness: .06, metalness: .2 }), louca: S({ color: '#f1eee6', roughness: .32, side: T.DoubleSide }), limao: S({ color: '#e8bd2c', roughness: .5 }),
+    folha: S({ color: '#4d7040', roughness: .7 }), barro: S({ color: '#b5694a', roughness: .85 }), parede: S({ roughness: .92 }), piso: S({ color: '#cdb89c', roughness: .55 }),
+    branca: S({ color: '#f3f3f0', roughness: .55 }),
+  };
+  const carr = new T.TextureLoader(), aniso = Math.min(8, rend.capabilities.getMaxAnisotropy()), base = new URL('fotos/tx/', import.meta.url);
+  const poe = (mat, campo, arq, metros, extra, tom) => carr.load(new URL(arq + '.webp', base).href, t => {
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1 / metros, 1 / metros); t.anisotropy = aniso;
+    if (campo === 'map') { t.colorSpace = T.SRGBColorSpace; mat.color.set(tom || '#fff'); } if (campo === 'roughnessMap') mat.roughness = 1;
+    mat[campo] = t; if (extra) extra(mat); mat.needsUpdate = true; acorda();
+  });
+  poe(M.dentro, 'map', 'carvalho-cor', .6, null, '#d9c2a4'); poe(M.dentro, 'normalMap', 'carvalho-normal', .6, m => m.normalScale.set(.85, .85)); poe(M.dentro, 'roughnessMap', 'carvalho-rug', .6);
+  poe(M.piso, 'map', 'piso-cor', 1.7, null, '#c9b8a4'); poe(M.piso, 'normalMap', 'piso-normal', 1.7, m => m.normalScale.set(.8, .8)); poe(M.piso, 'roughnessMap', 'piso-rug', 1.7);
+  poe(M.pedra, 'map', 'pedra-cor', 1.6, null, '#dedbd6'); poe(M.mdf, 'map', 'mdf-cor', .3); poe(M.mdf, 'normalMap', 'mdf-normal', .3); poe(M.parede, 'normalMap', 'parede-normal', 1.8, m => m.normalScale.set(.6, .6));
+  poe(M.laca, 'clearcoatNormalMap', 'laca-normal', .25, m => m.clearcoatNormalScale.set(.06, .06)); poe(M.lisa, 'normalMap', 'laca-normal', .06, m => m.normalScale.set(.25, .25));
+  const luzQuente = '#ffd3a0';
+  const fita = new T.MeshBasicMaterial({ color: '#fff' }), brilho = [];
+  const tG = texGrad(2.1), tF = texFoco();
+  const mGlow = (map, f) => { const m = new T.MeshBasicMaterial({ map, color: luzQuente, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false }); brilho.push([m, f]); return m; };
+  const gParede = mGlow(tG, .34), gPedra = mGlow(tG, .2), gFoco = mGlow(tF, .7);
+  const sombra = new T.MeshBasicMaterial({ map: texGrad(1.6), color: '#000', transparent: true, opacity: .34, depthWrite: false });
+  const linha = new T.MeshBasicMaterial({ color: '#fff' });
+
+  /* ---------- ambiente ---------- */
+  const plano = (w, h, m, x, y, z, rx = 0, pai = cena) => { const p = new T.Mesh(new T.PlaneGeometry(w, h), m); p.position.set(x, y, z); p.rotation.x = rx; p.receiveShadow = !m.isMeshBasicMaterial; pai.add(p); return p; };
+  for (const q of [plano(24, 9, M.parede, 0, 4.5, 0), plano(24, 14, M.piso, 0, 0, 7, -Math.PI / 2)]) { const u = q.geometry.attributes.uv, { width: a, height: b } = q.geometry.parameters; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * a, u.getY(i) * b); }
+  const rod = new T.Mesh(new T.BoxGeometry(24, .09, .015), M.parede); rod.position.set(0, .045, .008); cena.add(rod);
+
+  const hemi = new T.HemisphereLight('#fdfbf4', '#b9a58c', 1.15), sol = new T.SpotLight('#fff1dd', 4.2, 0, .36, .12, 0), enche = new T.DirectionalLight('#e8f0ff', .75);
+  sol.position.set(-5.4, 5.7, 7.6); sol.target.position.set(.45, 1.15, .1); enche.position.set(3, 2.5, 5);
+  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -.0004; sol.shadow.normalBias = .012; sol.shadow.radius = 3;
+  sol.shadow.camera.near = 2; sol.shadow.camera.far = 18;
+  cena.add(hemi, sol, sol.target, enche);
+  // caixilho invisível: só projeta a sombra da janela
+  const jan = new T.Group(), mj = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  for (const [w, h, x, y] of [[6, 3, 0, 2.06], [6, 3, 0, -2.06], [3, 8, -2.06, 0], [3, 8, 2.06, 0], [.045, 2, 0, 0], [2, .04, 0, .14]]) { const b = new T.Mesh(new T.BoxGeometry(w, h, .05), mj); b.position.set(x, y, 0); b.castShadow = true; jan.add(b); }
+  jan.position.copy(sol.position).lerp(sol.target.position, .42); jan.lookAt(sol.position); cena.add(jan);
+
+  const pontosLuz = [0, 1, 2, 3].map(() => { const p = new T.PointLight(luzQuente, 0, 2.2, 1.6); cena.add(p); return p; });
+  const banho = new T.PointLight('#ffc98e', 0, 12, 1.2); banho.position.set(-1.5, 3.6, 3.6); cena.add(banho);
+
+  /* ---------- peças ---------- */
+  let fin = ACABAMENTOS.verde;
+  const frente = () => fin.madeira ? M.dentro : fin.tipo === 'laca' ? M.laca : M.lisa;
+  let G = new T.Group(), W = 3.2, moveis = new Map(), alvos = [], ancoras = {}, medida, amostra, camadas, est = {};
+  cena.add(G);
+  function emMetros(g) {
+    const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, a = rnd() * 3, b = rnd() * 3;
+    for (let i = 0; i < p.count; i++) {
+      const X = Math.abs(n.getX(i)), Y = Math.abs(n.getY(i)), Z = Math.abs(n.getZ(i));
+      if (Y > X && Y > Z) u.setXY(i, a + p.getZ(i), b + p.getX(i)); else if (X > Z) u.setXY(i, a + p.getZ(i), b + p.getY(i)); else u.setXY(i, a + p.getX(i), b + p.getY(i));
+    }
+    return g;
+  }
+  const caixa = (w, h, d, m, x, y, z, pai = G) => { const o = new T.Mesh(emMetros(new T.BoxGeometry(w, h, d)), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; pai.add(o); return o; };
+  const canto = (w, h, d, m, x, y, z, pai = G, r = .0025) => { const o = new T.Mesh(emMetros(new T.RoundedBoxGeometry(w, h, d, 2, r)), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; pai.add(o); return o; };
+  const cil = (r, h, m, x, y, z, pai = G, r2 = r) => { const o = new T.Mesh(new T.CylinderGeometry(r2, r, h, 28), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; pai.add(o); return o; };
+  const marca = (o, dados) => { o.userData = dados; alvos.push(o); return o; };
+  const E = .018;
+
+  // caixa aberta na frente, chapa por chapa
+  function corpo(x, y, w, h, d, prats = 1, mat = M.dentro) {
+    caixa(E, h, d, mat, x + E / 2, y + h / 2, d / 2); caixa(E, h, d, mat, x + w - E / 2, y + h / 2, d / 2);
+    caixa(w - 2 * E, E, d, mat, x + w / 2, y + E / 2, d / 2); caixa(w - 2 * E, E, d, mat, x + w / 2, y + h - E / 2, d / 2);
+    caixa(w - 2 * E, h - 2 * E, .006, mat, x + w / 2, y + h / 2, .006);
+    for (let i = 1; i <= prats; i++) caixa(w - 2 * E, E, d - .05, mat, x + w / 2, y + h * i / (prats + 1), d / 2 - .02);
+  }
+  const mover = (k, tipo, obj, extra) => { const v = est[k] || { a: 0, alvo: 0 }; est[k] = v; moveis.set(k, { tipo, obj, v, extra }); };
+
+  function porta(k, x, y, w, h, d, { puxador = true, parte = 'dobradica', mat = frente() } = {}) {
+    const p = new T.Group(), f = .0014; p.position.set(x + f, y + f, d + .002); G.add(p);
+    const pw = w - 2 * f, ph = h - 2 * f;
+    marca(canto(pw, ph, FRENTE, mat, pw / 2, ph / 2, FRENTE / 2, p), { parte, k });
+    caixa(pw - .004, ph - .004, .001, M.dentro, pw / 2, ph / 2, -.0006, p).castShadow = false;
+    if (puxador) canto(.15, .009, .022, M.aco, pw - .1, ph - .035, FRENTE + .011, p, .003);
+    for (const yy of [.09, ph - .09]) {
+      const c = cil(.0175, .012, M.aco, .04, yy, -.006, p); c.rotation.x = Math.PI / 2;
+      canto(.05, .05, .003, M.aco, .042, yy, -.002, p, .001);
+      canto(.05, .02, .012, M.aco, .014, yy, -.012, p, .003);           // braço
+      canto(.012, .03, .1, M.aco, x + E + .007, y + f + yy, d - .062, G, .003); // calço na lateral
+    }
+    mover(k, 'porta', p);
+  }
+  function gaveta(k, x, y, w, h, d) {
+    const p = new T.Group(), f = .0014; p.position.set(x, y, 0); G.add(p);
+    marca(canto(w - 2 * f, h - 2 * f, FRENTE, frente(), w / 2, h / 2, d + .002 + FRENTE / 2, p), { parte: 'gaveta', k });
+    canto(.18, .009, .022, M.aco, w / 2, h - .035, d + FRENTE + .013, p, .003);
+    const bw = w - 2 * E - .028, bh = h * .62, bd = .5, z0 = d - bd / 2, yb = .03;
+    for (const s of [-1, 1]) caixa(.015, bh, bd, M.branca, w / 2 + s * (bw / 2 - .0075), yb + bh / 2, z0, p);
+    caixa(bw - .03, bh, .015, M.branca, w / 2, yb + bh / 2, z0 - bd / 2 + .0075, p); caixa(bw - .03, .008, bd, M.branca, w / 2, yb + .008, z0, p);
+    // corrediça telescópica: fixa, do meio e a que vai com a gaveta
+    const meio = new T.Group(); meio.position.set(x, y, 0); G.add(meio); const yt = yb + bh * .5;
+    for (const s of [-1, 1]) {
+      const xs = w / 2 + s * (bw / 2 + .007);
+      canto(.004, .045, .48, M.aco, x + xs + s * .005, y + yt, z0, G, .001);
+      canto(.005, .034, .46, M.aco, xs + s * .001, yt, z0, meio, .001);
+      canto(.004, .022, .48, M.aco, xs - s * .003, yt, z0, p, .001);
+    }
+    if (k.endsWith('2')) for (let i = 0; i < 5; i++) { const c = canto(.016, .008, .2, M.aco, w / 2 - .15 + i * .075, yb + .02, z0 + .05, p, .003); c.castShadow = false; }
+    mover(k, 'gaveta', p, meio);
+  }
+
+  function monta() {
+    G.traverse(o => o.geometry?.dispose()); cena.remove(G); G = new T.Group(); cena.add(G); moveis = new Map(); alvos = []; semente = 11;
+    const x0 = -W / 2, xb = x0 + TORRE, B = W - TORRE - E, n = Math.max(3, Math.round(B / .6)), w = B / n, xm = i => xb + i * w;
+    const chapa = o => marca(o, { parte: 'chapa' });
+
+    /* torre */
+    corpo(x0, .1, TORRE, .78, FUNDO, 1); porta('t1', x0, .1, TORRE, .78, FUNDO);
+    corpo(x0, 1.5, TORRE, .7, FUNDO, 1); porta('t2', x0, 1.5, TORRE, .7, FUNDO, { puxador: false });
+    corpo(x0, .88, TORRE, .62, FUNDO, 0);
+    chapa(caixa(.004, ALT - .1, FUNDO + .02, frente(), x0 - .002, .1 + (ALT - .1) / 2, (FUNDO + .02) / 2)); chapa(caixa(.004, ALT - .1, FUNDO + .02, frente(), xb + .002, .1 + (ALT - .1) / 2, (FUNDO + .02) / 2));
+    const fo = (o) => marca(o, { parte: 'pedra' });
+    fo(canto(TORRE - .03, .585, .03, M.escuro, x0 + TORRE / 2, 1.19, FUNDO + .005)); fo(canto(TORRE - .09, .36, .008, M.vidro, x0 + TORRE / 2, 1.12, FUNDO + .022));
+    canto(TORRE - .14, .014, .02, M.aco, x0 + TORRE / 2, 1.345, FUNDO + .045); for (const s of [-1, 0, 1]) { const b = cil(.016, .02, M.aco, x0 + TORRE / 2 + s * .12, 1.43, FUNDO + .028); b.rotation.x = Math.PI / 2; }
+
+    /* balcão */
+    caixa(W - .02, .1, .02, M.escuro, 0, .05, FUNDO - .06);
+    for (let i = 0; i < n; i++) {
+      const g = i === n - 2; corpo(xm(i), .1, w, .76, FUNDO, g ? 0 : 1);
+      if (g) { const hs = [.3, .26, .2]; let y = .1; hs.forEach((h, j) => { gaveta('g' + j, xm(i), y, w, h, FUNDO); y += h; }); }
+      else porta('b' + i, xm(i), .1, w, .76, FUNDO);
+    }
+    chapa(caixa(E, .76, FUNDO + .02, frente(), W / 2 - E / 2, .48, (FUNDO + .02) / 2));
+    const mP = o => marca(o, { parte: 'pedra' });
+    mP(canto(B + E + .012, .032, FUNDO + .045, M.pedra, xb + (B + E) / 2 + .006, .876, (FUNDO + .045) / 2, G, .004));
+    mP(caixa(B + E, .6, .014, M.pedra, xb + (B + E) / 2, 1.192, .007));
+
+    /* pia, torneira e cooktop (só composição) */
+    const xs = xm(0) + w / 2 + .04; canto(.4, .004, .34, M.aco, xs, .893, .31, G, .001); canto(.36, .003, .3, M.escuro, xs, .8955, .31, G, .001);
+    cil(.011, .3, M.escuro, xs, 1.04, .085); const arco = new T.Mesh(new T.TorusGeometry(.075, .011, 12, 28, Math.PI), M.escuro); arco.position.set(xs, 1.19, .16); arco.rotation.y = Math.PI / 2; arco.castShadow = true; G.add(arco); cil(.011, .05, M.escuro, xs, 1.166, .235);
+    const xc = xm(n - 2) + w / 2; canto(Math.min(.54, w - .04), .008, .44, M.vidro, xc, .896, .32, G, .002);
+    for (const [a, b] of [[-.13, .1], [.13, .1], [-.13, -.1], [.13, -.1]]) { const t = new T.Mesh(new T.TorusGeometry(.055, .0035, 8, 32), M.escuro); t.position.set(xc + a, .902, .32 + b); t.rotation.x = Math.PI / 2; G.add(t); cil(.02, .008, M.aco, xc + a, .904, .32 + b); }
+
+    /* aéreos + nicho */
+    const DA = .34;
+    for (let i = 0; i < n - 1; i++) { corpo(xm(i), 1.5, w, .7, DA, 1); porta('a' + i, xm(i), 1.5, w, .7, DA, { puxador: false, mat: M.dentro }); }
+    const xn = xm(n - 1), wn = w + E; corpo(xn, 1.5, wn, .7, DA, 1);
+    chapa(caixa(.004, .7, DA + .02, M.dentro, W / 2 + .002, 1.85, (DA + .02) / 2)); caixa(B + E, .004, DA + .02, M.dentro, xb + (B + E) / 2, 2.202, (DA + .02) / 2);
+    marca(caixa(wn - .04, .66, .002, M.dentro, xn + wn / 2, 1.85, .012), { parte: 'led' });
+    caixa(w - .06, .02, DA - .03, M.escuro, xc, 1.489, DA / 2);
+
+    /* LED: fita embaixo dos aéreos, spots no nicho */
+    const lf = B - .04; const f1 = caixa(lf, .006, .012, fita, xb + B / 2, 1.496, DA - .05); f1.castShadow = false; marca(f1, { parte: 'led' });
+    plano(B, .6, gParede, xb + B / 2, 1.19, .0155, 0, G).renderOrder = 2; const gp = plano(B, FUNDO, gPedra, xb + B / 2, .8935, FUNDO / 2 + .02, -Math.PI / 2, G); gp.renderOrder = 2;
+    for (const y of [2.18, 1.838]) for (const s of [.28, .72]) {
+      const d = cil(.022, .004, fita, xn + wn * s, y, .17); d.castShadow = false;
+      const a = plano(.26, .32, gFoco, xn + wn * s, y - .163, .0145, 0, G); a.renderOrder = 2;
+    }
+    [.18, .5, .82].forEach((k, i) => pontosLuz[i].position.set(xb + B * k, 1.42, .3)); pontosLuz[3].position.set(xn + wn / 2, 2.05, .24);
+
+    /* sombras de contato */
+    plano(B, .22, sombra, xb + B / 2, 1.38, .0148, 0, G).renderOrder = 1; const sc = plano(W + .1, .5, sombra, 0, .002, FUNDO + .19, -Math.PI / 2, G); sc.renderOrder = 1;
+
+    /* objetos de cena */
+    const xf = xm(n - 1) + w * .55;
+    const tig = new T.Mesh(new T.LatheGeometry([[.045, 0], [.05, .004], [.1, .04], [.125, .075], [.12, .075], [.095, .043], [.04, .01], [0, .01]].map(p => new T.Vector2(...p)), 40), M.louca); tig.position.set(xf, .892, .36); tig.castShadow = tig.receiveShadow = true; M.louca.side = T.DoubleSide; G.add(tig);
+    for (const [a, b, c] of [[-.045, .06, .02], [.045, .062, .025], [0, .06, -.045], [.005, .1, .005]]) { const l = new T.Mesh(new T.SphereGeometry(.036, 24, 16), M.limao); l.scale.x = 1.22; l.position.set(xf + a, .892 + b, .36 + c); l.rotation.y = a * 40; l.castShadow = true; G.add(l); }
+    const tab = canto(.26, .4, .02, M.dentro, xf + .06, 1.085, .06, G, .01); tab.rotation.x = -.13;
+    const yn = 1.859, xq = xn + wn / 2; cil(.045, .12, M.louca, xq - .13, yn + .06, .18); cil(.035, .09, M.louca, xq - .03, yn + .045, .2); cil(.05, .09, M.barro, xq + .13, yn + .045, .18, G, .062);
+    for (let i = 0; i < 22; i++) { const l = new T.Mesh(new T.SphereGeometry(.032, 8, 6), M.folha), a = i * 2.4, r = .015 + (i % 5) * .013; l.scale.set(.75, .22, 1.35); l.position.set(xq + .13 + Math.cos(a) * r, yn + .1 + (i % 7) * .014, .18 + Math.sin(a) * r); l.rotation.set(Math.sin(a) * .8, -a + 1.57, Math.cos(a) * .5); l.castShadow = true; G.add(l); }
+    for (let i = 0; i < 5; i++) cil(.075, .01, M.louca, xq - .09, 1.523 + i * .012, .18); for (let i = 0; i < 2; i++) cil(.036, .075, M.barro, xq + .06 + i * .085, 1.556, .19, G, .042);
+
+    /* linhas de medida */
+    medida = new T.Group(); const L = (a, b, x, y) => { const m = new T.Mesh(new T.BoxGeometry(a, b, .004), linha); m.position.set(x, y, FUNDO); medida.add(m); };
+    L(W, .006, 0, 2.31); L(.006, .09, -W / 2, 2.31); L(.006, .09, W / 2, 2.31); medida.visible = vis.medida; G.add(medida);
+
+    /* amostra da chapa, ampliada */
+    amostra = new T.Group(); amostra.position.set(W / 2 + .12, .78, 1.05); amostra.rotation.set(-.42, .5, 0); G.add(amostra);
+    const pf = canto(.42, .3, .005, frente(), 0, 0, 0, amostra, .002), nu = canto(.42, .3, .062, M.mdf, 0, 0, 0, amostra, .001), pt = canto(.42, .3, .005, M.dentro, 0, 0, 0, amostra, .002); camadas = [pf, nu, pt];
+    [pf, nu, pt].forEach(chapa); amostra.scale.setScalar(Math.max(.001, vis.am)); amostra.visible = vis.am > .01; poeAmostra();
+
+    ancoras = {
+      laca: new V(xm(n > 3 ? 1 : 0) + w * .5, .5, FUNDO + .02), medida: new V(x0 + TORRE / 2, 2.08, FUNDO + .02), led: new V(xq, 1.86, .3),
+      pedra: new V(xm(1) + w * .15, 1.2, .02), gaveta: new V(xc, .76, FUNDO + .03), dobradica: new V(xm(n - 1) + w * .5, .5, FUNDO + .03), chapa: new V(x0 + TORRE / 2, .5, FUNDO + .02),
+      topo: new V(0, 2.31, FUNDO), am: amostra.position.clone(), xd: xm(n - 1), w, xc, n,
+    };
+    for (const m of moveis.values()) aplica(m);
+    rend.shadowMap.needsUpdate = true;
+  }
+  function poeAmostra() { const s = vis.ex; camadas[0].position.z = .034 + s * .11; camadas[2].position.z = -.034 - s * .11; }
+  const aplica = m => { if (m.tipo === 'porta') m.obj.rotation.y = -m.v.a * 1.75; else { m.obj.position.z = m.v.a * .43; m.extra.position.z = m.v.a * .215; } };
+
+  /* ---------- câmera ---------- */
+  const vis = { medida: false, am: 0, ex: 0 };
+  let parte = null, noite = 0, noiteAlvo = 0, giro = { az: 0, el: 0 };
+  const camA = { t: new V(0, 1.1, .2), az: .3, el: .1, w: 3.4, h: 2.3, rx: 0, ry: 0, rw: 1, rh: 1 };
+  function vista() {
+    const a = ancoras, r = {
+      medida: [new V(0, 1.2, .3), .12, .06, W * 1.1, 2.6], chapa: [a.am, .1, .1, .85, .72], gaveta: [new V(a.xc + .06, .7, .84), .8, .36, .85, .72],
+      dobradica: [new V(a.xd + a.w * .32, .52, .72), .5, .16, .9, 1.05], laca: [new V(a.xd - a.w * .8, .62, .5), -.42, .12, 1.5, 1.1], led: [new V(a.xd - a.w * .1, 1.5, .3), .34, .02, 1.5, 1.5], pedra: [new V(a.xc + a.w * .1, 1.0, .3), .3, .24, 1.6, 1],
+    }[parte];
+    return r || [new V(0, 1.08, .25), .3, .1, W * 1.03 + .12, 2.3];
+  }
+  let W0 = 0, H0 = 0;
+  const tmp = new V();
+  function camera(dt) {
+    const [t, az, el, w, h] = vista(), r = regiao(), k = dt === Infinity ? 1e4 : 4.2, d = dt === Infinity ? 1 : dt, c = camA; let mx = 0;
+    const s = (o, p, v, esc = 1) => { const n = suave(o[p], v, k, d); mx = Math.max(mx, Math.abs(n - v) / esc); o[p] = n; };
+    s(c.t, 'x', t.x); s(c.t, 'y', t.y); s(c.t, 'z', t.z); s(c, 'az', az + giro.az); s(c, 'el', T.MathUtils.clamp(el + giro.el, 0, .95)); s(c, 'w', w); s(c, 'h', h);
+    s(c, 'rx', r.x + r.w / 2, 300); s(c, 'ry', r.y + r.h / 2, 300); s(c, 'rw', r.w, 300); s(c, 'rh', r.h, 300);
+    const tv = Math.tan(cam.fov * Math.PI / 360), th = tv * W0 / H0;
+    const dist = Math.max(c.w / 2 / th / (c.rw / W0), c.h / 2 / tv / (c.rh / H0)) + .35;
+    cam.position.set(c.t.x + dist * Math.sin(c.az) * Math.cos(c.el), Math.max(.12, c.t.y + dist * Math.sin(c.el)), c.t.z + dist * Math.cos(c.az) * Math.cos(c.el));
+    cam.lookAt(c.t); cam.setViewOffset(W0, H0, W0 / 2 - c.rx, H0 / 2 - c.ry, W0, H0); cam.updateMatrixWorld();
+    return mx > .0006;
+  }
+  const tela2d = v => { tmp.copy(v).project(cam); return { x: (tmp.x + 1) / 2 * W0, y: (1 - tmp.y) / 2 * H0 }; };
+
+  /* ---------- luz ---------- */
+  const cP = new T.Color(), cPn = new T.Color(); const corF = new T.Color(fin.cor), corP = new T.Color(fin.parede);
+  function luz() {
+    const n = noite, dia = 1 - n;
+    sol.intensity = 2.9 * dia; hemi.intensity = .4 + .65 * dia; enche.intensity = .08 + .67 * dia; cena.environmentIntensity = .12 + .5 * dia;
+    for (const p of pontosLuz) p.intensity = n * .42; banho.intensity = n * 2.2;
+    for (const [m, f] of brilho) m.opacity = n * f;
+    fita.color.set('#d9d7d0').lerp(cP.set('#fff1dc').multiplyScalar(1.15), n);
+    M.parede.color.copy(corP); M.laca.color.copy(corF); M.lisa.color.copy(corF);
+  }
+
+  /* ---------- laço: só desenha quando algo muda ---------- */
+  let ult = 0, rodando = false, visivel = true, pronto = false;
+  function passo(t) {
+    const dt = Math.min(.05, (t - ult) / 1000 || .016); ult = t; let vivo = false, sm = false;
+    const jafoi = parado();
+    for (const m of moveis.values()) {
+      const v = m.v; if (v.a === v.alvo) continue; vivo = sm = true;
+      if (jafoi) v.a = v.alvo;
+      else if (v.alvo > v.a) { v.a = suave(v.a, v.alvo, 4.5, dt); if (v.alvo - v.a < .002) v.a = v.alvo; }
+      else v.a = Math.max(v.alvo, v.a - dt * (v.a > .24 ? 1.7 : Math.max(.05, v.a * 1.9))); // cai solta e o amortecedor segura no fim
+      aplica(m);
+    }
+    const amA = parte === 'chapa' ? 1 : 0; for (const k of ['am', 'ex']) if (Math.abs(vis[k] - amA) > .001) { vis[k] = jafoi ? amA : suave(vis[k], amA, k === 'am' ? 7 : 2.6, dt); if (Math.abs(vis[k] - amA) <= .001) vis[k] = amA; vivo = sm = true; }
+    amostra.visible = vis.am > .01; amostra.scale.setScalar(Math.max(.001, vis.am)); poeAmostra();
+    if (Math.abs(noite - noiteAlvo) > .002) { noite = jafoi ? noiteAlvo : suave(noite, noiteAlvo, 4, dt); vivo = true; } else noite = noiteAlvo;
+    const df = Math.max(...['r', 'g', 'b'].flatMap(c => [Math.abs(corF[c] - alvoF[c]), Math.abs(corP[c] - alvoP[c])]));
+    if (df > .0015) { const k = jafoi ? 1 : 1 - Math.exp(-6 * dt); corF.lerp(alvoF, k); corP.lerp(alvoP, k); vivo = true; } else { corF.copy(alvoF); corP.copy(alvoP); }
+    if (camera(jafoi ? Infinity : dt)) vivo = true;
+    luz(); if (sm) rend.shadowMap.needsUpdate = true;
+    rend.render(cena, cam); aoMover(tela2d, ancoras);
+    if (vivo && visivel) requestAnimationFrame(passo); else rodando = false;
+  }
+  const acorda = () => { if (!rodando && visivel && pronto) { rodando = true; ult = performance.now(); requestAnimationFrame(passo); } };
+  const alvoF = new T.Color(fin.cor), alvoP = new T.Color(fin.parede);
+
+  function tamanho() {
+    const r = canvas.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W0 = r.width; H0 = r.height;
+    rend.setPixelRatio(Math.min(devicePixelRatio || 1, W0 < 700 ? 2 : 1.75)); rend.setSize(W0, H0, false); cam.aspect = W0 / H0; cam.updateProjectionMatrix(); if (pronto) camera(Infinity); acorda();
+  }
+
+  /* ---------- toque ---------- */
+  const raio = new T.Raycaster(); let ini = null;
+  const mira = e => { const r = canvas.getBoundingClientRect(); raio.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); return raio.intersectObjects(alvos.filter(o => o.parent !== amostra || amostra.visible), false)[0]?.object.userData; };
+  canvas.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY, az: giro.az, el: giro.el, mexeu: false }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!ini) { if (e.pointerType === 'mouse') canvas.style.cursor = mira(e) ? 'pointer' : 'grab'; return; }
+    const dx = e.clientX - ini.x, dy = e.clientY - ini.y; if (Math.hypot(dx, dy) > 7) ini.mexeu = true;
+    if (ini.mexeu) { canvas.style.cursor = 'grabbing'; const l = T.MathUtils.clamp; giro.az = l(ini.az - dx * .005, -1.25, .75); giro.el = l(ini.el + dy * .004, -.3, .6); acorda(); }
+  });
+  canvas.addEventListener('pointerup', e => { const i = ini; ini = null; canvas.style.cursor = 'grab'; if (i && !i.mexeu) { const d = mira(e); if (d) aoTocar(d.parte, d.k); } });
+  canvas.addEventListener('pointercancel', () => { ini = null; });
+  canvas.addEventListener('webglcontextrestored', () => { rend.shadowMap.needsUpdate = true; acorda(); });
+
+  const api = {
+    get largura() { return W; }, get parte() { return parte; }, get medindo() { return vis.medida; }, get aceso() { return noiteAlvo === 1; }, get abertas() { return [...moveis.values()].some(m => m.v.alvo > 0); },
+    principal: p => p === 'gaveta' ? 'g2' : p === 'dobradica' ? 'b' + (ancoras.n - 1) : null,
+    aberto: k => moveis.get(k)?.v.alvo > 0,
+    abre(k, sim) { const m = moveis.get(k); if (m) { m.v.alvo = sim ? 1 : 0; acorda(); } },
+    abreTudo(sim) { for (const [k, m] of moveis) m.v.alvo = !sim ? 0 : k === 'g0' ? .45 : k === 'g1' ? .72 : k[0] === 'g' ? 1 : .92; acorda(); },
+    mostra(p) { parte = p; giro.az = giro.el = 0; vis.medida = medida.visible = p === 'medida'; acorda(); },
+    acende(sim) { noiteAlvo = sim ? 1 : 0; acorda(); },
+    acabamento(id) { fin = ACABAMENTOS[id]; alvoF.set(fin.cor); alvoP.set(fin.parede); if (pronto) monta(); acorda(); },
+    mede(m, ver = true) { W = m; if (ver) vis.medida = true; monta(); acorda(); },
+    fimMedida() { if (parte !== 'medida') { vis.medida = medida.visible = false; acorda(); } },
+    comeca(m) { W = m; monta(); pronto = true; tamanho(); camera(Infinity); }, tamanho, acorda, gira(az, el) { giro.az = az; giro.el = el; acorda(); },
+  };
+  new ResizeObserver(tamanho).observe(canvas.parentElement);
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; acorda(); }).observe(canvas);
+  return api;
+}

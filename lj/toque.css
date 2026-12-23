@@ -1,0 +1,40 @@
+/* Passe a mão: a luz rasante sobre os materiais */
+main>.toque{--lado:clamp(1rem,3.4vw,3rem);padding-inline:0}
+.toque-abre{display:grid;grid-template-columns:1.7fr 1fr;gap:1.5rem 4rem;align-items:end;padding-inline:var(--lado)}
+.toque-abre p{font-size:1.2rem;line-height:1.5;color:var(--suave);max-width:32em}
+.toque-mesa{margin-top:clamp(2rem,4vw,3.5rem)}
+.toque-luz{position:relative;height:clamp(24rem,66svh,44rem);display:grid;grid-template-columns:var(--faixas,2.1fr 1fr 1fr 1fr);overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.toque-luz i{min-width:0;background:#c39c6e center/660px}
+.toque-luz i:nth-child(2){background-color:var(--laca,var(--chao))}
+.toque-luz i:nth-child(3){background-color:#b99164}
+.toque-luz i:nth-child(4){background-color:#d9d6cf}
+.toque-luz canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sem-gl .toque-luz{cursor:default}
+.sem-gl .toque-luz i:nth-child(1){background-image:url(fotos/tx/carvalho-cor.webp)}
+.sem-gl .toque-luz i:nth-child(3){background-image:url(fotos/tx/mdf-cor.webp)}
+.sem-gl .toque-luz i:nth-child(4){background-image:url(fotos/tx/pedra-cor.webp)}
+.sem-gl canvas,.sem-gl .toque-regua,.sem-gl .toque-dica{display:none}
+.toque-nomes{display:grid;grid-template-columns:var(--faixas,2.1fr 1fr 1fr 1fr);background:var(--escuro);color:var(--claro)}
+.toque-nomes button{min-width:0;min-height:44px;display:flex;flex-direction:column;gap:.3rem;padding:1.1rem var(--lado) 1.3rem 1.3rem;border:0;border-radius:0;background:none;text-align:left;line-height:1.35;transition:background-color .2s,color .2s}
+.toque-nomes button:first-child{padding-left:var(--lado)}
+.toque-nomes b{font-size:1.35rem;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.toque-nomes span{max-width:23em;min-height:4.05em}
+@media(hover:hover){.toque-nomes button:not([aria-pressed=true]):hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}}
+.toque-nomes button[aria-pressed=true]{background:var(--claro);color:var(--escuro)}
+.toque-nomes button:focus-visible{outline-offset:-6px}
+.toque-frase{display:none}
+.toque-pe{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 2.6rem;padding:1.1rem var(--lado) 0}
+.toque-regua{flex:0 1 21rem;font-size:.95rem}
+#toque input{outline-offset:-2px}
+.toque-dica{font-weight:560}
+.toque-pe small{margin-left:auto;font-size:.9rem;color:var(--suave)}
+@media(max-width:760px){
+  .toque-abre{grid-template-columns:1fr}
+  .toque-luz{height:70svh;display:block}
+  .toque-luz i{position:absolute;inset:0;visibility:hidden}.toque-luz i.on{visibility:visible}
+  .toque-nomes{grid-template-columns:1fr 1fr}
+  .toque-nomes button,.toque-nomes button:first-child{min-height:52px;padding:.8rem 1rem;justify-content:center}
+  .toque-nomes b{font-size:1.1rem}.toque-nomes span{display:none}
+  .toque-frase{display:block;padding:1rem var(--lado) 0;font-size:1.2rem;line-height:1.4;font-weight:500;min-height:3.9em}
+  .toque-regua{flex-basis:100%}.toque-pe small{margin-left:0}
+}

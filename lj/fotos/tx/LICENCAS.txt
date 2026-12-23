@@ -1,0 +1,7 @@
+Texturas usadas no site da LJ. Todas CC0 1.0 (uso livre, inclusive comercial) ou feitas por código.
+Obtidas do acervo MatSynth (huggingface.co/datasets/gvecchio/MatSynth), reduzidas para 1024 px e com a cor ajustada.
+carvalho: ambientCG Wood079, https://www.ambientcg.com/view?id=Wood079, CC0
+piso: ambientCG WoodFloor051, https://www.ambientcg.com/view?id=WoodFloor051, CC0
+pedra: ambientCG Marble001, https://www.ambientcg.com/view?id=Marble001, CC0
+parede: ambientCG Plaster002, https://www.ambientcg.com/view?id=Plaster002, CC0
+mdf, laca: geradas por código para este site
