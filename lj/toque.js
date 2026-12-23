@@ -5,10 +5,10 @@ import { ACABAMENTOS } from './cozinha.js';
 const LUZ = { alt: 3.6, raio: 17, chave: .82, enche: .56, olho: 46 };
 // lado: cm que a textura cobre | rel: relevo | rug: [vezes, soma] | janela: reflexo largo | borda: maciez dele | fundo: profundidade (cm) | expo: baixa a base clara para o reflexo aparecer
 const MATERIAIS = [
-  { id: 'carvalho', lado: 20, rel: 1.5, rug: [1, 0], brilho: 1, janela: 0, borda: 1, fundo: 0, sombra: .8 },
+  { id: 'carvalho', lado: 20, rel: 1.5, rug: [1, 0], brilho: 1, janela: 0, borda: 1, fundo: 0, sombra: .8, expo: .8 },
   { id: 'laca', lado: 16, rel: .11, rug: [1, 0], brilho: .35, janela: 8, borda: 1.1, fundo: 0, sombra: 0, semCor: true },
   { id: 'mdf', lado: 15, rel: 3, rug: [1, 0], brilho: .6, janela: 0, borda: 1, fundo: 0, sombra: .8 },
-  { id: 'pedra', lado: 26, rel: .12, turvo: 6, rug: [1, 0], brilho: 1, janela: 7, borda: .3, fundo: .5, sombra: 0, expo: .66 },
+  { id: 'pedra', lado: 26, rel: .12, turvo: 6, rug: [1, 0], brilho: 1, janela: 7, borda: .3, fundo: .5, sombra: 0, expo: .57 },
 ];
 const ABERTA = 2.1, DESCANSO = [.3, .24];
 

@@ -30,7 +30,7 @@ button{cursor:pointer;touch-action:manipulation}
 .carrega{position:absolute;inset:55% 0 auto;text-align:center}
 .topo{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:2rem;padding:max(1.1rem,env(safe-area-inset-top)) clamp(1rem,3.4vw,3rem) 0}
 .nome{display:flex;align-items:center;gap:.6rem;text-decoration:none;margin-right:auto;line-height:1.05;font-size:.95rem;font-weight:560}
-.nome b{font-size:2.3rem;font-weight:800;font-stretch:125%;letter-spacing:-.05em;line-height:.8}
+.nome b{font-size:2.3rem;font-weight:800;font-stretch:125%;letter-spacing:.03em;line-height:.8}
 .topo nav{display:flex;gap:1.6rem}.topo nav a{text-decoration:none;padding:.7rem 0}.topo nav a:hover{text-decoration:underline}
 [data-luz=on] .palco{--claro:#fdf3e2;--escuro:#2a1f14}
 .diz{position:absolute;z-index:2;left:clamp(1rem,3.4vw,3rem);right:clamp(1rem,3.4vw,3rem);top:clamp(6rem,17svh,10rem);max-width:33vw;pointer-events:none;transition:opacity .35s}
@@ -39,7 +39,7 @@ h1{font-size:min(5vw,6rem);font-variation-settings:"wdth" var(--wd,108);transiti
 .topo{transition:opacity .35s}.foco .diz,.foco .topo{opacity:0;visibility:hidden}
 .mesa{position:absolute;z-index:3;inset:auto 0 0;display:flex;align-items:end;gap:1.4rem 2.6rem;padding:0 clamp(1rem,3.4vw,3rem) max(1.4rem,env(safe-area-inset-bottom));color:#fff;pointer-events:none}
 .mesa>*{pointer-events:auto}
-.mesa{--claro:#fff;--escuro:#22261f;padding-top:3.4rem;background:linear-gradient(transparent,rgb(24 20 14/.72) 58%)}
+.mesa{--claro:#fff;--escuro:#22261f;padding-top:3.4rem;background:linear-gradient(transparent,rgb(24 20 14/.74) 40%)}
 fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-size:.95rem;margin-bottom:.35rem}
 [data-cores]{display:flex;gap:.15rem;margin-left:-.35rem}
 .cor{width:44px;height:44px;border:0;background:none;padding:6px;border-radius:50%}
@@ -112,7 +112,7 @@ form .bt{min-height:54px;font-size:1.1rem}
 footer{background:var(--escuro);color:var(--claro);padding:0 clamp(1rem,3.4vw,3rem) max(2rem,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:.6rem 3rem;align-items:baseline;justify-content:space-between;font-size:.95rem}
 footer p{max-width:38em}
 
-@media(max-width:1080px) and (min-width:761px){.mesa{flex-wrap:wrap}.acoes{margin:0}.topo nav{display:none}}
+@media(max-width:1080px) and (min-width:761px){.mesa{flex-wrap:wrap}.mesa .regua{flex:1 1 18rem;max-width:none}.acoes{margin:0}.topo nav{display:none}.diz{max-width:none;top:6rem}h1{font-size:4.2rem}h1 .g:last-child{display:none}.diz p{max-width:none}.ficha{grid-template-columns:1fr}.ficha h2{position:static}}
 @media(max-width:760px){
   .topo nav{display:none}.nome b{font-size:2rem}.nome{font-size:.85rem}.topo .bt{padding-inline:.9rem;font-size:.95rem}
   .diz{top:4.9rem;max-width:none}.diz p{margin-top:.6rem;max-width:21em;padding:0}
@@ -131,3 +131,7 @@ footer p{max-width:38em}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:760px){.diz p{font-size:1.05rem}h1 .g:last-child{display:none}}
+@media(max-height:500px) and (orientation:landscape){
+  .palco.foco{min-height:0}.foco .painel{inset:0 0 0 auto;transform:none;width:min(22rem,48vw);max-height:none;border-radius:0}
+  .diz{top:5rem;max-width:33vw}h1{font-size:5vw}h1 .g:last-child{display:inline}
+}

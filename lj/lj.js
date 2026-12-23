@@ -7,7 +7,7 @@ const raiz = document.documentElement, palco = $('#cozinha'), painel = $('#paine
 const metros = v => v.toFixed(2).replace('.', ',') + ' m';
 const calmo = matchMedia('(prefers-reduced-motion:reduce)');
 const url = new URLSearchParams(location.search), limite = v => Math.min(4.4, Math.max(2.2, v));
-let cor = Object.hasOwn(ACABAMENTOS, url.get('cor') || '') ? url.get('cor') : 'verde', larg = limite(parseFloat(url.get('largura'))) || (innerWidth < 760 ? 2.6 : 3.4), coz = null, mexeuLargura = false, voltaFoco = null;
+let cor = Object.hasOwn(ACABAMENTOS, url.get('cor') || '') ? url.get('cor') : 'verde', larg = limite(parseFloat((url.get('largura') || '').replace(',', '.'))) || (innerWidth < 760 ? 2.6 : 3.4), coz = null, mexeuLargura = false, voltaFoco = null;
 
 const PARTES = {
   chapa: { ponto: 'Chapa', tit: 'Chapa de MDF de 18 mm', txt: 'O MDF é fibra de madeira prensada. A melamina cobre as faces e já traz a cor ou o desenho da madeira.',
@@ -30,7 +30,7 @@ const ORDEM = Object.keys(PARTES);
 function botoesCor(alvo, so) {
   alvo.replaceChildren(...Object.entries(ACABAMENTOS).filter(([, a]) => !so || a.tipo === so).map(([id, a]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cor'; b.dataset.id = id; b.title = a.nome; b.setAttribute('aria-label', a.nome); b.setAttribute('aria-pressed', id === cor);
-    const i = document.createElement('i'); i.style.setProperty('--c', a.madeira ? '#c39c6e' : a.cor); b.append(i); b.onclick = () => pinta(id); return b;
+    const i = document.createElement('i'); i.style.setProperty('--c', a.madeira ? '#c39c6e' : a.cor); b.append(i); b.onclick = () => { corAntes = null; pinta(id); }; return b;
   }));
 }
 function pinta(id) {
@@ -54,14 +54,19 @@ document.addEventListener('click', e => { if (e.target.closest('[data-led]')) le
 
 /* painel de cada peça */
 let atual = null, peca = null, ledAntes = false;
+let corAntes = null;
+const tudoAberto = () => $('#tudo').getAttribute('aria-pressed') === 'true';
+function voltaCor() { if (corAntes) { const c = corAntes; corAntes = null; pinta(c); } }
 function acaoPeca() { const b = $('#pAcao'); if (b) b.textContent = PARTES[atual].acao[coz.aberto(peca) ? 0 : 1]; }
 function abre(id, k) {
   const p = PARTES[id]; if (!coz) return;
   if (!atual) { voltaFoco = document.activeElement; ledAntes = raiz.dataset.luz === 'on'; }
   if (atual === id && k && k === peca) { coz.abre(k, !coz.aberto(k)); acaoPeca(); return; }
-  if (peca) coz.abre(peca, false);
+  if (peca && !tudoAberto()) coz.abre(peca, false);
+  if (id === 'laca' && ACABAMENTOS[cor].tipo !== 'laca') { corAntes = cor; pinta('verde'); } else if (id !== 'laca') voltaCor();
   if (atual === 'led' && id !== 'led' && !ledAntes) led(false);
-  atual = id; peca = coz.principal(id); coz.mostra(id); palco.classList.add('foco'); painel.hidden = false; painel.scrollTop = 0;
+  atual = id; peca = k && coz.principal(id) ? k : coz.principal(id); coz.mostra(id, peca); palco.classList.add('foco'); painel.hidden = false; painel.scrollTop = 0;
+  { const q = palco.getBoundingClientRect(); if (q.top < -2 || q.bottom > innerHeight + 2) palco.scrollIntoView({ block: 'start' }); }
   if (peca) coz.abre(peca, true);
   if (id === 'led') led(true);
   $('#pTit').textContent = p.tit; $('#pTxt').textContent = p.txt; $('#pNota').textContent = p.nota || '';
@@ -74,15 +79,15 @@ function abre(id, k) {
   $('#pTit').focus({ preventScroll: true }); coz.acorda();
 }
 function fecha() {
-  if (!atual) return; if (peca) coz.abre(peca, false); if (atual === 'led' && !ledAntes) led(false);
-  atual = peca = null; painel.hidden = true; palco.classList.remove('foco'); coz.mostra(null); tudo(false); voltaFoco?.focus?.({ preventScroll: true });
+  if (!atual) return; const volta = voltaFoco; voltaCor(); if (peca) coz.abre(peca, false); if (atual === 'led' && !ledAntes) led(false);
+  atual = peca = null; painel.hidden = true; palco.classList.remove('foco'); coz.mostra(null); tudo(false); volta?.focus?.({ preventScroll: true }); if (volta?.matches?.('[data-ver]')) volta.scrollIntoView({ block: 'center' });
 }
 const vizinho = n => abre(ORDEM[(ORDEM.indexOf(atual) + n + ORDEM.length) % ORDEM.length]);
 $('#fecha').onclick = fecha; $('#ant').onclick = () => vizinho(-1); $('#prox').onclick = () => vizinho(1);
 addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
 function tudo(sim) { coz?.abreTudo(sim); const b = $('#tudo'); b.textContent = sim ? 'Fechar tudo' : 'Abrir tudo'; b.setAttribute('aria-pressed', sim); }
 $('#tudo').onclick = () => tudo($('#tudo').getAttribute('aria-pressed') !== 'true');
-$$('[data-ver]').forEach(b => { b.onclick = () => { palco.scrollIntoView({ behavior: calmo.matches ? 'auto' : 'smooth' }); abre(b.dataset.ver); voltaFoco = b; }; });
+$$('[data-ver]').forEach(b => { b.onclick = () => { abre(b.dataset.ver); voltaFoco = b; }; });
 
 /* pontos sobre a cozinha */
 const pontos = {};
@@ -90,15 +95,15 @@ for (const id of ORDEM) { const b = document.createElement('button'); b.type = '
 
 // área livre da tela onde a cozinha precisa caber
 function regiao() {
-  const W = palco.clientWidth, H = palco.clientHeight, cel = W <= 760;
-  if (atual) { const p = painel.offsetWidth, h = painel.offsetHeight; return cel ? { x: 0, y: 64, w: W, h: Math.max(160, H - h - 64) } : { x: W * .03, y: 80, w: W - p - W * .09, h: H - 110 }; }
-  if (!cel) return { x: W * .355, y: 84, w: W * .625, h: Math.max(200, H - 84 - $('#mesa').offsetHeight + 40) };
-  const topo = $('#diz').offsetTop + $('#diz').offsetHeight + 8, base = $('#mesa').offsetHeight - 30;
+  const W = palco.clientWidth, H = palco.clientHeight, deita = innerHeight <= 500 && innerWidth > innerHeight, cel = W <= 760 && !deita;
+  if (atual) { const p = painel.offsetWidth, h = painel.offsetHeight; return cel ? { x: 0, y: 64, w: W, h: Math.max(160, H - h - 64) } : deita ? { x: 8, y: 8, w: W - p - 16, h: H - 16 } : { x: W * .03, y: 80, w: W - p - W * .09, h: H - 110 }; }
+  if (W > 1080 || deita) return { x: W * .355, y: 84, w: W * .625, h: Math.max(200, H - 84 - $('#mesa').offsetHeight + 40) };
+  const topo = $('#diz').offsetTop + $('#diz').offsetHeight + 8, base = $('#mesa').offsetHeight - (cel ? 30 : 0);
   return { x: W * .02, y: topo, w: W * .96, h: Math.max(180, H - topo - base) };
 }
 function aoMover(p2, a) {
   for (const id of ORDEM) { const p = p2(a[id]); pontos[id].style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; }
-  const c = $('#cota'), on = atual === 'medida' || document.activeElement?.matches('.mesa [data-regua]') && mexeuLargura && coz?.medindo; c.hidden = !on;
+  const c = $('#cota'), on = atual === 'medida' || (mexeuLargura && coz?.medindo); c.hidden = !on;
   if (on) { const p = p2(a.topo); c.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; }
 }
 
@@ -119,7 +124,7 @@ $('#form').onsubmit = e => {
 
 /* início */
 criaToque($('#toque'));
-botoesCor($('[data-cores=todas]')); pinta(cor); $('#acab').selectedIndex = 0; mostraLarg();
+botoesCor($('[data-cores=todas]')); pinta(cor); if (!url.has('cor')) $('#acab').selectedIndex = 0; mostraLarg();
 document.fonts.ready.then(() => {
   try {
     coz = criaCozinha($('#tela'), { regiao, aoTocar: abre, aoMover, parado: () => calmo.matches });
