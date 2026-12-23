@@ -11,7 +11,9 @@ let cor = Object.hasOwn(ACABAMENTOS, url.get('cor') || '') ? url.get('cor') : 'v
 
 const PARTES = {
   chapa: { ponto: 'Chapa', tit: 'Chapa de MDF de 18 mm', txt: 'O MDF é fibra de madeira prensada. A melamina cobre as faces e já traz a cor ou o desenho da madeira.',
-    dl: [['Espessura', '18 mm'], ['Superfície', 'Melamina'], ['Marcas', 'Berneck, Eucatex, Duratex, Arauco e outras']], nota: 'Amostra ampliada para mostrar as camadas.' },
+    dl: [['Espessura', '18 mm'], ['Superfície', 'Melamina'], ['Marcas', 'Berneck, Eucatex, Duratex, Arauco e outras'], ['Também', 'Chapa impermeável, madeira e lâmina de madeira']], nota: 'Amostra ampliada para mostrar as camadas.' },
+  interior: { ponto: 'Interior', tit: 'Por dentro, tudo branco', txt: 'O interior é de chapa branca, com melamina dos dois lados. Fica mais fácil enxergar, limpar e organizar o que você guarda.',
+    dl: [['Fundos', 'Brancos, de 6 mm, com melamina dos dois lados'], ['Onde', 'Gavetas, armários, balcões e aéreos'], ['Umidade', 'Mais resistente. Não é à prova d’água']], acao: ['Fechar a porta', 'Abrir a porta'] },
   gaveta: { ponto: 'Gavetas', tit: 'Corrediça telescópica', txt: 'Os trilhos de metal deslizam um dentro do outro. A gaveta corre firme e vem para fora, com o fundo à vista.',
     dl: [['Onde vai', 'Nas duas laterais da gaveta']], acao: ['Fechar a gaveta', 'Abrir a gaveta'] },
   dobradica: { ponto: 'Portas', tit: 'Dobradiça com amortecimento', txt: 'Solte a porta e repare no final: ela freia sozinha e encosta sem bater.',
@@ -45,7 +47,7 @@ function mostraLarg() {
   $$('[data-larg]').forEach(e => { e.textContent = metros(larg); }); $$('[data-regua]').forEach(e => { e.value = larg; e.setAttribute('aria-valuetext', metros(larg)); });
   $('#cota').textContent = metros(larg); raiz.style.setProperty('--wd', 82 + (larg - 2.2) / 2.2 * 30);
 }
-document.addEventListener('input', e => { if (!e.target.matches('[data-regua]')) return; larg = +e.target.value; mexeuLargura = true; mostraLarg(); cancelAnimationFrame(fila); fila = requestAnimationFrame(() => coz?.mede(larg)); $('#form').larg.value = metros(larg); });
+document.addEventListener('input', e => { if (!e.target.matches('[data-regua]')) return; larg = +e.target.value; mexeuLargura = true; mostraLarg(); if (!fila) fila = setTimeout(() => { fila = 0; coz?.mede(larg); }, 50); $('#form').larg.value = metros(larg); });
 document.addEventListener('change', e => { if (e.target.matches('[data-regua]')) setTimeout(() => coz?.fimMedida(), 900); });
 
 /* LED */
@@ -91,7 +93,7 @@ $$('[data-ver]').forEach(b => { b.onclick = () => { abre(b.dataset.ver); voltaFo
 
 /* pontos sobre a cozinha */
 const pontos = {};
-for (const id of ORDEM) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = PARTES[id].ponto; b.setAttribute('aria-label', PARTES[id].tit); b.onclick = () => abre(id); pontos[id] = b; $('#pontos').append(b); }
+for (const id of ORDEM) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = PARTES[id].ponto; b.setAttribute('aria-label', PARTES[id].tit); b.dataset.p = id; b.onclick = () => abre(id); pontos[id] = b; $('#pontos').append(b); }
 
 // área livre da tela onde a cozinha precisa caber
 function regiao() {
@@ -102,14 +104,14 @@ function regiao() {
   return { x: W * .02, y: topo, w: W * .96, h: Math.max(180, H - topo - base) };
 }
 function aoMover(p2, a) {
-  for (const id of ORDEM) { const p = p2(a[id]); pontos[id].style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; }
+  if (!atual) for (const id of ORDEM) { const p = p2(a[id]); pontos[id].style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; }
   const c = $('#cota'), on = atual === 'medida' || (mexeuLargura && coz?.medindo); c.hidden = !on;
   if (on) { const p = p2(a.topo); c.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; }
 }
 
 /* orçamento */
-$('#amb').append(...['Cozinha', 'Quarto', 'Banheiro', 'Sala', 'Área de serviço', 'Comércio', 'Outro'].map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt'; b.textContent = n; b.setAttribute('aria-pressed', !i); b.onclick = () => { $$('#amb .bt').forEach(o => o.setAttribute('aria-pressed', o === b)); }; return b; }));
-$('#acab').append(...['Ainda não sei', ...Object.values(ACABAMENTOS).map(a => a.nome), 'Laca em outra cor', 'Melamina em outra cor'].map(n => new Option(n, n)));
+$('#amb').append(...['Cozinha', 'Quarto', 'Banheiro', 'Sala', 'Área de serviço', 'Loja', 'Escritório ou comércio', 'Espaço público', 'Outro'].map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt'; b.textContent = n; b.setAttribute('aria-pressed', !i); b.onclick = () => { $$('#amb .bt').forEach(o => o.setAttribute('aria-pressed', o === b)); }; return b; }));
+$('#acab').append(...['Ainda não sei', ...Object.values(ACABAMENTOS).map(a => a.nome), 'Laca em outra cor', 'Melamina em outra cor', 'Lâmina de madeira', 'Madeira', 'Chapa impermeável'].map(n => new Option(n, n)));
 $('#form').noValidate = true;
 $('#form').onsubmit = e => {
   e.preventDefault(); const f = e.target, nome = f.nome.value.trim();
