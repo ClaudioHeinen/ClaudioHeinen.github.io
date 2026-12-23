@@ -111,8 +111,34 @@ function aoMover(p2, a) {
   if (on) { const p = p2(a.topo); c.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; }
 }
 
+/* ideias: o 3D só é baixado quando a pessoa chega perto */
+let gostei = null;
+{
+  const cena = $('#cena'), abas = $('#abas'), espera = $('#iEspera'); let ver3d = null, IDEIAS, ids = [], aba = null, vez = 0;
+  async function mostra(id, foca) {
+    const n = ++vez, d = IDEIAS[id]; aba = id;
+    for (const b of abas.children) { const on = b.dataset.id === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { if (foca) b.focus({ preventScroll: true }); abas.scrollTo({ left: b.offsetLeft - (abas.clientWidth - b.offsetWidth) / 2, behavior: calmo.matches ? 'auto' : 'smooth' }); } }
+    $('#fala').setAttribute('aria-labelledby', 'aba-' + id); $('#iNome').textContent = d.nome; $('#iTxt').textContent = d.txt; $('#iPerto').setAttribute('aria-pressed', false); $('#iPerto').textContent = 'Ver de perto';
+    if (!ver3d) { cena.style.backgroundImage = `url(ideias/${id}.jpg)`; return; }
+    cena.classList.add('troca'); const aviso = setTimeout(() => { espera.textContent = 'Montando o ambiente…'; }, 400);
+    try { await Promise.all([ver3d.carrega(id), new Promise(r => setTimeout(r, calmo.matches ? 0 : 260))]); if (n === vez) { await ver3d.mostra(id); espera.textContent = ''; } }
+    catch (e) { console.warn(e); if (n === vez) espera.textContent = 'Não deu para abrir este ambiente. Toque na aba de novo.'; }
+    clearTimeout(aviso); if (n === vez) cena.classList.remove('troca');
+  }
+  new IntersectionObserver(async (es, o) => {
+    if (!es.some(e => e.isIntersecting)) return; o.disconnect();
+    const m = await import('./ideias.js'); IDEIAS = m.IDEIAS; ids = Object.keys(IDEIAS);
+    abas.append(...ids.map(id => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'aba-' + id; b.dataset.id = id; b.setAttribute('aria-controls', 'fala'); b.textContent = IDEIAS[id].nome; b.onclick = () => mostra(id); return b; }));
+    abas.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); mostra(ids[(ids.indexOf(aba) + k + ids.length) % ids.length], true); } };
+    try { ver3d = m.criaIdeias($('#telaIdeias'), { parado: () => calmo.matches }); window.IDEIAS3D = ver3d; } catch (e) { console.warn(e); $('#telaIdeias').hidden = $('#iPerto').hidden = true; }
+    mostra(ids.includes(url.get('ideia')) ? url.get('ideia') : ids[0]);
+  }, { rootMargin: '700px' }).observe(cena);
+  $('#iPerto').onclick = e => { const p = ver3d.aproxima(); e.target.setAttribute('aria-pressed', p); e.target.textContent = p ? 'Ver inteiro' : 'Ver de perto'; };
+  $('#iQuero').onclick = () => { gostei = aba; $$('#amb .bt').find(b => b.textContent === IDEIAS[aba].nome)?.click(); $('#orcamento').scrollIntoView({ behavior: calmo.matches ? 'auto' : 'smooth' }); $('#form').nome.focus({ preventScroll: true }); };
+}
+
 /* orçamento */
-$('#amb').append(...['Cozinha', 'Quarto', 'Banheiro', 'Sala', 'Área de serviço', 'Loja', 'Escritório ou comércio', 'Espaço público', 'Outro'].map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt'; b.textContent = n; b.setAttribute('aria-pressed', !i); b.onclick = () => { $$('#amb .bt').forEach(o => o.setAttribute('aria-pressed', o === b)); }; return b; }));
+$('#amb').append(...['Cozinha', 'Quarto', 'Banheiro', 'Sala', 'Lavanderia', 'Festeiro', 'Área externa', 'Loja', 'Escritório ou comércio', 'Espaço público', 'Outro'].map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt'; b.textContent = n; b.setAttribute('aria-pressed', !i); b.onclick = () => { $$('#amb .bt').forEach(o => o.setAttribute('aria-pressed', o === b)); }; return b; }));
 $('#acab').append(...['Ainda não sei', ...Object.values(ACABAMENTOS).map(a => a.nome), 'Laca em outra cor', 'Melamina em outra cor', 'Lâmina de madeira', 'Madeira', 'Chapa impermeável'].map(n => new Option(n, n)));
 $('#form').noValidate = true;
 $('#form').onsubmit = e => {
@@ -121,8 +147,9 @@ $('#form').onsubmit = e => {
   $('#erro').textContent = ''; f.nome.removeAttribute('aria-invalid');
   const l = [`Olá, Juliano! Me chamo ${nome} e quero um orçamento de móvel sob medida.`, `Ambiente: ${$('#amb [aria-pressed=true]').textContent}`, `Acabamento: ${f.acab.value}`];
   if (f.larg.value.trim()) l.push(`Largura da parede: ${f.larg.value.trim()}`); if (f.ideia.value.trim()) l.push(`Ideia: ${f.ideia.value.trim()}`);
+  if (gostei) l.push(`Ideia do site que gostei: ${location.origin}${location.pathname}?ideia=${gostei}#ideias`);
   // o link reabre a cozinha do jeito que a pessoa deixou
-  l.push(`Modelo que montei: ${location.origin}${location.pathname}?cor=${cor}&largura=${larg.toFixed(2)}`);
+  else l.push(`Modelo que montei: ${location.origin}${location.pathname}?cor=${cor}&largura=${larg.toFixed(2)}`);
   location.href = `https://wa.me/${ZAP}?text=${encodeURIComponent(l.join('\n'))}`;
 };
 

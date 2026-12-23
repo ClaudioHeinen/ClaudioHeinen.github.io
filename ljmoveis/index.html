@@ -25,7 +25,7 @@
 
   <header class="topo">
     <a class="nome" href="#cozinha" aria-label="LJ Móveis Sob Medida, início"><b>LJ</b><span>Móveis<br>Sob Medida</span></a>
-    <nav aria-label="Seções"><a href="#toque">Materiais</a><a href="#ficha">O que vai dentro</a><a href="#projetos">Projetos</a></nav>
+    <nav aria-label="Seções"><a href="#ideias">Ideias</a><a href="#toque">Materiais</a><a href="#ficha">O que vai dentro</a><a href="#projetos">Projetos</a></nav>
     <a class="bt cheio" href="#orcamento">Pedir orçamento</a>
   </header>
 
@@ -51,6 +51,17 @@
 </section>
 
 <main>
+<section class="ideias" id="ideias" aria-labelledby="ideiasTit">
+  <div class="cena" id="cena">
+    <canvas id="telaIdeias" tabindex="0" aria-label="Ambiente em 3D. Use as setas para girar."></canvas>
+    <h2 id="ideiasTit">Ideias</h2><p class="dica">Arraste para girar</p>
+    <div class="fala" id="fala" role="tabpanel" aria-live="polite"><h3 id="iNome"></h3><p id="iTxt"></p>
+      <div class="acoes"><button type="button" class="bt cheio" id="iQuero">Quero algo assim</button><button type="button" class="bt" id="iPerto" aria-pressed="false">Ver de perto</button></div></div>
+    <p class="espera" id="iEspera" role="status"></p>
+  </div>
+  <div class="abas" id="abas" role="tablist" aria-label="Ambientes"></div>
+</section>
+
 <section class="toque" id="toque" aria-labelledby="toqueTit">
   <div class="toque-abre"><h2 id="toqueTit">Passe a mão.</h2>
   <p>A luz baixa mostra o que uma foto de frente esconde: o veio, a fibra, a pintura e o polimento.</p></div>

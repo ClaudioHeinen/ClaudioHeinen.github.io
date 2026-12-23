@@ -4,3 +4,4 @@ carvalho: ambientCG Wood079, https://www.ambientcg.com/view?id=Wood079, CC0
 piso: ambientCG WoodFloor051, https://www.ambientcg.com/view?id=WoodFloor051, CC0
 pedra: ambientCG Marble001, https://www.ambientcg.com/view?id=Marble001, CC0
 mdf, laca: geradas por código para este site
+nogueira, deck: carvalho (acima) com a cor ajustada; tijolo: gerado por código para este site
