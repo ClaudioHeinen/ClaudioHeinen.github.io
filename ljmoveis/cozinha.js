@@ -1,13 +1,14 @@
 // Cozinha 3D da LJ: tudo é gerado por código e se refaz conforme a largura da parede.
 import * as T from '../lib/three-0.188.0.min.js';
 
+// a parede é sempre o oposto do móvel, em cor e em claridade, para ele saltar à frente
 export const ACABAMENTOS = {
-  verde:    { nome: 'Laca verde',        tipo: 'laca',     cor: '#2f5140', parede: '#425d52' },
-  azul:     { nome: 'Laca azul',         tipo: 'laca',     cor: '#28455f', parede: '#3f596d' },
-  vinho:    { nome: 'Laca vinho',        tipo: 'laca',     cor: '#6a2433', parede: '#7c464e' },
-  areia:    { nome: 'Laca areia',        tipo: 'laca',     cor: '#cfc4ae', parede: '#b3a88f' },
-  branco:   { nome: 'Melamina branca',   tipo: 'melamina', cor: '#e6e7e3', parede: '#c3cdcb' },
-  carvalho: { nome: 'Melamina amadeirada', tipo: 'melamina', cor: '#ffffff', parede: '#b9bfae', madeira: true },
+  verde:    { nome: 'Laca verde',        tipo: 'laca',     cor: '#2f5140', parede: '#e4d6c2' },
+  azul:     { nome: 'Laca azul',         tipo: 'laca',     cor: '#28455f', parede: '#e6d3b6' },
+  vinho:    { nome: 'Laca vinho',        tipo: 'laca',     cor: '#6a2433', parede: '#e2cfc0' },
+  areia:    { nome: 'Laca areia',        tipo: 'laca',     cor: '#cfc4ae', parede: '#3f5450' },
+  branco:   { nome: 'Melamina branca',   tipo: 'melamina', cor: '#e6e7e3', parede: '#8f4a33' },
+  carvalho: { nome: 'Melamina amadeirada', tipo: 'melamina', cor: '#ffffff', parede: '#2f4448', madeira: true },
 };
 
 const FUNDO = .58, FRENTE = .018, TORRE = .62, ALT = 2.2, V = T.Vector3;
@@ -28,6 +29,13 @@ const texFoco = () => tela(128, 256, (g, w, h) => {
     const v = y / h, ab = .12 + v * .8, d = Math.abs(x / w - .5) * 2 / ab, i = (y * w + x) * 4;
     im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = 255 * Math.max(0, 1 - d * d) ** 1.5 * (1 - v) ** 1.3;
   }
+  g.putImageData(im, 0, 0);
+});
+
+// feixe de sol: macio nas bordas, some nas pontas
+const texRaio = () => tela(64, 128, (g, w, h) => {
+  const im = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, a = Math.sin(Math.PI * x / w) ** 2, b = Math.min(1, y / h * 5) * (1 - y / h) ** 1.4; im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = 255 * a * b; }
   g.putImageData(im, 0, 0);
 });
 
@@ -72,6 +80,7 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
   const tG = texGrad(2.1), tF = texFoco();
   const mGlow = (map, f) => { const m = new T.MeshBasicMaterial({ map, color: luzQuente, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false }); brilho.push([m, f]); return m; };
   const gParede = mGlow(tG, .42), gPedra = mGlow(tG, .2), gFoco = mGlow(tF, .7);
+  const gRaio = new T.MeshBasicMaterial({ map: texRaio(), color: '#ffcf96', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
   const sombra = new T.MeshBasicMaterial({ map: texGrad(1.6), color: '#000', transparent: true, opacity: .34, depthWrite: false });
   const linha = new T.MeshBasicMaterial({ color: '#fff' });
 
@@ -80,15 +89,18 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
   const chaoParede = [plano(90, 14, M.parede, 0, 7, 0), plano(90, 40, M.piso, 0, 0, 20, -Math.PI / 2)]; for (const q of chaoParede) { const u = q.geometry.attributes.uv, { width: a, height: b } = q.geometry.parameters; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * a, u.getY(i) * b); }
   const rod = new T.Mesh(new T.BoxGeometry(90, .09, .015), M.parede); rod.position.set(0, .045, .008); cena.add(rod); chaoParede.push(rod); for (const o of chaoParede) o.renderOrder = 1; // por último: o que o móvel cobre não é pintado duas vezes
 
-  const hemi = new T.HemisphereLight('#fdfbf4', '#b9a58c', 1.15), sol = new T.SpotLight('#fff1dd', 4.2, 0, .36, .12, 0), enche = new T.DirectionalLight('#e8f0ff', .75);
-  sol.position.set(-5.4, 5.7, 7.6); sol.target.position.set(.45, 1.15, .1); enche.position.set(3, 2.5, 5);
+  const hemi = new T.HemisphereLight('#fdfbf4', '#b9a58c', 1.15), sol = new T.SpotLight('#ffcd9a', 4.2, 0, .36, .12, 0), recorte = new T.DirectionalLight('#ffd2a0', 1); // recorte: vem de trás e acende só o topo e a lateral do móvel
+  sol.position.set(-6, 4.7, 7.4); sol.target.position.set(.45, 1.15, .1); recorte.position.set(5, 3.2, -2);
   sol.castShadow = true; sol.shadow.mapSize.setScalar(leve || innerWidth < 760 ? 1024 : 2048); sol.shadow.bias = -.0004; sol.shadow.normalBias = .012; sol.shadow.radius = 3;
   sol.shadow.camera.near = 2; sol.shadow.camera.far = 18;
-  cena.add(hemi, sol, sol.target, enche);
+  cena.add(hemi, sol, sol.target, recorte);
   // caixilho invisível: só projeta a sombra da janela
   const jan = new T.Group(), mj = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   for (const [w, h, x, y] of [[6, 3, 0, 2.06], [6, 3, 0, -2.06], [3, 8, -2.06, 0], [3, 8, 2.06, 0], [.045, 2, 0, 0], [2, .04, 0, .14]]) { const b = new T.Mesh(new T.BoxGeometry(w, h, .05), mj); b.position.set(x, y, 0); b.castShadow = true; jan.add(b); }
   jan.position.copy(sol.position).lerp(sol.target.position, .42); jan.lookAt(sol.position); cena.add(jan);
+
+  // sol atravessando a poeira do ar
+  for (const [x, l, z] of [[-2.5, .5, .9], [-1.5, .75, 1], [-.35, .42, 1.1]]) { const p = plano(l, 5.4, gRaio, x, 2.1, z); p.rotation.z = .72; p.renderOrder = 3; }
 
   // duas luzes de LED, ligadas só à noite; o resto do brilho é pintura (degradês)
   const pontosLuz = [[3.4, 1.1], [1.5, 1.6]].map(([d, q]) => { const p = new T.PointLight(luzQuente, 0, d, q); p.visible = false; cena.add(p); return p; });
@@ -307,9 +319,9 @@ export function criaCozinha(canvas, { regiao, aoTocar, aoMover, parado }) {
   const cP = new T.Color(), cPn = new T.Color(); const corF = new T.Color(fin.cor), corP = new T.Color(fin.parede);
   function luz() {
     const n = noite, dia = 1 - n;
-    sol.intensity = 2.9 * dia; hemi.intensity = (.75 + .3 * dia) * (fino ? 1 : 1.55); enche.intensity = .08 + .67 * dia; cena.environmentIntensity = .12 + .5 * dia;
+    sol.intensity = 4.3 * dia; hemi.intensity = (.95 - .5 * dia) * (fino ? 1 : 1.75); hemi.color.set('#ffe9cf').lerp(cPn.set('#8fb2ff'), n); recorte.color.set('#ffd2a0').lerp(cPn.set('#6f9dff'), n); recorte.intensity = 1.9 + .5 * n; cena.environmentIntensity = .1 + .26 * dia;
     pontosLuz.forEach((p, i) => { p.visible = n > 0; p.intensity = n * [1.1, .5][i]; });
-    for (const [m, f] of brilho) m.opacity = n * f;
+    for (const [m, f] of brilho) m.opacity = n * f; gRaio.opacity = .17 * dia;
     fita.color.set('#d9d7d0').lerp(cP.set('#fff1dc').multiplyScalar(1.15), n);
     M.parede.color.copy(corP).multiplyScalar(1 - .35 * n); rend.setClearColor(cPn.copy(M.parede.color).multiplyScalar(.12 + .62 * dia)); M.laca.color.copy(corF); M.lisa.color.copy(corF);
   }
