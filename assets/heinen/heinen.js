@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const zap = (texto, n = "5555999422293") => `https://wa.me/${n}?text=${encodeURIComponent(texto)}`;
 $$("[data-wa]").forEach(a => a.href = zap(a.dataset.wa, a.dataset.n));

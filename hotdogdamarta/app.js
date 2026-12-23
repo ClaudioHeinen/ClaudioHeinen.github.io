@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const RN=v=>Number.isInteger(v)?String(v):v.toFixed(2).replace('.',','),R=v=>'R$ '+v.toFixed(2).replace('.',',');
 const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;

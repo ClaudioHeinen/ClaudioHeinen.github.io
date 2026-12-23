@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 /* Desenhos da demo de lanches. Cada camada é desenhada com a base em y=0 e sobe para o negativo. */
 const INK='#1d0d08';
 const ln='stroke="'+INK+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';

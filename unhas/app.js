@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 const { CORES, ARTES, FORMATOS, TAMANHOS, BRILHOS, DEFS, cor, perfil, traco, unha, leque } = window.UNHAS;
 document.body.insertAdjacentHTML("afterbegin", DEFS);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

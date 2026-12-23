@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 /* Passe a mão: a luz rasante sobre os materiais */
 main>.toque{--lado:clamp(1rem,3.4vw,3rem);padding-inline:0}
 .toque-abre{display:grid;grid-template-columns:1.7fr 1fr;gap:1.5rem 4rem;align-items:end;padding-inline:var(--lado)}

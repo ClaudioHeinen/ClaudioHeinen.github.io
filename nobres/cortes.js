@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 // Fotos da aba "Cortes". Para pôr uma nova: salve a foto em fotos/ e adicione uma linha no topo da lista.
 // link = post do Instagram (opcional)
 const CORTES=[

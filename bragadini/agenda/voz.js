@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 // Entende frases como "Cláudio Heinen quarta dia 12 de janeiro às 9h30, corte e barba, a cada 3 semanas"
 // e devolve {nome, dia, hora, serv, cada, fone} com o que conseguir achar.
 window.VOZ=(()=>{

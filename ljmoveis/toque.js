@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 import { ACABAMENTOS } from './cozinha.js';
 
 /* Passe a mão: luz rasante sobre quatro superfícies, em WebGL2 puro.
