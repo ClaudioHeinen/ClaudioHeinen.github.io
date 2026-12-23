@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-cor="verde">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LJ Móveis Sob Medida | Para casas, lojas e comércios</title>
+<meta name="description" content="Móveis sob medida para casas, lojas, comércios e espaços públicos: MDF de 18 mm, com pintura laca, corrediças telescópicas, dobradiças com amortecimento e LED incluso. Abra a cozinha em 3D e peça seu orçamento.">
+<meta name="theme-color" content="#2f5140">
+<meta property="og:title" content="LJ Móveis Sob Medida">
+<meta property="og:description" content="Abra a cozinha em 3D, veja do que ela é feita e peça seu orçamento.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://claudioheinen.github.io/ljmoveis/">
+<meta property="og:image" content="https://claudioheinen.github.io/ljmoveis/fotos/capa.jpg">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../lib/three-0.188.0.min.js">
+<link rel="modulepreload" href="cozinha.js">
+<link rel="stylesheet" href="lj.css">
+<link rel="stylesheet" href="toque.css">
+</head>
+<body>
+<section class="palco" id="cozinha" aria-label="Cozinha em 3D">
+  <canvas id="tela" aria-hidden="true"></canvas>
+  <p class="carrega" id="carrega" role="status">Montando a cozinha…</p>
+
+  <header class="topo">
+    <a class="nome" href="#cozinha" aria-label="LJ Móveis Sob Medida, início"><b>LJ</b><span>Móveis<br>Sob Medida</span></a>
+    <nav aria-label="Seções"><a href="#toque">Materiais</a><a href="#ficha">O que vai dentro</a><a href="#projetos">Projetos</a></nav>
+    <a class="bt cheio" href="#orcamento">Pedir orçamento</a>
+  </header>
+
+  <div class="diz" id="diz">
+    <h1>Sob medida <br class="g">até por <br class="g">dentro.</h1>
+    <p>Toque na cozinha: ela abre, acende e mostra do que é feita.</p>
+  </div>
+
+  <div class="pontos" id="pontos"></div>
+  <output class="cota" id="cota" hidden></output>
+
+  <div class="mesa" id="mesa">
+    <fieldset class="cores"><legend>Acabamento: <b id="corNome">Laca verde</b></legend><div data-cores="todas"></div></fieldset>
+    <label class="regua"><span>Largura da parede: <b data-larg></b></span><input type="range" data-regua min="2.2" max="4.4" step="0.05"></label>
+    <div class="acoes"><button type="button" class="bt" data-led aria-pressed="false">Acender o LED</button><button type="button" class="bt" id="tudo" aria-pressed="false">Abrir tudo</button></div>
+  </div>
+
+  <aside class="painel" id="painel" hidden aria-labelledby="pTit">
+    <button type="button" class="fecha" id="fecha" aria-label="Fechar e ver a cozinha inteira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div aria-live="polite"><h2 id="pTit" tabindex="-1"></h2><p id="pTxt"></p><dl id="pDl"></dl><div id="pExtra"></div><small id="pNota"></small></div>
+    <div class="passa"><button type="button" class="bt" id="ant">Anterior</button><button type="button" class="bt" id="prox">Próximo</button></div>
+  </aside>
+</section>
+
+<main>
+<section class="toque" id="toque" aria-labelledby="toqueTit">
+  <div class="toque-abre"><h2 id="toqueTit">Passe a mão.</h2>
+  <p>A luz baixa mostra o que uma foto de frente esconde: o veio, a fibra, a pintura e o polimento.</p></div>
+  <div class="toque-mesa">
+    <div class="toque-luz" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas></canvas></div>
+    <div class="toque-nomes" role="group" aria-label="Escolha o material">
+      <button type="button" aria-pressed="true"><b>Amadeirado</b><span>Seco ao toque, com desenho de madeira na melamina.</span></button>
+      <button type="button" aria-pressed="false"><b>Laca</b><span>Lisa e contínua. A cor é pintada na peça.</span></button>
+      <button type="button" aria-pressed="false"><b>Miolo do MDF</b><span>Fibra de madeira prensada, fosca e fechada.</span></button>
+      <button type="button" aria-pressed="false"><b>Pedra</b><span>Fria e polida. Quem faz são os parceiros da LJ.</span></button>
+    </div>
+    <p class="toque-frase" aria-live="polite"></p>
+  </div>
+  <div class="toque-pe">
+    <label class="toque-regua"><span>Posição da luz</span><input type="range" min="0" max="100" step="1" value="12"></label>
+    <p class="toque-dica">Arraste para mover a luz</p>
+    <small>Representação digital. Veja a amostra de perto antes de escolher.</small>
+  </div>
+</section>
+
+<section class="chapas" id="chapas">
+  <div class="texto"><h2>A chapa vem de quem é referência em&nbsp;MDF.</h2>
+  <p>Todo móvel começa na chapa. A LJ trabalha com MDF de 18&nbsp;mm em melamina, de marcas conhecidas pela qualidade.</p></div>
+  <ul class="pilha" aria-label="Marcas de chapa">
+    <li style="--m:#f1f1ec;--x:-1.5%"><span>Berneck</span></li>
+    <li style="--m:#7a5a3a;--x:2.5%"><span>Eucatex</span></li>
+    <li style="--m:#3b4a44;--x:-3%"><span>Duratex</span></li>
+    <li style="--m:#c9a679;--x:1%"><span>Arauco</span></li>
+  </ul>
+  <p class="outras">E outras marcas do mesmo nível, conforme a cor e o projeto.</p>
+  <div class="alem"><h3>Quando o projeto pede outra coisa</h3>
+  <ul><li><b>Chapa impermeável</b> para lugares com contato com água.</li><li><b>Madeira</b> de alta qualidade.</li><li><b>Lâmina de madeira</b>, uma folha de madeira natural sobre a peça.</li></ul></div>
+</section>
+
+<section class="ficha" id="ficha">
+  <h2>O que vai dentro de cada&nbsp;móvel</h2>
+  <dl>
+    <div><dt>Estrutura</dt><dd>MDF de 18 mm em melamina<button type="button" data-ver="chapa">Ver a chapa em 3D</button></dd></div>
+    <div><dt>Interior</dt><dd>Chapa branca, com melamina dos dois lados<button type="button" data-ver="interior">Ver por dentro</button></dd></div>
+    <div><dt>Fundos</dt><dd>Brancos, de 6 mm, mais resistentes à umidade</dd></div>
+    <div><dt>Gavetas</dt><dd>Corrediças telescópicas<button type="button" data-ver="gaveta">Abrir a gaveta</button></dd></div>
+    <div><dt>Portas</dt><dd>Dobradiças com amortecimento<button type="button" data-ver="dobradica">Soltar a porta</button></dd></div>
+    <div><dt>Pintura</dt><dd>Laca, para quem quer cor lisa e alto padrão<button type="button" data-ver="laca">Trocar a cor</button></dd></div>
+    <div><dt>Iluminação</dt><dd>Fitas e spots de LED, já inclusos no serviço<button type="button" data-ver="led">Acender</button></dd></div>
+    <div><dt>Bancada</dt><dd>Granito, mármore ou quartzo, feitos por parceiros<button type="button" data-ver="pedra">Ver a bancada</button></dd></div>
+  </dl>
+</section>
+
+<section class="projetos" id="projetos">
+  <h2>Do mais simples ao mais&nbsp;elaborado.</h2>
+  <p class="abre">Móveis para casas, lojas, ambientes comerciais, espaços públicos e o que mais você precisar. A LJ projeta e executa, com profissionais de mais de 20 anos de marcenaria e alto padrão.</p>
+  <figure class="f1"><img src="fotos/simples.webp" width="1200" height="1200" loading="lazy" alt="Modelo 3D de uma cozinha compacta em melamina branca"><figcaption><b>Direto ao ponto</b> Melamina, linhas retas e o tamanho certo para uma parede pequena.</figcaption></figure>
+  <figure class="f2"><img src="fotos/elaborado.webp" width="1600" height="1200" loading="lazy" alt="Modelo 3D de uma cozinha larga em laca vinho, com o LED aceso à noite"><figcaption><b>Com tudo que você imaginou</b> Laca na cor escolhida, nicho iluminado e móveis de ponta a ponta.</figcaption></figure>
+  <small>Imagens do modelo 3D deste site.</small>
+</section>
+
+<section class="orc" id="orcamento">
+  <div class="texto"><h2>Conte o que você quer&nbsp;fazer.</h2>
+  <p>O pedido abre pronto no WhatsApp do Juliano. Você confere e envia. Se tiver foto do espaço, mande junto.</p>
+  <a class="fone" href="https://wa.me/5555981103107">(55) 98110-3107</a></div>
+  <form id="form">
+    <fieldset><legend>Para onde é o móvel?</legend><div class="chips" id="amb"></div></fieldset>
+    <div class="par"><label>Acabamento<select name="acab" id="acab"></select></label>
+    <label>Largura da parede<input name="larg" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3,20 m"></label></div>
+    <label>Seu nome<input name="nome" autocomplete="name" required></label>
+    <label>Como você imagina o móvel?<textarea name="ideia" rows="3" placeholder="Opcional"></textarea></label>
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="bt cheio" type="submit">Abrir no WhatsApp</button>
+  </form>
+</section>
+</main>
+<footer><b>LJ Móveis Sob Medida</b><p>A LJ faz móveis. Eletrodomésticos e decoração aparecem no 3D só para compor a cena.</p><a href="https://wa.me/5555981103107">WhatsApp (55) 98110-3107</a></footer>
+<script type="module" src="lj.js"></script>
+</body>
+</html>

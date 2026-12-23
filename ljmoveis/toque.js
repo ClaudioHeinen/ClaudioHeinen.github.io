@@ -69,7 +69,7 @@ export function criaToque(section) {
   const raiz = document.documentElement, calmo = matchMedia('(prefers-reduced-motion:reduce)'), estreito = matchMedia('(max-width:760px)');
   const base = new URL('fotos/tx/', import.meta.url);
 
-  let gl = null, prog = null, u = {}, pedido = false, visivel = false, rodando = false, ult = 0, W = 0, H = 0, nitidez = 1, lentos = 0;
+  let gl = null, prog = null, u = {}, pedido = false, visivel = false, rodando = false, ult = 0, W = 0, H = 0, nitidez = 1, lentos = 0, inteira = true, espera = 0;
   let ativo = 0, varre = -1, varreu = false, mexeu = false;
   const pesos = [0, 0, 0, 0], alvo = [0, 0, 0, 0];       // largura de cada faixa, soma 1
   const luz = [.1, .24], luzA = [.1, .24];               // 0..1 na caixa, y para baixo
@@ -148,7 +148,8 @@ export function criaToque(section) {
   function passo(t) {
     const dt = Math.min(.05, Math.max(.001, (t - ult) / 1000)), ja = calmo.matches; ult = t; let vivo = false;
     // aparelho lento: menos pixels em vez de engasgo
-    if (dt > .04) { if (++lentos > 5 && nitidez > .5) { nitidez *= .75; lentos = 0; mede(); } } else lentos = Math.max(0, lentos - 1);
+    if (dt > .04) { if (++lentos > 3 && nitidez > .3) { nitidez *= .65; lentos = 0; } } else lentos = Math.max(0, lentos - 1);
+    clearTimeout(espera); inteira = false; pontos();
     if (!visivel) { rodando = false; return; }
     const segue = (v, a, k, eps) => { for (let i = 0; i < v.length; i++) { const d = a[i] - v[i]; if (!d) continue; if (ja || Math.abs(d) < eps) v[i] = a[i]; else { v[i] += d * (1 - Math.exp(-k * dt)); vivo = true; } } };
     if (varre >= 0) {
@@ -159,13 +160,17 @@ export function criaToque(section) {
     segue(luz, luzA, 11, .0006); segue(laca, lacaA, 6, .001);
     for (const m of mats) if (m.tx && m.alfa < 1) { m.alfa = ja ? 1 : Math.min(1, m.alfa + dt * 3); vivo = true; }
     if (gl && !gl.isContextLost()) desenha();
-    if (vivo) requestAnimationFrame(passo); else rodando = false;
+    if (vivo) requestAnimationFrame(passo); else { rodando = false; if (nitidez < 1) espera = setTimeout(() => { inteira = true; if (pontos() && gl && visivel && !gl.isContextLost()) desenha(); }, 160); } // parou: imagem inteira
   }
   function acorda() { if (rodando || !visivel) return; rodando = true; ult = performance.now(); requestAnimationFrame(passo); }
+  function pontos() {
+    const d = Math.min(devicePixelRatio || 1, W <= 760 ? 2 : 1.75) * (inteira ? 1 : nitidez), w = Math.round(W * d), h = Math.round(H * d);
+    if (tela.width === w && tela.height === h) return false;
+    tela.width = w; tela.height = h; return true;
+  }
   function mede() {
     const r = caixa.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height;
-    const d = Math.min(devicePixelRatio || 1, W <= 760 ? 2 : 1.75) * nitidez, w = Math.round(W * d), h = Math.round(H * d);
-    if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; if (gl && visivel && !gl.isContextLost()) desenha(); }
+    if (pontos() && gl && visivel && !gl.isContextLost()) desenha();
     acorda();
   }
 
