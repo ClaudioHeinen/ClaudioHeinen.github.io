@@ -59,7 +59,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:26px;border-radius:3px;bac
 .pontos i::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #22261f;box-sizing:content-box;transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .pontos button:hover i::before,.pontos button:focus-visible i::before{transform:scale(1.25);background:#e8bd2c}
 .pontos span{background:#22261f;padding:.22rem .6rem;border-radius:3px;white-space:nowrap;margin-left:-.35rem}
-.pontos [data-p=chapa] span{position:absolute;right:38px;margin:0}
+.pontos :is([data-p=chapa],[data-p=tampo]) span{position:absolute;right:38px;margin:0}
 .foco .pontos button,.palco:not(.pronto) .pontos button{opacity:0;visibility:hidden}
 .cota{position:absolute;z-index:2;left:0;top:0;font-weight:640;font-size:1.15rem;background:#22261f;color:#fff;padding:.15rem .6rem;border-radius:3px;pointer-events:none}
 .painel{position:absolute;z-index:4;right:clamp(1rem,3.4vw,3rem);top:50%;transform:translateY(-50%);width:min(25rem,38vw);max-height:calc(100% - 7rem);overflow:auto;padding:1.7rem 1.7rem 1.4rem;border-radius:6px;background:#faf8f1;color:#22261f;--claro:#22261f;--escuro:#faf8f1;--anel:#22261f;animation:entra .5s cubic-bezier(.16,1,.3,1)}
