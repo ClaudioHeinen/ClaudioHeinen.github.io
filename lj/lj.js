@@ -1,0 +1,123 @@
+import { criaCozinha, ACABAMENTOS } from './cozinha.js';
+
+const ZAP = '5555981103107';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const raiz = document.documentElement, palco = $('#cozinha'), painel = $('#painel');
+const metros = v => v.toFixed(2).replace('.', ',') + ' m';
+const calmo = matchMedia('(prefers-reduced-motion:reduce)');
+let cor = 'verde', larg = innerWidth < 760 ? 2.6 : 3.4, coz = null, mexeuLargura = false, voltaFoco = null;
+
+const PARTES = {
+  chapa: { ponto: 'Chapa', tit: 'Chapa de MDF de 18 mm', txt: 'O MDF é fibra de madeira prensada. A melamina cobre as faces e já traz a cor ou o desenho da madeira.',
+    dl: [['Espessura', '18 mm'], ['Superfície', 'Melamina'], ['Marcas', 'Berneck, Eucatex, Duratex, Arauco e outras']], nota: 'Amostra ampliada para mostrar as camadas.' },
+  gaveta: { ponto: 'Gavetas', tit: 'Corrediça telescópica', txt: 'Os trilhos de metal deslizam um dentro do outro. A gaveta corre firme e vem para fora, com o fundo à vista.',
+    dl: [['Onde vai', 'Nas duas laterais da gaveta']], acao: ['Fechar a gaveta', 'Abrir a gaveta'] },
+  dobradica: { ponto: 'Portas', tit: 'Dobradiça com amortecimento', txt: 'Solte a porta e repare no final: ela freia sozinha e encosta sem bater.',
+    dl: [['Onde vai', 'Nas portas dos móveis']], acao: ['Soltar a porta', 'Abrir a porta'] },
+  laca: { ponto: 'Pintura', tit: 'Pintura laca', txt: 'A laca é pintada na peça. O resultado é uma superfície lisa, de cor uniforme, sem o desenho da madeira.',
+    dl: [], cores: true, nota: 'Cores de exemplo. A sua é definida no projeto, e o site muda junto com a cozinha.' },
+  led: { ponto: 'LED', tit: 'LED já incluso no serviço', txt: 'A instalação da iluminação faz parte do móvel. Aqui a fita clareia a bancada e os spots destacam o nicho.',
+    dl: [['Fita', 'Embaixo dos armários'], ['Spots', 'Dentro do nicho']], led: true },
+  pedra: { ponto: 'Bancada', tit: 'Granito, mármore ou quartzo', txt: 'A LJ faz os móveis. A pedra da bancada é feita por parceiros que já trabalham com ela.',
+    dl: [], nota: 'Eletrodomésticos e decoração não são vendidos pela LJ. Aparecem aqui só para compor a cena.' },
+  medida: { ponto: 'Medida', tit: 'Feito para a sua parede', txt: 'Arraste a medida e veja os módulos se ajustarem, sem sobrar vão no canto.', dl: [], regua: true },
+};
+const ORDEM = Object.keys(PARTES);
+
+/* acabamento: muda a cozinha e a página */
+function botoesCor(alvo, so) {
+  alvo.replaceChildren(...Object.entries(ACABAMENTOS).filter(([, a]) => !so || a.tipo === so).map(([id, a]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cor'; b.dataset.id = id; b.title = a.nome; b.setAttribute('aria-label', a.nome); b.setAttribute('aria-pressed', id === cor);
+    const i = document.createElement('i'); i.style.setProperty('--c', a.madeira ? '#c39c6e' : a.cor); b.append(i); b.onclick = () => pinta(id); return b;
+  }));
+}
+function pinta(id) {
+  cor = id; raiz.dataset.cor = id; coz?.acabamento(id); $('#corNome').textContent = ACABAMENTOS[id].nome; $('#acab').value = ACABAMENTOS[id].nome;
+  $$('.cor').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  $('meta[name=theme-color]').content = getComputedStyle(raiz).getPropertyValue('--chao').trim();
+}
+
+/* largura */
+let fila = 0;
+function mostraLarg() {
+  $$('[data-larg]').forEach(e => { e.textContent = metros(larg); }); $$('[data-regua]').forEach(e => { e.value = larg; e.setAttribute('aria-valuetext', metros(larg)); });
+  $('#cota').textContent = metros(larg); raiz.style.setProperty('--wd', 82 + (larg - 2.2) / 2.2 * 30);
+}
+document.addEventListener('input', e => { if (!e.target.matches('[data-regua]')) return; larg = +e.target.value; mexeuLargura = true; mostraLarg(); cancelAnimationFrame(fila); fila = requestAnimationFrame(() => coz?.mede(larg)); $('#form').larg.value = metros(larg); });
+document.addEventListener('change', e => { if (e.target.matches('[data-regua]')) setTimeout(() => coz?.fimMedida(), 900); });
+
+/* LED */
+function led(sim) { coz?.acende(sim); raiz.dataset.luz = sim ? 'on' : 'off'; $$('[data-led]').forEach(b => { b.textContent = sim ? 'Apagar o LED' : 'Acender o LED'; b.setAttribute('aria-pressed', sim); }); }
+document.addEventListener('click', e => { if (e.target.closest('[data-led]')) led(raiz.dataset.luz !== 'on'); });
+
+/* painel de cada peça */
+let atual = null, peca = null, ledAntes = false;
+function acaoPeca() { const b = $('#pAcao'); if (b) b.textContent = PARTES[atual].acao[coz.aberto(peca) ? 0 : 1]; }
+function abre(id, k) {
+  const p = PARTES[id]; if (!coz) return;
+  if (!atual) { voltaFoco = document.activeElement; ledAntes = raiz.dataset.luz === 'on'; }
+  if (atual === id && k && k === peca) { coz.abre(k, !coz.aberto(k)); acaoPeca(); return; }
+  if (peca) coz.abre(peca, false);
+  if (atual === 'led' && id !== 'led' && !ledAntes) led(false);
+  atual = id; peca = coz.principal(id); coz.mostra(id); palco.classList.add('foco'); painel.hidden = false; painel.scrollTop = 0;
+  if (peca) coz.abre(peca, true);
+  if (id === 'led') led(true);
+  $('#pTit').textContent = p.tit; $('#pTxt').textContent = p.txt; $('#pNota').textContent = p.nota || '';
+  $('#pDl').replaceChildren(...p.dl.map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; }));
+  const x = $('#pExtra'); x.replaceChildren();
+  if (p.acao) { x.innerHTML = '<button type="button" class="bt cheio" id="pAcao"></button>'; $('#pAcao').onclick = () => { coz.abre(peca, !coz.aberto(peca)); acaoPeca(); }; acaoPeca(); }
+  if (p.cores) { const d = document.createElement('div'); d.dataset.cores = 'laca'; botoesCor(d, 'laca'); x.append(d); }
+  if (p.led) { x.innerHTML = '<button type="button" class="bt cheio" data-led></button>'; led(true); }
+  if (p.regua) { x.innerHTML = '<label class="regua"><span>Largura da parede: <b data-larg></b></span><input type="range" data-regua min="2.2" max="4.4" step="0.05"></label>'; mostraLarg(); }
+  $('#pTit').focus({ preventScroll: true }); coz.acorda();
+}
+function fecha() {
+  if (!atual) return; if (peca) coz.abre(peca, false); if (atual === 'led' && !ledAntes) led(false);
+  atual = peca = null; painel.hidden = true; palco.classList.remove('foco'); coz.mostra(null); tudo(false); voltaFoco?.focus?.({ preventScroll: true });
+}
+const vizinho = n => abre(ORDEM[(ORDEM.indexOf(atual) + n + ORDEM.length) % ORDEM.length]);
+$('#fecha').onclick = fecha; $('#ant').onclick = () => vizinho(-1); $('#prox').onclick = () => vizinho(1);
+addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
+function tudo(sim) { coz?.abreTudo(sim); const b = $('#tudo'); b.textContent = sim ? 'Fechar tudo' : 'Abrir tudo'; b.setAttribute('aria-pressed', sim); }
+$('#tudo').onclick = () => tudo($('#tudo').getAttribute('aria-pressed') !== 'true');
+$$('[data-ver]').forEach(b => { b.onclick = () => { palco.scrollIntoView({ behavior: calmo.matches ? 'auto' : 'smooth' }); abre(b.dataset.ver); voltaFoco = b; }; });
+
+/* pontos sobre a cozinha */
+const pontos = {};
+for (const id of ORDEM) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = PARTES[id].ponto; b.setAttribute('aria-label', PARTES[id].tit); b.onclick = () => abre(id); pontos[id] = b; $('#pontos').append(b); }
+
+// área livre da tela onde a cozinha precisa caber
+function regiao() {
+  const W = palco.clientWidth, H = palco.clientHeight, cel = W <= 760;
+  if (atual) { const p = painel.offsetWidth, h = painel.offsetHeight; return cel ? { x: 0, y: 64, w: W, h: Math.max(160, H - h - 64) } : { x: W * .03, y: 80, w: W - p - W * .09, h: H - 110 }; }
+  if (!cel) return { x: W * .355, y: 84, w: W * .625, h: Math.max(200, H - 84 - $('#mesa').offsetHeight + 40) };
+  const topo = $('#diz').offsetTop + $('#diz').offsetHeight + 8, base = $('#mesa').offsetHeight - 30;
+  return { x: W * .02, y: topo, w: W * .96, h: Math.max(180, H - topo - base) };
+}
+function aoMover(p2, a) {
+  for (const id of ORDEM) { const p = p2(a[id]); pontos[id].style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; }
+  const c = $('#cota'), on = atual === 'medida' || document.activeElement?.matches('.mesa [data-regua]') && mexeuLargura && coz?.medindo; c.hidden = !on;
+  if (on) { const p = p2(a.topo); c.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; }
+}
+
+/* orçamento */
+$('#amb').append(...['Cozinha', 'Quarto', 'Banheiro', 'Sala', 'Área de serviço', 'Comércio', 'Outro'].map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt'; b.textContent = n; b.setAttribute('aria-pressed', !i); b.onclick = () => { $$('#amb .bt').forEach(o => o.setAttribute('aria-pressed', o === b)); }; return b; }));
+$('#acab').append(...['Ainda não sei', ...Object.values(ACABAMENTOS).map(a => a.nome), 'Laca em outra cor', 'Melamina em outra cor'].map(n => new Option(n, n)));
+$('#form').noValidate = true;
+$('#form').onsubmit = e => {
+  e.preventDefault(); const f = e.target, nome = f.nome.value.trim();
+  if (!nome) { $('#erro').textContent = 'Escreva seu nome para o Juliano saber quem está chamando.'; f.nome.setAttribute('aria-invalid', 'true'); f.nome.focus(); return; }
+  $('#erro').textContent = ''; f.nome.removeAttribute('aria-invalid');
+  const l = [`Olá, Juliano! Me chamo ${nome} e quero um orçamento de móvel sob medida.`, `Ambiente: ${$('#amb [aria-pressed=true]').textContent}`, `Acabamento: ${f.acab.value}`];
+  if (f.larg.value.trim()) l.push(`Largura da parede: ${f.larg.value.trim()}`); if (f.ideia.value.trim()) l.push(`Ideia: ${f.ideia.value.trim()}`);
+  location.href = `https://wa.me/${ZAP}?text=${encodeURIComponent(l.join('\n'))}`;
+};
+
+/* início */
+botoesCor($('[data-cores=todas]')); pinta(cor); $('#acab').selectedIndex = 0; mostraLarg();
+document.fonts.ready.then(() => {
+  try {
+    coz = criaCozinha($('#tela'), { regiao, aoTocar: abre, aoMover, parado: () => calmo.matches });
+    coz.comeca(larg); palco.classList.add('pronto'); window.LJ = coz;
+  } catch (e) { console.warn(e); palco.classList.add('sem3d'); $('#carrega').textContent = ''; }
+});
