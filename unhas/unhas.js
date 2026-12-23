@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 /* Desenha as unhas. Medidas locais: a unha tem 100 de largura, a cutícula fica em y=0 e a ponta em y>0. */
 (() => {
   const CORES = [

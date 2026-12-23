@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 /* Desenhos dos lanches da Marta. Cada camada tem a base em y=0 e sobe para o negativo. */
 const INK='#140a04';
 const ln=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;

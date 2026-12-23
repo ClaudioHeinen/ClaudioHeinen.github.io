@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 // Cozinha 3D da LJ: tudo é gerado por código e se refaz conforme a largura da parede.
 import * as T from '../lib/three-0.188.0.min.js';
 

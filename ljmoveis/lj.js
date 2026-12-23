@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 import { criaCozinha, ACABAMENTOS } from './cozinha.js';
 import { criaToque } from './toque.js';
 

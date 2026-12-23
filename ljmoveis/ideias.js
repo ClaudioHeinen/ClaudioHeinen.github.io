@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 // Aba Ideias: sete ambientes em 3D. A luz foi calculada antes e vem pronta numa imagem,
 // então o aparelho só precisa mostrar o resultado, sem luz nem sombra para calcular.
 import * as T from '../lib/three-0.188.0.min.js';

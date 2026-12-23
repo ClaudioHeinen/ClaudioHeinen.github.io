@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 // Salva a agenda do Leison na nuvem (Supabase).
 // Área do barbeiro: login de verdade; cada alteração sobe para a nuvem.
 // Site público: lê só os horários ocupados (sem nome nem telefone) e manda reservas.

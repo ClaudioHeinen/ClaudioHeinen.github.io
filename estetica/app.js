@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const parado = matchMedia("(prefers-reduced-motion:reduce)"), estreita = matchMedia("(max-width:860px)");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 // Nobre's: mesma interface da nuvem do Leison (window.NUVEM), mas SEM servidor.
 // Tudo fica guardado no navegador (localStorage). Site e área do barbeiro, abertos no mesmo
 // aparelho, enxergam os mesmos dados. Em outro aparelho, começa vazio.

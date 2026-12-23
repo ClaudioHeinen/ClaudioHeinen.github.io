@@ -1,3 +1,4 @@
+/*! © 2026 Heinen & Co. Site de propriedade da Heinen & Co. Proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. */
 // Dados da agenda do Leison, usados pela agenda privada e pelo site de agendamento.
 // Ficam salvos só no navegador (localStorage, ver nuvem.js). Não há servidor.
 window.AG=(()=>{
