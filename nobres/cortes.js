@@ -15,6 +15,6 @@ const CORTES=[
 const ESPACO=[
 {f:'equipe.jpg',t:'A equipe'},
 {f:'trabalho.jpg',t:'Na cadeira'},
-{f:'navalha.jpg',t:'Barba na navalha'},
+{f:'navalha.jpg',t:'Nosso barbeiro'},
 {f:'espelho.jpg',t:'O espaço'},
 ];
