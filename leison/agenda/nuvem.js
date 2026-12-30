@@ -9,6 +9,8 @@ const ID='leison';
 const sb=supabase.createClient(URL,CHAVE,window.AG_PUB?{auth:{storageKey:'leison-cliente-auth'}}:{});
 const K=AG.KEY,SUJO=K+'-sujo',REV=K+'-rev',RAW=K+'-raw';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+// veio: a agenda da nuvem já chegou neste aparelho. Antes disso nada sobe, para uma tela vazia nunca apagar a agenda.
+let veio=!!ls.get(REV);
 let logado=false,timer=null,subindo=false,estado='';const ouvintes=[];
 function aviso(s){estado=s;ouvintes.forEach(f=>{try{f(s)}catch(e){}})}
 // troca os dados sem recarregar a página (mantém as mesmas referências usadas pelas telas)
@@ -22,27 +24,29 @@ if(window.AG_aoMudar)window.AG_aoMudar();else if(window.render)window.render()}
 // A senha é conferida no servidor (função entrar): 4 erros travam a conta por 15 min, em qualquer aparelho ou aba.
 // Só com a senha certa o servidor devolve o segredo que abre a sessão.
 async function entrar(email,senha){email=String(email||'').trim().toLowerCase();if(!email)return{ok:false};const{data,error}=await sb.rpc('entrar',{p_email:email,p_senha:senha});if(error||!data)return{ok:false,erro:true};
-if(!data.ok)return data;const r=await sb.auth.signInWithPassword({email,password:data.segredo});if(r.error)return{ok:false,erro:true};logado=true;await puxar();return{ok:true}}
+if(!data.ok)return data;const r=await sb.auth.signInWithPassword({email,password:data.segredo});if(r.error)return{ok:false,erro:true};logado=true;await puxar();if(!veio){logado=false;await sb.auth.signOut();return{ok:false,erro:true}}return{ok:true}}
 // Esqueci a senha: o Supabase manda um link para o e-mail; ao voltar por ele, a página pede a senha nova.
 async function esqueci(email){email=String(email||'').trim().toLowerCase();if(!email)return'email';const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});return error?(/rate|limit/i.test(error.message)?'limite':'erro'):''}
 let rec=/type=recovery/.test(location.hash);
 sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){rec=true;window.AG_recuperar&&window.AG_recuperar()}});
-async function sair(){logado=false;await sb.auth.signOut()}
+// Sair limpa a cópia deste aparelho, mas só depois que a nuvem recebeu tudo. Devolve false se algo ainda não subiu.
+async function sair(){if(ls.get(SUJO)||subindo){await subir();for(let i=0;i<40&&(subindo||ls.get(SUJO))&&estado!=='offline';i++)await new Promise(r=>setTimeout(r,250));if(subindo||ls.get(SUJO))return false}
+logado=false;clearTimeout(timer);try{await sb.auth.signOut()}catch(e){}[K,SUJO,REV,RAW].forEach(ls.del);return true}
 async function sessao(){const{data}=await sb.auth.getSession();logado=!!(data&&data.session);return logado}
 async function trocarSenha(nova){const{error}=await sb.rpc('trocar_senha',{p_nova:nova});return error?'tente de novo':''}
 
-async function subir(){if(!logado){return}clearTimeout(timer);if(subindo){timer=setTimeout(subir,800);return}
+async function subir(){if(!logado||!veio){return}clearTimeout(timer);if(subindo){timer=setTimeout(subir,800);return}
 subindo=true;aviso('salvando');
 try{const{data,error}=await sb.from('agendas').update({data:AG.db,atualizado:new Date().toISOString()}).eq('id',ID).select('atualizado').single();
 if(error)throw error;ls.set(REV,data.atualizado);ls.del(SUJO);aviso('salvo')}
 catch(e){aviso('offline')}finally{subindo=false}}
 
 async function puxar(){if(!logado)return;
-try{if(ls.get(SUJO)){await subir();if(ls.get(SUJO))return}
+try{if(veio&&ls.get(SUJO)){await subir();if(ls.get(SUJO))return}
 const{data,error}=await sb.from('agendas').select('data,atualizado').eq('id',ID).single();if(error)throw error;
-const vazio=!data.data||!data.data.config;
+const vazio=!data.data||!data.data.config,novo=!veio;veio=true;
 if(vazio){if(!AG.db.config)AG.db.config=AG.CFG0();await subir();}
-else if(data.atualizado!==ls.get(REV)){ls.set(REV,data.atualizado);trocaLocal(data.data)}
+else if(novo||data.atualizado!==ls.get(REV)){ls.set(REV,data.atualizado);ls.del(SUJO);trocaLocal(data.data)}
 await trazerReservas();if(await trazerPag()&&window.render)window.render();aviso('salvo')}
 catch(e){aviso('offline')}}
 
@@ -82,6 +86,8 @@ async function definirEmail(e){const{data,error}=await sb.rpc('definir_email',{p
 async function minhas(){const{data,error}=await sb.rpc('minhas_reservas',{p_id:ID});return error?null:data}
 async function desmarcar(id){const{error}=await sb.rpc('desmarcar',{p_id:ID,p_item:id});return error?(/tarde/.test(error.message)?'tarde':/pago/.test(error.message)?'pago':'erro'):true}
 async function cliSair(){await sb.auth.signOut()}
+async function meusDados(){const{data,error}=await sb.rpc('meus_dados');return error?null:data}
+async function excluirConta(senha){const{data,error}=await sb.rpc('excluir_conta',{p_senha:senha});if(error||!data)return{ok:false,erro:'rede'};if(data.ok)try{await sb.auth.signOut({scope:'local'})}catch(e){}return data}
 // pagamento online (Mercado Pago do Leison): devolve o endereço do checkout ou um código de erro
 async function pagar(item){try{const{data,error}=await sb.functions.invoke('pagar',{body:{agenda:ID,item}});if(data&&data.url)return{url:data.url};
 let e='erro';try{const j=error&&error.context&&await error.context.json();if(j&&j.erro)e=j.erro}catch(x){}return{erro:e}}catch(e){return{erro:'erro'}}}
@@ -104,5 +110,5 @@ async function fazerPedido(itens){try{const{data,error}=await sb.rpc('fazer_pedi
 async function meusPedidos(){const{data:s}=await sb.auth.getSession();const u=s&&s.session&&s.session.user;if(!u)return[];const{data,error}=await sb.from('pedidos').select('*').eq('cliente',u.id).order('criado',{ascending:false}).limit(20);return error?[]:data}
 async function cancelarPedido(id){const{data,error}=await sb.rpc('cancelar_pedido',{p_id:id});return!error&&data===true}
 
-return{fotoUrl,produtos,salvarProduto,apagarProduto,enviarFoto,apagarFoto,pedidosLoja,mudarPedido,fazerPedido,meusPedidos,cancelarPedido,pagar,cliEntrar,cliCriar,cliSessao,meuEmail,definirEmail,minhas,desmarcar,cliSair,entrar,esqueci,emRecuperacao:()=>rec,fimRecuperacao:()=>{rec=false},sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
+return{fotoUrl,produtos,salvarProduto,apagarProduto,enviarFoto,apagarFoto,pedidosLoja,mudarPedido,fazerPedido,meusPedidos,cancelarPedido,pagar,cliEntrar,cliCriar,cliSessao,meuEmail,definirEmail,minhas,desmarcar,cliSair,meusDados,excluirConta,entrar,esqueci,emRecuperacao:()=>rec,fimRecuperacao:()=>{rec=false},sair,sessao,trocarSenha,puxar,publico,reservar,ouvir:f=>{ouvintes.push(f);if(estado)f(estado)},estado:()=>estado};
 })();
