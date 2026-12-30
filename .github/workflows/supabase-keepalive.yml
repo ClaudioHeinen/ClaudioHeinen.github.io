@@ -1,8 +1,8 @@
-# Chama o Supabase da agenda a cada 3 dias para o projeto grátis não pausar por falta de uso.
+# Chama o Supabase da agenda todo dia para o projeto grátis não pausar por falta de uso.
 name: Manter Supabase ativo
 on:
   schedule:
-    - cron: "17 12 */3 * *"   # 9h17 de Brasília, a cada 3 dias
+    - cron: "17 12 * * *"   # 9h17 de Brasília, todo dia (a cada 3 dias não bastou)
   workflow_dispatch:
 permissions: {}
 jobs:

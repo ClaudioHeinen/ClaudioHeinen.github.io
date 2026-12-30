@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8"><meta name="copyright" content="© 2026 Heinen &amp; Co.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>LB.CO · Streetwear de Santo Cristo-RS</title>
 <meta name="description" content="Loja online da LB.CO: camisetas, moletons e bonés. Pague com Pix, cartão ou boleto e receba em casa.">
 <meta name="theme-color" content="#0d0d0d">
@@ -168,7 +169,7 @@ td input{min-height:38px;width:80px}
   <p>Atendimento pelo WhatsApp, de segunda a sábado, das 8h às 20h.</p>
   <p><a id="insta" target="_blank" rel="noopener">Siga no Instagram</a> para ver os lançamentos primeiro.</p>
   <p style="margin:18px 0 0"><button class="rm" id="footLoja" style="color:#8f8a82;font-size:12px;text-decoration:none;min-height:24px">Acesso restrito</button></p>
-</div><p class="direitos" style="flex:1 0 100%;grid-column:1/-1;max-width:none;margin:22px 0 0;padding:0 20px;font-size:12px;line-height:1.5;text-align:center">© 2026 Heinen &amp; Co. Este site é de propriedade da Heinen &amp; Co. É proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. O nome e o logo são da loja.</p></footer>
+</div><p class="direitos" style="flex:1 0 100%;grid-column:1/-1;max-width:none;margin:22px 0 0;padding:0 20px;font-size:12px;line-height:1.5;text-align:center">© 2026 Heinen &amp; Co. Este site é de propriedade da Heinen &amp; Co. É proibida a cópia ou reprodução, total ou parcial, sem autorização por escrito. O nome e o logo são da loja.<br><a href="../privacidade/#apresentacao" style="color:inherit;display:inline-block;padding:8px 4px">Privacidade</a></p></footer>
 </div>
 
 <div id="adm" hidden></div>
@@ -313,8 +314,9 @@ function drawCart(err){
  if(step==="dados"){prefill();
   h=`<div class="dh"><h2 id="cTitle">Entrega</h2><button class="x" data-x aria-label="Fechar">×</button></div><form class="db" id="fDados" novalidate>
   ${me()?`<p class="note" style="margin-top:0">Comprando como <b>${esc(me().nome)}</b>. Seus dados já estão preenchidos.</p>`:`<p class="note" style="margin-top:0">Já comprou aqui? <button type="button" class="rm" data-login style="font-size:14px;color:var(--ink)">Entre na sua conta</button> e os dados se preenchem sozinhos.</p>`}
+  <p class="note" style="margin-top:0">Loja em apresentação: nada é cobrado nem enviado, e tudo fica só neste aparelho. Use dados de exemplo.</p>
   <label for="iNome">Nome completo</label><input id="iNome" autocomplete="name" value="${esc(ck.nome)}" required>
-  <div class="two"><div><label for="iCpf">CPF (para a nota fiscal)</label><input id="iCpf" inputmode="numeric" value="${esc(ck.cpf)}" maxlength="14" required></div>
+  <div class="two"><div><label for="iCpf">CPF (de exemplo)</label><input id="iCpf" inputmode="numeric" value="${esc(ck.cpf||"123.456.789-09")}" maxlength="14" required></div>
   <div><label for="iTel">WhatsApp</label><input id="iTel" inputmode="tel" autocomplete="tel" value="${esc(ck.tel)}" required></div></div>
   <label for="iEmail">E-mail</label><input id="iEmail" type="email" autocomplete="email" value="${esc(ck.email)}" required>
   <div class="two"><div><label for="iCep">CEP</label><input id="iCep" inputmode="numeric" autocomplete="postal-code" value="${esc(ck.cep)}" maxlength="9" required></div>

@@ -7,7 +7,6 @@ const CORTES=[
 {f:'corte-longo.jpg',t:'Cabelo e barba',link:'https://www.instagram.com/bragadini_barbearia/'},
 {f:'barba-navalha.jpg',t:'Barba na navalha',link:'https://www.instagram.com/p/Db-nEHfxTei/'},
 {f:'barba-ze.jpg',t:'Barba e acabamento',link:'https://www.instagram.com/bragadini_barbearia/'},
-{f:'corte-cliente.jpg',t:'Corte masculino',link:'https://www.instagram.com/bragadini_barbearia/'},
 ];
 const ESPACO=[
 {f:'espaco-poltrona.jpg',t:'Nossa cadeira'},
